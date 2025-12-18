@@ -1,0 +1,51 @@
+﻿@model BrokersData
+
+<form id="brokerForm">
+    @Html.AntiForgeryToken()
+    <input type="hidden" asp-for="ID" />
+
+    <div class="mb-3">
+        <label asp-for="Company" class="form-label">Company</label>
+        <select asp-for="Company" class="form-select" asp-items="ViewBag.CompanyList">
+            <option value="">-- Select Company --</option>
+        </select>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Sales" class="form-label">Sales</label>
+        <select asp-for="Sales" class="form-select" asp-items="ViewBag.SalesList">
+            <option value="">-- Select Sales --</option>
+        </select>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Stauts" class="form-label">Status</label>
+        <select asp-for="Stauts" class="form-select" asp-items="ViewBag.StautsList">
+            <option value="">-- Select Status --</option>
+        </select>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="CaseLabels" class="form-label">Case Label</label>
+        <select asp-for="CaseLabels" class="form-select" asp-items="ViewBag.CaseLabelsList">
+            <option value="">-- Select Case --</option>
+        </select>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="OrientationStatus" class="form-label">Orientation Status</label>
+        <select asp-for="OrientationStatus" class="form-select" asp-items="ViewBag.OrientationStatusList">
+            <option value="">-- Select Orientation --</option>
+        </select>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="DateVisit" class="form-label">Date of Visit</label>
+        <input asp-for="DateVisit" class="form-control" type="date" />
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="NOTE" class="form-label">Note</label>
+        <textarea asp-for="NOTE" class="form-control"></textarea>
+    </div>
+</form>

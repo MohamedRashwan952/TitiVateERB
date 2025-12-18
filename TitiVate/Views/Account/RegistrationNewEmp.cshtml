@@ -1,0 +1,59 @@
+﻿@model RegistrationViweModel
+@{
+    ViewData["Title"] = "Register New Employee";
+}
+
+<h2 class="mb-4">Register New Employee</h2>
+
+@if (TempData["Message"] != null)
+{
+    <div class="alert alert-success">@TempData["Message"]</div>
+}
+
+<form asp-action="RegistrationNewEmp" method="post" class="needs-validation" novalidate>
+    <div class="mb-3">
+        <label asp-for="EmpID"></label>
+        <select asp-for="EmpID" class="form-control"
+                asp-items="@(ViewBag.EmployeeList ?? new SelectList(Enumerable.Empty<SelectListItem>()))">
+        </select>
+        <span asp-validation-for="EmpID" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="UserName"></label>
+        <input asp-for="UserName" class="form-control" />
+        <span asp-validation-for="UserName" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Passsword"></label>
+        <input asp-for="Passsword" type="password" class="form-control" id="passwordInput" />
+        <span asp-validation-for="Passsword" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="ConnfirmPasssword"></label>
+        <input asp-for="ConnfirmPasssword" type="password" class="form-control" />
+        <span asp-validation-for="ConnfirmPasssword" class="text-danger"></span>
+    </div>
+
+    <div class="form-check mb-3">
+        <input asp-for="Active" class="form-check-input" />
+        <label asp-for="Active" class="form-check-label"></label>
+    </div>
+
+    <button type="submit" class="btn btn-success">Register</button>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script>
+        // تأكيد الباسورد
+        document.getElementById("passwordInput").addEventListener("input", function() {
+            const passVal = this.value;
+            const confirmInput = document.querySelector('input[name="ConnfirmPasssword"]');
+            if(confirmInput.value !== passVal) confirmInput.setCustomValidity("Passwords do not match");
+            else confirmInput.setCustomValidity("");
+        });
+    </script>
+}

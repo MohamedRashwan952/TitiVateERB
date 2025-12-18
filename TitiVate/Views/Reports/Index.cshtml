@@ -1,0 +1,59 @@
+﻿@model IEnumerable<WRepCat>
+@{
+    ViewBag.Title = "قائمة التقارير";
+}
+
+<h2>قائمة التقارير</h2>
+
+@foreach (var cat in Model)
+{
+    <div class="card mb-3 shadow-sm">
+        <div class="card-header bg-primary text-white">
+            @cat.Des
+        </div>
+        <div class="card-body">
+            <ul class="list-group">
+                @foreach (var rep in cat.wRep.Where(r => r.Active))
+                {
+                    <li class="list-group-item d-flex justify-content-between align-items-center">
+                        <span>@rep.RepNameAR</span>
+
+                        <div>
+@*                             <a class="btn btn-sm btn-success me-2"
+                               target="_blank"
+                               href="@Url.Action("ShowReport", "Reports", new { fileName = rep.FileName })">
+                                عرض التقرير
+                            </a> *@
+
+                            <div class="btn-group">
+                                <button type="button" class="btn btn-sm btn-primary dropdown-toggle" data-bs-toggle="dropdown">
+                                    تصدير
+                                </button>
+                                <ul class="dropdown-menu">
+                                    <li>
+                                        <a class="dropdown-item"
+                                           href="@Url.Action("ExportReport", "Reports", new { fileName = rep.FileName, format = "PDF" })">
+                                            PDF
+                                        </a>
+                                    </li>
+                                    <li>
+                                        <a class="dropdown-item"
+                                           href="@Url.Action("ExportReport", "Reports", new { fileName = rep.FileName, format = "Excel" })">
+                                            Excel
+                                        </a>
+                                    </li>
+                                    <li>
+                                        <a class="dropdown-item"
+                                           href="@Url.Action("ExportReport", "Reports", new { fileName = rep.FileName, format = "Word" })">
+                                            Word
+                                        </a>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </li>
+                }
+            </ul>
+        </div>
+    </div>
+}

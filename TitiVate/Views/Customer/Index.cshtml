@@ -1,0 +1,354 @@
+﻿@model CustomerDetailsViewModel
+
+<div class="container py-4">
+    <h3 class="mb-4"><i class="fas fa-address-card"></i> Customer Details</h3>
+
+    <!-- Search Form -->
+    <form id="filterForm" asp-action="Index" method="get" class="mb-3">
+        <div class="input-group">
+            <input type="text" name="searchTerm" value="@Model.SearchTerm" class="form-control" placeholder="Search by Code / Name / EName/ Mobile / Phone / Email/NationalID" />
+            <button type="submit" class="btn btn-outline-primary"><i class="fas fa-search"></i> Search</button>
+        </div>
+    </form>
+    <br /><br /><hr />
+    @if (Model.Customer != null)
+    {
+        <div class="row g-4 mb-5">
+            <!-- Left Section -->
+            <div class="row">
+                <div class="card shadow-sm border-0 p-3">
+                    <div class="row align-items-center">
+                        <!-- Left: Image -->
+                        <div class="col-md-4 text-center">
+                            @if (Model.Customer.Logo != null)
+                            {
+                                <img src="data:image/png;base64,@Convert.ToBase64String(Model.Customer.Logo)"
+                                     class="rounded-circle img-fluid shadow"
+                                     style="width: 180px; height: 180px; object-fit: cover;" />
+                            }
+                            else
+                            {
+                                <img src="~/Img/LogoDif.png"
+                                     class="rounded-circle img-fluid shadow"
+                                     style="width: 180px; height: 180px;" />
+                            }
+                        </div>
+
+                        <!-- Right: Details -->
+                        <div class="col-md-8">
+                            <h5 class="card-title mb-1"><i class="fas fa-user me-2"></i>@Model.Customer.EName</h5>
+                            <h5 class="card-title mb-1"><i class="fas fa-user me-2"></i>@Model.Customer.Name</h5>
+                            <p class="text-muted mb-1">ID: @Model.Customer.ID</p>
+                            <p class="text-muted mb-1">Code: @Model.Customer.Code</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+            <br /><br /><hr />
+            <!-- Right Section -->
+            <div class="row">
+                <div class="card shadow-sm border-0">
+                    <div class="card-body">
+                        <!-- Tabs -->
+                        <ul class="nav nav-tabs" role="tablist">
+                            <li class="nav-item"><button class="nav-link active" data-bs-toggle="tab" data-bs-target="#basic"><i class="fas fa-info-circle"></i> Basic</button></li>
+                            <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#contact"><i class="fas fa-phone"></i> Contact</button></li>
+                            <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#work"><i class="fas fa-briefcase"></i> Work</button></li>
+                            <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#financial"><i class="fas fa-money-bill"></i> Financial</button></li>
+                            <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#extra"><i class="fas fa-ellipsis-h"></i> Extra</button></li>
+                            <li class="nav-item"><a class="nav-link d-flex align-items-center" id="account-tab" data-bs-toggle="tab" href="#Account" role="tab" aria-controls="Account" aria-selected="false"><i class="fas fa-user-circle me-2"></i>Account</a></li>
+
+
+                        </ul>
+
+                        <div class="tab-content pt-3">
+                            @* ====== BASIC TAB ====== *@
+                            <div class="tab-pane fade show active" id="basic">
+                                <div class="row">
+                                    <div class="col-md-12">
+                                        <div class="accordion" id="basicLeftAccordion">
+                                            <div class="accordion-item">
+                                                <h2 class="accordion-header" id="headingPersonal">
+                                                    <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapsePersonal" aria-expanded="true">
+                                                        <i class="fas fa-user me-2"></i> Personal Info
+                                                    </button>
+                                                </h2>
+                                                <div id="collapsePersonal" class="accordion-collapse collapse show" data-bs-parent="#basicLeftAccordion">
+                                                    <div class="accordion-body">
+                                                        <p><i class="fas fa-venus-mars text-primary"></i> Gender: @Model.Customer.GenderDB.EDes</p>
+                                                        <p><i class="fas fa-birthday-cake text-primary"></i> DOB: @Model.Customer.DateOfBirth</p>
+                                                        <p><i class="fas fa-heart text-primary"></i> Marital Status: @Model.Customer.MaritalStatusDB.EDes</p>
+                                                        <p><i class="fas fa-id-card text-primary"></i> National ID: @Model.Customer.NationalID</p>
+                                                        <p><i class="fas fa-passport text-primary"></i> Passport No: @Model.Customer.PassportNumber</p>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-md-12">
+                                        <div class="accordion" id="basicRightAccordion">
+                                            <div class="accordion-item">
+                                                <h2 class="accordion-header" id="headingLocation">
+                                                    <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseLocation" >
+                                                        <i class="fas fa-globe me-2"></i> Location & Type
+                                                    </button>
+                                                </h2>
+                                                <div id="collapseLocation" class="accordion-collapse collapse show" data-bs-parent="#basicRightAccordion">
+                                                    <div class="accordion-body">
+                                                        <p><i class="fas fa-language text-success"></i> Language: @Model.Customer.LanguageDB.EDes</p>
+                                                        <p><i class="fas fa-city text-success"></i> Lives In: @Model.Customer.LivesInDB.EDes</p>
+                                                        <p><i class="fas fa-users text-success"></i> Customer Type: @Model.Customer.CustomerTypeDB.EDes</p>
+                                                        <p><i class="fas fa-bullhorn text-success"></i> Source: @Model.Customer.SourceDB.EDes</p>
+                                                        <p><i class="fas fa-flag text-success"></i> Country: @Model.Customer.CountryDB.EDes</p>
+                                                        <p><i class="fas fa-map-marker-alt text-success"></i> City: @Model.Customer.CityDB.EDes</p>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            @* ====== CONTACT TAB ====== *@
+                            <div class="tab-pane fade" id="contact">
+                                <div class="row">
+                                    <div class="col-md-12">
+                                        <div class="accordion" id="contactLeftAccordion">
+                                            <div class="accordion-item">
+                                                <h2 class="accordion-header" id="headingContact1">
+                                                    <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseContact1" aria-expanded="true">
+                                                        <i class="fas fa-phone me-2"></i> Phones & Emails
+                                                    </button>
+                                                </h2>
+                                                <div id="collapseContact1" class="accordion-collapse collapse show" data-bs-parent="#contactLeftAccordion">
+                                                    <div class="accordion-body">
+                                                        <p><i class="fas fa-phone-alt text-primary"></i> Phone: @Model.Customer.Phone</p>
+                                                        <p><i class="fas fa-phone-alt text-primary"></i> Secondary Phone: @Model.Customer.SecondaryPhone</p>
+                                                        <p><i class="fas fa-mobile-alt text-primary"></i> Mobile: @Model.Customer.Mobile</p>
+                                                        <p><i class="fas fa-envelope text-primary"></i> Email: @Model.Customer.PrimaryEmail</p>
+                                                        <p><i class="fas fa-envelope text-primary"></i> Secondary Email: @Model.Customer.SecondaryEmail</p>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-md-12">
+                                        <div class="accordion" id="contactRightAccordion">
+                                            <div class="accordion-item">
+                                                <h2 class="accordion-header" id="headingContact2">
+                                                    <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseContact2" aria-expanded="true">
+                                                        <i class="fas fa-comments me-2"></i> Social & Web
+                                                    </button>
+                                                </h2>
+                                                <div id="collapseContact2" class="accordion-collapse collapse show" data-bs-parent="#contactRightAccordion">
+                                                    <div class="accordion-body">
+                                                        <p><i class="fab fa-whatsapp text-success"></i> WhatsApp: @Model.Customer.WhatsApp</p>
+                                                        <p><i class="fas fa-globe text-success"></i> Website: <a href="@Model.Customer.Website">@Model.Customer.Website</a></p>
+                                                        <p><i class="fab fa-linkedin text-success"></i> LinkedIn: <a href="@Model.Customer.LinkedIn">@Model.Customer.LinkedIn</a></p>
+                                                        <p><i class="fab fa-facebook text-success"></i> Facebook: <a href="@Model.Customer.Facebook">@Model.Customer.Facebook</a></p>
+                                                        <p><i class="fab fa-twitter text-success"></i> Twitter: <a href="@Model.Customer.Twitter">@Model.Customer.Twitter</a></p>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            @* ====== WORK TAB ====== *@
+                            <div class="tab-pane fade" id="work">
+                                <div class="row">
+                                    <div class="col-md-12">
+                                        <div class="accordion" id="workLeftAccordion">
+                                            <div class="accordion-item">
+                                                <h2 class="accordion-header" id="headingWork1">
+                                                    <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseWork1" aria-expanded="true">
+                                                        <i class="fas fa-building me-2"></i> Company Info
+                                                    </button>
+                                                </h2>
+                                                <div id="collapseWork1" class="accordion-collapse collapse show" data-bs-parent="#workLeftAccordion">
+                                                    <div class="accordion-body">
+                                                        <p><i class="fas fa-briefcase text-primary"></i> Company: @Model.Customer.CompanyName</p>
+                                                        <p><i class="fas fa-id-badge text-primary"></i> Job Title: @Model.Customer.JobTitle</p>
+                                                        <p><i class="fas fa-sitemap text-primary"></i> Department: @Model.Customer.Department</p>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-md-12">
+                                        <div class="accordion" id="workRightAccordion">
+                                            <div class="accordion-item">
+                                                <h2 class="accordion-header" id="headingWork2">
+                                                    <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseWork2" aria-expanded="true">
+                                                        <i class="fas fa-dollar-sign me-2"></i> Financial/Position
+                                                    </button>
+                                                </h2>
+                                                <div id="collapseWork2" class="accordion-collapse collapse show" data-bs-parent="#workRightAccordion">
+                                                    <div class="accordion-body">
+                                                        <p><i class="fas fa-coins text-success"></i> Annual Revenue: @Model.Customer.AnnualRevenue</p>
+                                                        <p><i class="fas fa-users text-success"></i> Employees: @Model.Customer.NumberOfEmployees</p>
+                                                        <p><i class="fas fa-file-alt text-success"></i> Tax Number: @Model.Customer.TaxNumber</p>
+                                                        <p><i class="fas fa-file text-success"></i> Registration Number: @Model.Customer.RegistrationNumber</p>
+                                                        <p><i class="fas fa-map-marker text-success"></i> Position: @Model.Customer.Position</p>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            @* ====== FINANCIAL TAB ====== *@
+                            <div class="tab-pane fade" id="financial">
+                                <div class="row">
+                                    <div class="col-md-12">
+                                        <div class="accordion" id="financialLeftAccordion">
+                                            <div class="accordion-item">
+                                                <h2 class="accordion-header" id="headingFinancial1">
+                                                    <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseFinancial1" aria-expanded="true">
+                                                        <i class="fas fa-credit-card me-2"></i> Credit Info
+                                                    </button>
+                                                </h2>
+                                                <div id="collapseFinancial1" class="accordion-collapse collapse show" data-bs-parent="#financialLeftAccordion">
+                                                    <div class="accordion-body">
+                                                        <p><i class="fas fa-wallet text-primary"></i> Credit Limit: @Model.Customer.CreditLimit</p>
+                                                        <p><i class="fas fa-balance-scale text-primary"></i> Current Balance: @Model.Customer.CurrentBalance</p>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-md-12">
+                                        <div class="accordion" id="financialRightAccordion">
+                                            <div class="accordion-item">
+                                                <h2 class="accordion-header" id="headingFinancial2">
+                                                    <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseFinancial2" aria-expanded="true">
+                                                        <i class="fas fa-money-check-alt me-2"></i> Payment Info
+                                                    </button>
+                                                </h2>
+                                                <div id="collapseFinancial2" class="accordion-collapse collapse show" data-bs-parent="#financialRightAccordion">
+                                                    <div class="accordion-body">
+                                                        <p><i class="fas fa-hand-holding-usd text-success"></i> Payment Terms: @Model.Customer.PaymentTerms</p>
+                                                        <p><i class="fas fa-coins text-success"></i> Currency: @Model.Customer.CurrencyDB?.Des</p>
+                                                        <p><i class="fas fa-credit-card text-success"></i> Payment Method: @Model.Customer.PaymentMethodDB?.Des</p>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            @* ====== EXTRA TAB ====== *@
+                            <div class="tab-pane fade" id="extra">
+                                <div class="row">
+                                    <div class="col-md-12">
+                                        <div class="accordion" id="extraLeftAccordion">
+                                            <div class="accordion-item">
+                                                <h2 class="accordion-header" id="headingExtra1">
+                                                    <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseExtra1" aria-expanded="true">
+                                                        <i class="fas fa-bullhorn me-2"></i> Campaigns & Tags
+                                                    </button>
+                                                </h2>
+                                                <div id="collapseExtra1" class="accordion-collapse collapse show" data-bs-parent="#extraLeftAccordion">
+                                                    <div class="accordion-body">
+                                                        <p><i class="fas fa-bullhorn text-primary"></i> Last Campaign: @Model.Customer.LastCampaign</p>
+                                                        <p><i class="fas fa-check-circle text-primary"></i> Campaign Response: @Model.Customer.CampaignResponse</p>
+                                                        <p><i class="fas fa-tags text-primary"></i> Tags: @Model.Customer.Tags</p>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-md-12">
+                                        <div class="accordion" id="extraRightAccordion">
+                                            <div class="accordion-item">
+                                                <h2 class="accordion-header" id="headingExtra2">
+                                                    <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseExtra2" aria-expanded="true">
+                                                        <i class="fas fa-sticky-note me-2"></i> Notes
+                                                    </button>
+                                                </h2>
+                                                <div id="collapseExtra2" class="accordion-collapse collapse show" data-bs-parent="#extraRightAccordion">
+                                                    <div class="accordion-body">
+                                                        <p>@Model.Customer.Notes</p>
+                                                        <p><i class="fas fa-star text-success"></i> Lead Score: @Model.Customer.LeadScore</p>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            @* ====== Account TAB ====== *@
+                            <div class="tab-pane fade" id="Account">
+                                <div class="row">
+                                    <div class="col-md-12">
+                                        <div class="accordion" id="extraLeftAccordion">
+                                            <div class="accordion-item">
+                                                <h2 class="accordion-header" id="headingExtra1">
+                                                    <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseExtra1" aria-expanded="true">
+                                                        <i class="fas fa-bullhorn me-2"></i> Account
+                                                    </button>
+                                                </h2>
+                                                @foreach (var item in Model.Accounts)
+                                                {
+                                                    <div id="collapseExtra1" class="accordion-collapse collapse show" data-bs-parent="#extraLeftAccordion">
+                                                        <div class="accordion-body">
+                                                            <p><i class="fas fa-hashtag text-primary me-1"></i> Number: @item.AccountNumber</p>
+                                                            <p><i class="fas fa-university text-primary me-1"></i> Type: @item.AccountTypeDB.EDes"</p>
+                                                            <p><i class="fas fa-check-circle text-success me-1"></i> Status: @item.AccountStatusDB.EDes</p>
+                                                            <p><i class="fas fa-money-bill-wave text-warning me-1"></i> Total Amount: @item.TotalAmount</p>
+                                                            <p><i class="fas fa-hand-holding-usd text-info me-1"></i> Paid Amount: @item.PaidAmount</p>
+                                                            <p><i class="fas fa-wallet text-danger me-1"></i> Remaining Amount: @item.RemainingAmount</p>
+                                                            <p><i class="fas fa-calendar-alt text-secondary me-1"></i> Issue Date: @item.IssueDate</p>
+                                                            <p><i class="fas fa-calendar-check text-secondary me-1"></i> Due Date: @item.DueDate</p>
+                                                            <p><i class="fas fa-sticky-note text-muted me-1"></i> Notes: @item.Notes</p>
+
+                                                        </div>
+                                                    </div>
+                                                }
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+    else
+    {
+        <p>No customer found.</p>
+    }
+</div>
+
+<style>
+    .accordion-button i {
+        margin-right: 8px;
+    }
+
+    .accordion-body p {
+        margin-bottom: 0.5rem;
+        font-size: 0.95rem;
+    }
+
+        .accordion-body p i {
+            margin-right: 8px;
+        }
+
+        .accordion-body p:hover {
+            background-color: #f5f5f5;
+            border-radius: 4px;
+            padding-left: 4px;
+        }
+</style>

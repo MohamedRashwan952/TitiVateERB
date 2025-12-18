@@ -1,0 +1,58 @@
+﻿@* @model Company
+
+@{
+    ViewData["Title"] = "UpdateLogo";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<form asp-action="UpdateLogo" asp-controller="Companys" enctype="multipart/form-data" method="post">
+
+
+    <!-- صورة حالية أو افتراضية -->
+    <div class="mb-3">
+        <label class="form-label">Company Logo</label>
+        <div>
+            <img id="currentLogo" src="@(Model.Logo != null ? $"data:image/png;base64,{Convert.ToBase64String(Model.Logo)}" : "/img/lOGO231.png")"
+                 alt="Company Logo" class="img-thumbnail" style="max-width: 200px; height: auto;" />
+        </div>
+    </div>
+
+    <!-- اختيار صورة جديدة -->
+    <div class="mb-3">
+        <label for="SingleFile" class="form-label">Change logo</label>
+        <input type="file" name="SingleFile" id="SingleFile" accept="image/*" class="form-control" />
+    </div>
+
+    <!-- عرض الصورة الجديدة -->
+    <div class="mb-3" id="previewContainer" style="display: none;">
+        <label class="form-label">New Logo</label>
+        <div>
+            <img id="newLogoPreview" class="img-thumbnail" style="max-width: 200px; height: auto;" />
+        </div>
+    </div>
+
+    <!-- زر إرسال -->
+    <button type="submit" class="btn btn-primary">Logo update</button>
+</form>
+
+<script>
+    document.getElementById('SingleFile').addEventListener('change', function (event) {
+        const file = event.target.files[0];
+        if (file) {
+            const preview = document.getElementById('newLogoPreview');
+            const container = document.getElementById('previewContainer');
+            const reader = new FileReader();
+
+            reader.onload = function (e) {
+                preview.src = e.target.result;
+                container.style.display = 'block';
+            };
+
+            reader.readAsDataURL(file);
+        }
+    });
+</script>
+
+
+
+ *@

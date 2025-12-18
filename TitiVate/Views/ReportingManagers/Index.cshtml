@@ -1,0 +1,149 @@
+﻿@model IEnumerable<ReportingManager>
+@{
+    ViewData["Title"] = "Reporting Managers";
+}
+
+<style>
+    .swal-wide {
+        width: 95% !important;
+        max-width: 95% !important;
+    }
+</style>
+
+<!-- زر إضافة -->
+<div class="d-flex justify-content-center gap-4 my-4 flex-wrap" style="max-width: 60%; margin: auto;">
+    <div class="shadow rounded-3 p-4 bg-white text-center border border-success" style="width: 220px;">
+        <i class="fas fa-user-plus text-success mb-2" style="font-size: 1.8rem;"></i>
+        <div class="fw-bold mb-2 text-success">Add New</div>
+        <button class="btn btn-outline-success btn-lg w-100" id="btnAdd">
+            <i class="fas fa-plus-circle me-1"></i> New @ViewData["Title"]
+        </button>
+    </div>
+</div>
+
+<!-- جدول البيانات -->
+<div class="container py-4">
+    <table class="table table-hover table-bordered align-middle text-center" id="reportingManagersTable">
+        <thead class="table-light">
+            <tr>
+                <th>ID</th>
+                <th>Description</th>
+                <th>EDescription</th>
+                <th>Show</th>
+                <th>Create Date</th>
+                <th>Last Update</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr data-id="@item.ID">
+                    <td>@item.ID</td>
+                    <td>@item.Des</td>
+                    <td>@item.EDes</td>
+                    <td>
+                        <span class="badge @(item.Show ? "bg-success" : "bg-secondary")">
+                            @(item.Show ? "Visible" : "Hidden")
+                        </span>
+                    </td>
+                    <td>@item.CreateDate?.ToString("yyyy-MM-dd")</td>
+                    <td>@item.LastUpdate?.ToString("yyyy-MM-dd")</td>
+                    <td>
+                        <div class="d-flex justify-content-center gap-2">
+                            <button class="btn btn-sm btn-warning edit-btn">
+                                <i class="fas fa-pen"></i> Edit
+                            </button>
+                            <button class="btn btn-sm btn-danger delete-btn">
+                                <i class="fas fa-trash"></i> Delete
+                            </button>
+                        </div>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+
+<!-- مودال Show/Hide Columns -->
+<div class="modal fade" id="columnModal" tabindex="-1" aria-labelledby="columnModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content border-0 shadow">
+            <div class="modal-header bg-dark text-white">
+                <h5 class="modal-title" id="columnModalLabel"><i class="fas fa-eye me-2"></i> Show/Hide Columns</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body" id="columnList">
+                <!-- سيتم توليد العناصر هنا -->
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="modalContainer"></div>
+
+@section Scripts {
+    <script>
+        $(document).ready(function () {
+
+            // تفعيل DataTable
+            $('#reportingManagersTable').DataTable();
+
+            // إضافة جديد
+            $('#btnAdd').on('click', function () {
+                loadForm();
+            });
+
+            // تعديل
+            $(document).on('click', '.edit-btn', function () {
+                const id = $(this).closest('tr').data('id');
+                loadForm(id);
+            });
+
+            // حذف
+            $(document).on('click', '.delete-btn', function () {
+                const id = $(this).closest('tr').data('id');
+                Swal.fire({
+                    title: 'Are you sure?',
+                    text: "This will delete the record!",
+                    icon: 'warning',
+                    showCancelButton: true,
+                    confirmButtonText: 'Yes, delete it!',
+                    cancelButtonText: 'Cancel'
+                }).then((result) => {
+                    if (result.isConfirmed) {
+                        $.post('/ReportingManagers/Delete', { id }, function (res) {
+                            if (res.success) location.reload();
+                        });
+                    }
+                });
+            });
+
+            // تحميل Form (Add/Edit)
+            function loadForm(id = 0) {
+                $.get('/ReportingManagers/GetForm', { id }, function (html) {
+                    Swal.fire({
+                        title: id === 0 ? 'Add Reporting Manager' : 'Edit Reporting Manager',
+                        html: html,
+                        showCancelButton: true,
+                        confirmButtonText: 'Save',
+                        focusConfirm: false,
+                        customClass: { popup: 'swal-wide' },
+                        preConfirm: () => {
+                            const formData = $('#reportingManagerForm').serialize();
+                            return $.post('/ReportingManagers/Save', formData)
+                                .then(res => {
+                                    if (!res.success) throw new Error("Save failed");
+                                    return res;
+                                })
+                                .catch(err => Swal.showValidationMessage(`Request failed: ${err}`));
+                        }
+                    }).then(result => {
+                        if (result.isConfirmed) location.reload();
+                    });
+                });
+            }
+
+        });
+    </script>
+}

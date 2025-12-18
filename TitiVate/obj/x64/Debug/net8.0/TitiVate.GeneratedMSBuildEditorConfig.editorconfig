@@ -1,0 +1,441 @@
+is_global = true
+build_property.TargetFramework = net8.0
+build_property.TargetPlatformMinVersion = 
+build_property.UsingMicrosoftNETSdkWeb = true
+build_property.ProjectTypeGuids = 
+build_property.InvariantGlobalization = 
+build_property.PlatformNeutralAssembly = 
+build_property.EnforceExtendedAnalyzerRules = 
+build_property._SupportedPlatformList = Linux,macOS,Windows
+build_property.RootNamespace = TitiVate
+build_property.RootNamespace = TitiVate
+build_property.ProjectDir = D:\EPR\TitiVate\TitiVate\
+build_property.EnableComHosting = 
+build_property.EnableGeneratedComInterfaceComImportInterop = 
+build_property.RazorLangVersion = 8.0
+build_property.SupportLocalizedComponentNames = 
+build_property.GenerateRazorMetadataSourceChecksumAttributes = 
+build_property.MSBuildProjectDirectory = D:\EPR\TitiVate\TitiVate
+build_property._RazorSourceGeneratorDebug = 
+build_property.EffectiveAnalysisLevelStyle = 8.0
+build_property.EnableCodeStyleSeverity = 
+
+[D:/EPR/TitiVate/TitiVate/Views/Account/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWNjb3VudFxJbmRleC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/EPR/TitiVate/TitiVate/Views/Account/Login.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWNjb3VudFxMb2dpbi5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/EPR/TitiVate/TitiVate/Views/Account/Profile.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWNjb3VudFxQcm9maWxlLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/EPR/TitiVate/TitiVate/Views/Account/RegistrationNewEmp.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWNjb3VudFxSZWdpc3RyYXRpb25OZXdFbXAuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/EPR/TitiVate/TitiVate/Views/Activityes/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWN0aXZpdHllc1xJbmRleC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/EPR/TitiVate/TitiVate/Views/Activityes/_Form.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWN0aXZpdHllc1xfRm9ybS5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/EPR/TitiVate/TitiVate/Views/BrokersDatas/Details.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQnJva2Vyc0RhdGFzXERldGFpbHMuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/EPR/TitiVate/TitiVate/Views/BrokersDatas/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQnJva2Vyc0RhdGFzXEluZGV4LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/EPR/TitiVate/TitiVate/Views/BrokersDatas/_FormBR.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQnJva2Vyc0RhdGFzXF9Gb3JtQlIuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/EPR/TitiVate/TitiVate/Views/CaseLabels/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQ2FzZUxhYmVsc1xJbmRleC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/EPR/TitiVate/TitiVate/Views/CaseLabels/_Form.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQ2FzZUxhYmVsc1xfRm9ybS5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/EPR/TitiVate/TitiVate/Views/Companys/Create.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQ29tcGFueXNcQ3JlYXRlLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/EPR/TitiVate/TitiVate/Views/Companys/Edit.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQ29tcGFueXNcRWRpdC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/EPR/TitiVate/TitiVate/Views/Companys/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQ29tcGFueXNcSW5kZXguY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/EPR/TitiVate/TitiVate/Views/Companys/Table.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQ29tcGFueXNcVGFibGUuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/EPR/TitiVate/TitiVate/Views/Companys/UpdateLogo.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQ29tcGFueXNcVXBkYXRlTG9nby5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/EPR/TitiVate/TitiVate/Views/DashBoard/GetSalesByMonth.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcRGFzaEJvYXJkXEdldFNhbGVzQnlNb250aC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/EPR/TitiVate/TitiVate/Views/DashBoard/GetSalesByYear.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcRGFzaEJvYXJkXEdldFNhbGVzQnlZZWFyLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/EPR/TitiVate/TitiVate/Views/DashBoard/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcRGFzaEJvYXJkXEluZGV4LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/EPR/TitiVate/TitiVate/Views/DashBoard/InventoryPhasesByProject.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcRGFzaEJvYXJkXEludmVudG9yeVBoYXNlc0J5UHJvamVjdC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/EPR/TitiVate/TitiVate/Views/DevComp/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcRGV2Q29tcFxJbmRleC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/EPR/TitiVate/TitiVate/Views/DevComp/_Form.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcRGV2Q29tcFxfRm9ybS5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/EPR/TitiVate/TitiVate/Views/Floors/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcRmxvb3JzXEluZGV4LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/EPR/TitiVate/TitiVate/Views/Floors/_Form.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcRmxvb3JzXF9Gb3JtLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/EPR/TitiVate/TitiVate/Views/Home/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcSG9tZVxJbmRleC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/EPR/TitiVate/TitiVate/Views/Home/Privacy.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcSG9tZVxQcml2YWN5LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/EPR/TitiVate/TitiVate/Views/Inventories/Commission.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcSW52ZW50b3JpZXNcQ29tbWlzc2lvbi5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/EPR/TitiVate/TitiVate/Views/Inventories/Create.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcSW52ZW50b3JpZXNcQ3JlYXRlLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/EPR/TitiVate/TitiVate/Views/Inventories/Delete.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcSW52ZW50b3JpZXNcRGVsZXRlLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/EPR/TitiVate/TitiVate/Views/Inventories/Edit.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcSW52ZW50b3JpZXNcRWRpdC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/EPR/TitiVate/TitiVate/Views/Inventories/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcSW52ZW50b3JpZXNcSW5kZXguY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/EPR/TitiVate/TitiVate/Views/JobSales/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcSm9iU2FsZXNcSW5kZXguY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/EPR/TitiVate/TitiVate/Views/JobSales/_Form.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcSm9iU2FsZXNcX0Zvcm0uY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/EPR/TitiVate/TitiVate/Views/Locations/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcTG9jYXRpb25zXEluZGV4LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/EPR/TitiVate/TitiVate/Views/Locations/_Form.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcTG9jYXRpb25zXF9Gb3JtLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/EPR/TitiVate/TitiVate/Views/OrienStatus/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcT3JpZW5TdGF0dXNcSW5kZXguY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/EPR/TitiVate/TitiVate/Views/OrienStatus/_Form.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcT3JpZW5TdGF0dXNcX0Zvcm0uY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/EPR/TitiVate/TitiVate/Views/Phases/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUGhhc2VzXEluZGV4LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/EPR/TitiVate/TitiVate/Views/Phases/_Form.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUGhhc2VzXF9Gb3JtLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/EPR/TitiVate/TitiVate/Views/Profiles/Create.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUHJvZmlsZXNcQ3JlYXRlLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/EPR/TitiVate/TitiVate/Views/Profiles/Edit.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUHJvZmlsZXNcRWRpdC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/EPR/TitiVate/TitiVate/Views/Profiles/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUHJvZmlsZXNcSW5kZXguY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/EPR/TitiVate/TitiVate/Views/Profiles/_DynamicEmployeeTableModal.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUHJvZmlsZXNcX0R5bmFtaWNFbXBsb3llZVRhYmxlTW9kYWwuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/EPR/TitiVate/TitiVate/Views/Projects/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUHJvamVjdHNcSW5kZXguY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/EPR/TitiVate/TitiVate/Views/Projects/_Form.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUHJvamVjdHNcX0Zvcm0uY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/EPR/TitiVate/TitiVate/Views/ProSet/Branch.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUHJvU2V0XEJyYW5jaC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/EPR/TitiVate/TitiVate/Views/ProSet/Company.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUHJvU2V0XENvbXBhbnkuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/EPR/TitiVate/TitiVate/Views/ProSet/Department.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUHJvU2V0XERlcGFydG1lbnQuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/EPR/TitiVate/TitiVate/Views/ProSet/Division.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUHJvU2V0XERpdmlzaW9uLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/EPR/TitiVate/TitiVate/Views/ProSet/Gender.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUHJvU2V0XEdlbmRlci5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/EPR/TitiVate/TitiVate/Views/ProSet/JobCategory.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUHJvU2V0XEpvYkNhdGVnb3J5LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/EPR/TitiVate/TitiVate/Views/ProSet/JobTitle.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUHJvU2V0XEpvYlRpdGxlLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/EPR/TitiVate/TitiVate/Views/ProSet/JobType.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUHJvU2V0XEpvYlR5cGUuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/EPR/TitiVate/TitiVate/Views/ProSet/MaritalStatus.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUHJvU2V0XE1hcml0YWxTdGF0dXMuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/EPR/TitiVate/TitiVate/Views/ProSet/Nationality.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUHJvU2V0XE5hdGlvbmFsaXR5LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/EPR/TitiVate/TitiVate/Views/ProSet/Position.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUHJvU2V0XFBvc2l0aW9uLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/EPR/TitiVate/TitiVate/Views/ProSet/Religion.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUHJvU2V0XFJlbGlnaW9uLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/EPR/TitiVate/TitiVate/Views/ProSet/Section.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUHJvU2V0XFNlY3Rpb24uY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/EPR/TitiVate/TitiVate/Views/ProSet/SocialStatus.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUHJvU2V0XFNvY2lhbFN0YXR1cy5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/EPR/TitiVate/TitiVate/Views/ProSet/Status.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUHJvU2V0XFN0YXR1cy5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/EPR/TitiVate/TitiVate/Views/ProSet/WorkPlace.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUHJvU2V0XFdvcmtQbGFjZS5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/EPR/TitiVate/TitiVate/Views/ProSet/_BranchF.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUHJvU2V0XF9CcmFuY2hGLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/EPR/TitiVate/TitiVate/Views/ProSet/_CompanyF.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUHJvU2V0XF9Db21wYW55Ri5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/EPR/TitiVate/TitiVate/Views/ProSet/_DepartmentF.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUHJvU2V0XF9EZXBhcnRtZW50Ri5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/EPR/TitiVate/TitiVate/Views/ProSet/_DivisionF.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUHJvU2V0XF9EaXZpc2lvbkYuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/EPR/TitiVate/TitiVate/Views/ProSet/_GenderF.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUHJvU2V0XF9HZW5kZXJGLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/EPR/TitiVate/TitiVate/Views/ProSet/_JobCategoryF.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUHJvU2V0XF9Kb2JDYXRlZ29yeUYuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/EPR/TitiVate/TitiVate/Views/ProSet/_JobTitleF.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUHJvU2V0XF9Kb2JUaXRsZUYuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/EPR/TitiVate/TitiVate/Views/ProSet/_JobTypeF.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUHJvU2V0XF9Kb2JUeXBlRi5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/EPR/TitiVate/TitiVate/Views/ProSet/_MaritalStatusF.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUHJvU2V0XF9NYXJpdGFsU3RhdHVzRi5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/EPR/TitiVate/TitiVate/Views/ProSet/_NationalityF.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUHJvU2V0XF9OYXRpb25hbGl0eUYuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/EPR/TitiVate/TitiVate/Views/ProSet/_PositionF.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUHJvU2V0XF9Qb3NpdGlvbkYuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/EPR/TitiVate/TitiVate/Views/ProSet/_ReligionF.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUHJvU2V0XF9SZWxpZ2lvbkYuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/EPR/TitiVate/TitiVate/Views/ProSet/_SectionF.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUHJvU2V0XF9TZWN0aW9uRi5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/EPR/TitiVate/TitiVate/Views/ProSet/_SocialStatusF.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUHJvU2V0XF9Tb2NpYWxTdGF0dXNGLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/EPR/TitiVate/TitiVate/Views/ProSet/_StatusF.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUHJvU2V0XF9TdGF0dXNGLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/EPR/TitiVate/TitiVate/Views/ProSet/_WorkPlaceF.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUHJvU2V0XF9Xb3JrUGxhY2VGLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/EPR/TitiVate/TitiVate/Views/ReportingManagers/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUmVwb3J0aW5nTWFuYWdlcnNcSW5kZXguY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/EPR/TitiVate/TitiVate/Views/ReportingManagers/_Form.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUmVwb3J0aW5nTWFuYWdlcnNcX0Zvcm0uY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/EPR/TitiVate/TitiVate/Views/Reports/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUmVwb3J0c1xJbmRleC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/EPR/TitiVate/TitiVate/Views/Reports/ShowReport.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUmVwb3J0c1xTaG93UmVwb3J0LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/EPR/TitiVate/TitiVate/Views/Sales/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2FsZXNcSW5kZXguY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/EPR/TitiVate/TitiVate/Views/Sales/UpdateLogo.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2FsZXNcVXBkYXRlTG9nby5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/EPR/TitiVate/TitiVate/Views/Sales/_FormSa.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2FsZXNcX0Zvcm1TYS5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/EPR/TitiVate/TitiVate/Views/SetupGroup/Create.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2V0dXBHcm91cFxDcmVhdGUuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/EPR/TitiVate/TitiVate/Views/SetupGroup/Delete.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2V0dXBHcm91cFxEZWxldGUuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/EPR/TitiVate/TitiVate/Views/SetupGroup/Details.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2V0dXBHcm91cFxEZXRhaWxzLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/EPR/TitiVate/TitiVate/Views/SetupGroup/Edit.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2V0dXBHcm91cFxFZGl0LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/EPR/TitiVate/TitiVate/Views/SetupGroup/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2V0dXBHcm91cFxJbmRleC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/EPR/TitiVate/TitiVate/Views/setups/Settings.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3Ncc2V0dXBzXFNldHRpbmdzLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/EPR/TitiVate/TitiVate/Views/Shared/Components/Navbar/Default.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXENvbXBvbmVudHNcTmF2YmFyXERlZmF1bHQuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/EPR/TitiVate/TitiVate/Views/Shared/Error.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXEVycm9yLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/EPR/TitiVate/TitiVate/Views/Shared/_ValidationScriptsPartial.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXF9WYWxpZGF0aW9uU2NyaXB0c1BhcnRpYWwuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/EPR/TitiVate/TitiVate/Views/StatusInventories/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU3RhdHVzSW52ZW50b3JpZXNcSW5kZXguY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/EPR/TitiVate/TitiVate/Views/StatusInventories/_Form.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU3RhdHVzSW52ZW50b3JpZXNcX0Zvcm0uY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/EPR/TitiVate/TitiVate/Views/Stauts/Create.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU3RhdXRzXENyZWF0ZS5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/EPR/TitiVate/TitiVate/Views/Stauts/Edit.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU3RhdXRzXEVkaXQuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/EPR/TitiVate/TitiVate/Views/Stauts/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU3RhdXRzXEluZGV4LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/EPR/TitiVate/TitiVate/Views/Tools/CommissionDates.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcVG9vbHNcQ29tbWlzc2lvbkRhdGVzLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/EPR/TitiVate/TitiVate/Views/Tools/LogChange.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcVG9vbHNcTG9nQ2hhbmdlLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/EPR/TitiVate/TitiVate/Views/Tools/LoginLog.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcVG9vbHNcTG9naW5Mb2cuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/EPR/TitiVate/TitiVate/Views/Tools/RunPros.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcVG9vbHNcUnVuUHJvcy5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/EPR/TitiVate/TitiVate/Views/_ViewImports.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcX1ZpZXdJbXBvcnRzLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/EPR/TitiVate/TitiVate/Views/_ViewStart.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcX1ZpZXdTdGFydC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/EPR/TitiVate/TitiVate/Views/Shared/_Layout.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXF9MYXlvdXQuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = b-t4nplrd1cs

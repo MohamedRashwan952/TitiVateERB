@@ -1,0 +1,411 @@
+﻿@model ProfileIndexViewModel
+
+@{
+    var emp = Model.Profiles?.FirstOrDefault();
+}
+
+
+<div class="container py-4">
+    <div class="row g-4">
+        <!-- Left Section -->
+        <div class="col-lg-4">
+            <div class="card shadow-sm border-0">
+                <div class="card-body text-center">
+                    <p class="text-muted">@emp.ID</p>
+                    <div class="mb-3">
+                        @if (emp?.Logo != null)
+                        {
+                            <img src="data:image/png;base64,@Convert.ToBase64String(emp.Logo)" class="rounded-circle img-fluid shadow" style="width: 180px; height: 180px; object-fit: cover;" />
+                        }
+                        else
+                        {
+                            <img src="~/Img/LogoDif.png" class="rounded-circle img-fluid shadow" style="width: 180px; height: 180px;" />
+                        }
+                    </div>
+                    <h5 class="card-title mb-0"><span>Name : &ensp;</span>@emp?.Name</h5>
+                    <h5 class="text-muted"><span>الاسم : &ensp;</span>@emp?.EName</h5>
+                    <hr />
+                    <!-- Search Form -->
+                    <form id="filterForm" asp-action="Index" method="get" class="mb-2">
+                        <div class="input-group">
+                            <input type="text" name="searchTerm" value="@Model.SearchTerm" class="form-control" placeholder="Search by TCN / Name / EName" />
+                            <button type="submit" class="btn btn-outline-primary">Search</button>
+                        </div>
+                        <div class="form-check mt-2 text-start">
+                            <input asp-for="ShowActiveOnly" class="form-check-input" type="checkbox" onchange="document.getElementById('filterForm').submit();" />
+                            <label class="form-check-label">Show Active Only</label>
+                        </div>
+                    </form>
+                    <nav>
+                        <ul class="pagination justify-content-center mb-0">
+                            <li class="page-item @(Model.CurrentPage == 1 ? "disabled" : "")">
+                                <a class="page-link" asp-action="Index" asp-route-page="@(Model.CurrentPage - 1)" asp-route-searchTerm="@Model.SearchTerm" asp-route-ShowActiveOnly="@Model.ShowActiveOnly">
+                                    Previous
+                                </a>
+                            </li>
+                            <li class="page-item disabled">
+                                <span class="page-link">Page @Model.CurrentPage of @Model.TotalPages</span>
+                            </li>
+                            <li class="page-item @(Model.CurrentPage == Model.TotalPages ? "disabled" : "")">
+                                <a class="page-link" asp-action="Index" asp-route-page="@(Model.CurrentPage + 1)" asp-route-searchTerm="@Model.SearchTerm" asp-route-ShowActiveOnly="@Model.ShowActiveOnly">
+                                    Next
+                                </a>
+                            </li>
+                        </ul>
+                    </nav>
+
+                </div>
+            </div>
+        </div>
+        <!-- Right Section -->
+        <div class="col-lg-8">
+            <div class="card shadow-sm border-0">
+                <div class="card-body">
+
+                    <!-- Top Buttons -->
+                    <div class="d-flex justify-content-end gap-2 mb-3">
+                        <a class="btn btn-outline-primary btn-sm" asp-action="Edit" asp-route-id="@emp.ID">Edit</a>
+                        <a class="btn btn-outline-secondary btn-sm" asp-action="Create">New</a>
+                        <button class="btn btn-outline-info btn-sm" data-bs-toggle="modal" data-bs-target="#Modelopensavelog">Upload Photo</button>
+                        <button class="btn btn-outline-danger btn-sm delete-btn" data-id="@emp.ID">Delete</button>
+                        <button class="btn btn-outline-dark btn-sm" data-bs-toggle="modal" data-bs-target="#employeeTableModal">search</button>
+                    </div>
+                    <!-- Tabs -->
+                    <ul class="nav nav-tabs" id="profileTabs" role="tablist">
+                        <li class="nav-item"><button class="nav-link active" data-bs-toggle="tab" data-bs-target="#tab-basic">Basic</button></li>
+                        <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#tab-job">Job</button></li>
+                        <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#tab-contact">Contact</button></li>
+                        <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#tab-id">Identity</button></li>
+                        <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#tab-residency">Social Data</button></li>
+                    </ul>
+                    <div class="tab-content pt-3">
+                        <!-- Basic -->
+                        <div class="tab-pane fade show active" id="tab-basic">
+                            <div class="card shadow-sm border-0 mb-4">
+                                <div class="card-header bg-light text-dark fw-bold fs-5">
+                                    <i class="fas fa-id-card me-2 text-primary"></i> Basic Employee Information
+                                </div>
+                                <div class="card-body">
+                                    <div class="row mb-3">
+                                        <div class="col-md-6 d-flex">
+                                            <span class="fw-bold me-2"><i class="fas fa-barcode text-primary me-1"></i> TCN:</span>
+                                            <span class="text-dark" id="nameDisplay">@emp?.TCN</span>
+                                        </div>
+                                        <div class="col-md-6 d-flex">
+                                            <span class="fw-bold me-2"><i class="fas fa-folder-open text-info me-1"></i> File No:</span>
+                                            <span class="text-dark" id="nameDisplay">@emp?.FileNo</span>
+                                        </div>
+                                    </div>
+                                    <div class="row mb-3">
+                                        <div class="col-md-6 d-flex">
+                                            <span class="fw-bold me-2"><i class="fas fa-user text-success me-1"></i> Name:</span>
+                                            <span class="text-dark" id="nameDisplay">@emp?.Name</span>
+                                        </div>
+                                        <div class="col-md-6 d-flex">
+                                            <span class="fw-bold me-2"><i class="fas fa-user-pen text-info me-1"></i> English Name:</span>
+                                            <span class="text-dark" id="nameDisplay">@emp?.EName</span>
+                                        </div>
+                                    </div>
+                                    <div class="row mb-3">
+                                        <div class="col-md-6 d-flex">
+                                            <span class="fw-bold me-2"><i class="fas fa-cake-candles text-warning me-1"></i> Birth Date:</span>
+                                            <span class="text-dark" id="nameDisplay">@emp?.BirthDate?.ToString("yyyy-MM-dd")</span>
+                                        </div>
+                                        <div class="col-md-6 d-flex">
+                                            <span class="fw-bold me-2"><i class="fas fa-calendar-check text-primary me-1"></i> Hiring Date:</span>
+                                            <span class="text-dark" id="nameDisplay">@emp?.HiringDate?.ToString("yyyy-MM-dd")</span>
+                                        </div>
+                                    </div>
+                                    <div class="row mb-3">
+                                        <div class="col-md-6 d-flex">
+                                            <span class="fw-bold me-2"><i class="fas fa-briefcase text-secondary me-1"></i> Status:</span>
+                                            <span class="text-dark" id="nameDisplay">@emp?.StatusDB?.EDes</span>
+                                        </div>
+                                        <div class="col-md-6 d-flex">
+                                            <span class="fw-bold me-2"><i class="fas fa-venus-mars text-danger me-1"></i> Gender:</span>
+                                            <span class="text-dark" id="nameDisplay">@emp?.GenderDB?.EDes</span>
+                                        </div>
+                                    </div>
+                                    <div class="row mb-3">
+                                        <div class="col-md-6 d-flex">
+                                            <span class="fw-bold me-2"><i class="fas fa-ring text-info me-1"></i> Marital Status:</span>
+                                            <span class="text-dark">@emp?.MaritalStatusDB?.EDes</span>
+                                        </div>
+                                        <div class="col-md-6 d-flex">
+                                            <span class="fw-bold me-2"><i class="fas fa-praying-hands text-success me-1"></i> Religion:</span>
+                                            <span class="text-dark">@emp?.ReligionDB?.EDes</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Job -->
+                        <div class="tab-pane fade" id="tab-job">
+                            <div class="card shadow-sm border-0 mb-4">
+                                <div class="card-header bg-light text-dark fw-bold fs-5">
+                                    <i class="fas fa-briefcase me-2 text-secondary"></i> Job & Organization Information
+                                </div>
+                                <div class="card-body">
+                                    <div class="row mb-3">
+                                        <div class="col-md-6 d-flex">
+                                            <span class="fw-bold me-2"><i class="fas fa-id-badge text-primary me-1"></i> Job Title:</span>
+                                            <span class="text-dark">@emp?.JobTitleDB?.EDes</span>
+                                        </div>
+                                        <div class="col-md-6 d-flex">
+                                            <span class="fw-bold me-2"><i class="fas fa-building text-success me-1"></i> Department:</span>
+                                            <span class="text-dark">@emp?.DepartmentDB?.EDes</span>
+                                        </div>
+                                    </div>
+                                    <div class="row mb-3">
+                                        <div class="col-md-6 d-flex">
+                                            <span class="fw-bold me-2"><i class="fas fa-sitemap text-info me-1"></i> Division:</span>
+                                            <span class="text-dark">@emp?.DivisionDB?.EDes</span>
+                                        </div>
+                                        <div class="col-md-6 d-flex">
+                                            <span class="fw-bold me-2"><i class="fas fa-map-marker-alt text-warning me-1"></i> Branch:</span>
+                                            <span class="text-dark">@emp?.BranchDB?.EDes</span>
+                                        </div>
+                                    </div>
+                                    <div class="row mb-3">
+                                        <div class="col-md-6 d-flex">
+                                            <span class="fw-bold me-2"><i class="fas fa-location-dot text-danger me-1"></i> Work Place:</span>
+                                            <span class="text-dark">@emp?.WorkPlaceDB?.EDes</span>
+                                        </div>
+                                        <div class="col-md-6 d-flex">
+                                            <span class="fw-bold me-2"><i class="fas fa-cubes text-info me-1"></i> Section:</span>
+                                            <span class="text-dark">@emp?.SectionDB?.EDes</span>
+                                        </div>
+                                    </div>
+                                    <div class="row mb-3">
+                                        <div class="col-md-6 d-flex">
+                                            <span class="fw-bold me-2"><i class="fas fa-people-group text-success me-1"></i> Position:</span>
+                                            <span class="text-dark">@emp?.PositionDB?.EDes</span>
+                                        </div>
+                                        <div class="col-md-6 d-flex">
+                                            <span class="fw-bold me-2"><i class="fas fa-layer-group text-secondary me-1"></i> Job Category:</span>
+                                            <span class="text-dark">@emp?.JobCategoryDB?.EDes</span>
+                                        </div>
+                                    </div>
+                                    <div class="row mb-3">
+                                        <div class="col-md-6 d-flex">
+                                            <span class="fw-bold me-2"><i class="fas fa-clipboard-check text-primary me-1"></i> Job Type:</span>
+                                            <span class="text-dark">@emp?.JobTypeDB?.EDes</span>
+                                        </div>
+                                        <div class="col-md-6 d-flex">
+                                            <span class="fw-bold me-2"><i class="fas fa-building-user text-info me-1"></i> Company:</span>
+                                            <span class="text-dark">@emp?.CompanyDB?.EDes</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Contact -->
+                        <div class="tab-pane fade" id="tab-contact">
+                            <div class="card shadow-sm border-0 mb-4">
+                                <div class="card-header bg-light text-dark fw-bold fs-5">
+                                    <i class="fas fa-address-book me-2 text-primary"></i> Contact Information
+                                </div>
+                                <div class="card-body">
+                                    <div class="row mb-3">
+                                        <div class="col-md-6 d-flex">
+                                            <span class="fw-bold me-2"><i class="fas fa-mobile-alt text-success me-1"></i> Mobile:</span>
+                                            <span class="text-dark">@emp?.Mobile</span>
+                                        </div>
+                                        <div class="col-md-6 d-flex">
+                                            <span class="fw-bold me-2"><i class="fas fa-envelope text-danger me-1"></i> Email:</span>
+                                            <span class="text-dark">@emp?.Email</span>
+                                        </div>
+                                    </div>
+                                    <div class="row mb-3">
+                                        <div class="col-md-12 d-flex">
+                                            <span class="fw-bold me-2"><i class="fas fa-map-marker-alt text-warning me-1"></i> Address:</span>
+                                            <span class="text-dark">@emp?.Address</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Nationality -->
+                        <div class="tab-pane fade" id="tab-id">
+                            <div class="card shadow-sm border-0 mb-4">
+                                <div class="card-header bg-light text-dark fw-bold fs-5">
+                                    <i class="fas fa-file-alt me-2 text-primary"></i> Documents & Identity Information
+                                </div>
+                                <div class="card-body">
+                                    <div class="row mb-3">
+                                        <div class="col-md-6 d-flex">
+                                            <span class="fw-bold me-2"><i class="fas fa-id-card text-info me-1"></i> National ID:</span>
+                                            <span>@emp?.NationalID</span>
+                                        </div>
+                                        <div class="col-md-6 d-flex">
+                                            <span class="fw-bold me-2"><i class="fas fa-calendar-plus text-success me-1"></i> Issue Date:</span>
+                                            <span>@emp?.NationalIDIssueDate?.ToString("yyyy-MM-dd")</span>
+                                        </div>
+                                    </div>
+                                    <div class="row mb-3">
+                                        <div class="col-md-6 d-flex">
+                                            <span class="fw-bold me-2"><i class="fas fa-calendar-times text-danger me-1"></i> National ID Expiry:</span>
+                                            <span>@emp?.NationalIDEndDate?.ToString("yyyy-MM-dd")</span>
+                                        </div>
+                                        <div class="col-md-6 d-flex">
+                                            <span class="fw-bold me-2"><i class="fas fa-globe text-primary me-1"></i> Nationality:</span>
+                                            <span>@emp?.NationalityDB?.EDes</span>
+                                        </div>
+                                    </div>
+                                    <hr />
+                                    <div class="row mb-3">
+                                        <div class="col-md-6 d-flex">
+                                            <span class="fw-bold me-2"><i class="fas fa-passport text-info me-1"></i> Passport No:</span>
+                                            <span>@emp?.Passport</span>
+                                        </div>
+                                        <div class="col-md-6 d-flex">
+                                            <span class="fw-bold me-2"><i class="fas fa-calendar-plus text-success me-1"></i> Issue Date:</span>
+                                            <span>@emp?.PassportIssueDate?.ToString("yyyy-MM-dd")</span>
+                                        </div>
+                                    </div>
+                                    <div class="row mb-3">
+                                        <div class="col-md-6 d-flex">
+                                            <span class="fw-bold me-2"><i class="fas fa-calendar-times text-danger me-1"></i> Expiry Date:</span>
+                                            <span>@emp?.PassportEndDate?.ToString("yyyy-MM-dd")</span>
+                                        </div>
+                                    </div>
+                                    <hr />
+                                    <div class="row mb-3">
+                                        <div class="col-md-6 d-flex">
+                                            <span class="fw-bold me-2"><i class="fas fa-house-user text-warning me-1"></i> Residency Type:</span>
+                                            <span>@emp?.ResidencyType</span>
+                                        </div>
+                                        <div class="col-md-6 d-flex">
+                                            <span class="fw-bold me-2"><i class="fas fa-calendar-plus text-success me-1"></i> Residency Issue:</span>
+                                            <span>@emp?.ResidencyIssueDate?.ToString("yyyy-MM-dd")</span>
+                                        </div>
+                                    </div>
+                                    <div class="row mb-2">
+                                        <div class="col-md-6 d-flex">
+                                            <span class="fw-bold me-2"><i class="fas fa-calendar-times text-danger me-1"></i> Residency Expiry:</span>
+                                            <span>@emp?.ResidencyEndDate?.ToString("yyyy-MM-dd")</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Social Data -->
+                        <div class="tab-pane fade" id="tab-residency">
+                            <div class="card shadow-sm border-0 mb-4">
+                                <div class="card-header bg-light text-dark fw-bold fs-5">
+                                    <i class="fas fa-users me-2 text-primary"></i> Family Information
+                                </div>
+                                <div class="card-body">
+                                    <div class="row mb-3">
+                                        <div class="col-md-6 d-flex">
+                                            <span class="fw-bold me-2"><i class="fas fa-heart text-danger me-1"></i> Social Status:</span>
+                                            <span>@emp?.SocialStatusDB?.EDes</span>
+                                        </div>
+                                        <div class="col-md-6 d-flex">
+                                            <span class="fw-bold me-2"><i class="fas fa-child text-info me-1"></i> No. of Kids:</span>
+                                            <span>@emp?.NoKids</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+</div>
+<!-- 🔹 Modal: Update Logo -->
+<div class="modal fade" id="Modelopensavelog" tabindex="-1" aria-labelledby="changeLogoLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <form asp-action="UpdateLogo" asp-controller="Profiles" enctype="multipart/form-data" method="post">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="changeLogoLabel">Update Company Logo</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+
+                <div class="modal-body">
+                    <!-- ✅ ID الشركة مخفي -->
+                    <input type="hidden" name="ID" value="@emp.ID" />
+
+                    <!-- ✅ الشعار الحالي -->
+                    <div class="mb-3 text-center">
+                        <label class="form-label">Current Logo</label><br />
+                        <img id="currentLogo" src="@(emp.Logo != null ? $"data:image/png;base64,{Convert.ToBase64String(emp.Logo)}" : "/img/LogoDif.png")"
+                             alt="Logo" class="img-thumbnail shadow-sm" style="max-width: 180px;" />
+                    </div>
+
+                    <!-- ✅ اختيار شعار جديد -->
+                    <div class="mb-3">
+                        <label for="SingleFile" class="form-label">Choose new logo</label>
+                        <input type="file" name="SingleFile" id="SingleFile" class="form-control" accept="image/*" />
+                    </div>
+
+                    <!-- ✅ معاينة الشعار الجديد -->
+                    <div class="mb-3 text-center" id="previewContainer" style="display: none;">
+                        <label class="form-label">Preview</label><br />
+                        <img id="newLogoPreview" class="img-thumbnail shadow-sm" style="max-width: 180px;" />
+                    </div>
+                </div>
+
+                <div class="modal-footer">
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-upload"></i> Save Logo
+                    </button>
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+<!-- Modal Table -->
+
+<div class="modal fade" id="employeeTableModal" tabindex="-1">
+    <div class="modal-dialog modal-xl modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Employee List</h5>
+                <button class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                @await Html.PartialAsync("_DynamicEmployeeTableModal", Model)
+            </div>
+        </div>
+    </div>
+</div>
+@section Scripts {
+    <script>
+        $('.delete-btn').click(function () {
+            const id = $(this).data('id');
+            Swal.fire({
+                title: 'Confirm delete?',
+                icon: 'warning',
+                showCancelButton: true,
+                confirmButtonText: 'Delete',
+                confirmButtonColor: '#d33'
+            }).then(result => {
+                if (result.isConfirmed) {
+                    $.post(`/Profiles/Delete/${id}`, () => {
+                        Swal.fire('Deleted!', '', 'success').then(() => location.href = '/Profiles')
+                    });
+                }
+            });
+        });
+
+        document.getElementById('SingleFile')?.addEventListener('change', function (event) {
+            const file = event.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function (e) {
+                    document.getElementById('newLogoPreview').src = e.target.result;
+                    document.getElementById('previewContainer').style.display = 'block';
+                };
+                reader.readAsDataURL(file);
+            }
+        });
+    </script>
+}

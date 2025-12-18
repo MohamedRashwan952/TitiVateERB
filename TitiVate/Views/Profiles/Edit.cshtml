@@ -1,0 +1,273 @@
+﻿@model Profile
+
+@{
+    ViewData["Title"] = "Edit";
+}
+
+
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-10">
+            <div class="card shadow-sm">
+                <div class="card-header bg-info text-white text-center">
+                    <h4><i class="fas fa-user-edit me-2"></i>Edit Employee</h4>
+                </div>
+                <div class="card-body p-4">
+                    <form asp-action="Edit" enctype="multipart/form-data">
+                        <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+                        <input type="hidden" asp-for="ID" />
+
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label asp-for="TCN" class="form-label"></label>
+                                <input asp-for="TCN" class="form-control" />
+                                <span asp-validation-for="TCN" class="text-danger"></span>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label asp-for="Name" class="form-label"></label>
+                                <input asp-for="Name" class="form-control" />
+                                <span asp-validation-for="Name" class="text-danger"></span>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label asp-for="EName" class="form-label"></label>
+                                <input asp-for="EName" class="form-control" />
+                                <span asp-validation-for="EName" class="text-danger"></span>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label asp-for="BirthDate" class="form-label"></label>
+                                <input asp-for="BirthDate" class="form-control" type="date" />
+                                <span asp-validation-for="BirthDate" class="text-danger"></span>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label asp-for="Gender" class="form-label"></label>
+                                <select asp-for="Gender" class="form-select" asp-items="ViewBag.Gender"></select>
+                                <span asp-validation-for="Gender" class="text-danger"></span>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label asp-for="MaritalStatus" class="form-label"></label>
+                                <select asp-for="MaritalStatus" class="form-select" asp-items="ViewBag.MaritalStatus"></select>
+                                <span asp-validation-for="MaritalStatus" class="text-danger"></span>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label asp-for="Mobile" class="form-label"></label>
+                                <input asp-for="Mobile" class="form-control" />
+                                <span asp-validation-for="Mobile" class="text-danger"></span>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label asp-for="Email" class="form-label"></label>
+                                <input asp-for="Email" class="form-control" />
+                                <span asp-validation-for="Email" class="text-danger"></span>
+                            </div>
+
+                            <div class="col-md-12">
+                                <label asp-for="Address" class="form-label"></label>
+                                <input asp-for="Address" class="form-control" />
+                                <span asp-validation-for="Address" class="text-danger"></span>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label asp-for="HiringDate" class="form-label"></label>
+                                <input asp-for="HiringDate" class="form-control" type="date" />
+                                <span asp-validation-for="HiringDate" class="text-danger"></span>
+                            </div>
+
+                            @* الوظائف والتنظيم *@
+                            <div class="col-md-6">
+                                <label asp-for="JobTitle" class="form-label"></label>
+                                <select asp-for="JobTitle" class="form-select" asp-items="ViewBag.JobTitle"></select>
+                                <span asp-validation-for="JobTitle" class="text-danger"></span>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label asp-for="Department" class="form-label"></label>
+                                <select asp-for="Department" class="form-select" asp-items="ViewBag.Department"></select>
+                                <span asp-validation-for="Department" class="text-danger"></span>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label asp-for="Division" class="form-label"></label>
+                                <select asp-for="Division" class="form-select" asp-items="ViewBag.Division"></select>
+                                <span asp-validation-for="Division" class="text-danger"></span>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label asp-for="Status" class="form-label"></label>
+                                <select asp-for="Status" class="form-select" asp-items="ViewBag.Status"></select>
+                                <span asp-validation-for="Status" class="text-danger"></span>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label asp-for="Branch" class="form-label"></label>
+                                <select asp-for="Branch" class="form-select" asp-items="ViewBag.Branch"></select>
+                                <span asp-validation-for="Branch" class="text-danger"></span>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label asp-for="WorkPlace" class="form-label"></label>
+                                <select asp-for="WorkPlace" class="form-select" asp-items="ViewBag.WorkPlace"></select>
+                                <span asp-validation-for="WorkPlace" class="text-danger"></span>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label asp-for="Section" class="form-label"></label>
+                                <select asp-for="Section" class="form-select" asp-items="ViewBag.Section"></select>
+                                <span asp-validation-for="Section" class="text-danger"></span>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label asp-for="Position" class="form-label"></label>
+                                <select asp-for="Position" class="form-select" asp-items="ViewBag.Position"></select>
+                                <span asp-validation-for="Position" class="text-danger"></span>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label asp-for="JobCategory" class="form-label"></label>
+                                <select asp-for="JobCategory" class="form-select" asp-items="ViewBag.JobCategory"></select>
+                                <span asp-validation-for="JobCategory" class="text-danger"></span>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label asp-for="JobType" class="form-label"></label>
+                                <select asp-for="JobType" class="form-select" asp-items="ViewBag.JobType"></select>
+                                <span asp-validation-for="JobType" class="text-danger"></span>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label asp-for="Company" class="form-label"></label>
+                                <select asp-for="Company" class="form-select" asp-items="ViewBag.Company"></select>
+                                <span asp-validation-for="Company" class="text-danger"></span>
+                            </div>
+
+                            @* بيانات شخصية إضافية *@
+                            <div class="col-md-6">
+                                <label asp-for="SocialStatus" class="form-label"></label>
+                                <select asp-for="SocialStatus" class="form-select" asp-items="ViewBag.SocialStatus"></select>
+                                <span asp-validation-for="SocialStatus" class="text-danger"></span>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label asp-for="NoKids" class="form-label"></label>
+                                <input asp-for="NoKids" class="form-control" />
+                                <span asp-validation-for="NoKids" class="text-danger"></span>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label asp-for="Religion" class="form-label"></label>
+                                <select asp-for="Religion" class="form-select" asp-items="ViewBag.Religion"></select>
+                                <span asp-validation-for="Religion" class="text-danger"></span>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label asp-for="FileNo" class="form-label"></label>
+                                <input asp-for="FileNo" class="form-control" />
+                                <span asp-validation-for="FileNo" class="text-danger"></span>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label asp-for="Nationality" class="form-label"></label>
+                                <select asp-for="Nationality" class="form-select" asp-items="ViewBag.Nationality"></select>
+                                <span asp-validation-for="Nationality" class="text-danger"></span>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label asp-for="NationalID" class="form-label"></label>
+                                <input asp-for="NationalID" class="form-control" />
+                                <span asp-validation-for="NationalID" class="text-danger"></span>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label asp-for="NationalIDIssueDate" class="form-label"></label>
+                                <input asp-for="NationalIDIssueDate" class="form-control" type="date" />
+                                <span asp-validation-for="NationalIDIssueDate" class="text-danger"></span>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label asp-for="NationalIDEndDate" class="form-label"></label>
+                                <input asp-for="NationalIDEndDate" class="form-control" type="date" />
+                                <span asp-validation-for="NationalIDEndDate" class="text-danger"></span>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label asp-for="Passport" class="form-label"></label>
+                                <input asp-for="Passport" class="form-control" />
+                                <span asp-validation-for="Passport" class="text-danger"></span>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label asp-for="PassportIssueDate" class="form-label"></label>
+                                <input asp-for="PassportIssueDate" class="form-control" type="date" />
+                                <span asp-validation-for="PassportIssueDate" class="text-danger"></span>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label asp-for="PassportEndDate" class="form-label"></label>
+                                <input asp-for="PassportEndDate" class="form-control" type="date" />
+                                <span asp-validation-for="PassportEndDate" class="text-danger"></span>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label asp-for="ResidencyType" class="form-label"></label>
+                                <input asp-for="ResidencyType" class="form-control" />
+                                <span asp-validation-for="ResidencyType" class="text-danger"></span>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label asp-for="ResidencyIssueDate" class="form-label"></label>
+                                <input asp-for="ResidencyIssueDate" class="form-control" type="date" />
+                                <span asp-validation-for="ResidencyIssueDate" class="text-danger"></span>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label asp-for="ResidencyEndDate" class="form-label"></label>
+                                <input asp-for="ResidencyEndDate" class="form-control" type="date" />
+                                <span asp-validation-for="ResidencyEndDate" class="text-danger"></span>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label asp-for="Active" class="form-label"></label>
+                                <input asp-for="Active" class="form-control" />
+                                <span asp-validation-for="Active" class="text-danger"></span>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label asp-for="CreateDate" class="form-label"></label>
+                                <input asp-for="CreateDate" class="form-control" type="date" />
+                                <span asp-validation-for="CreateDate" class="text-danger"></span>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label asp-for="LastUpdate" class="form-label"></label>
+                                <input asp-for="LastUpdate" class="form-control" type="date" />
+                                <span asp-validation-for="LastUpdate" class="text-danger"></span>
+                            </div>
+
+
+                        </div>
+
+                        <div class="text-center mt-4">
+                            <button type="submit" class="btn btn-success px-4">
+                                <i class="fas fa-save me-2"></i>Save
+                            </button>
+                            <a asp-action="Index" class="btn btn-secondary ms-2 px-4">
+                                <i class="fas fa-arrow-left me-2"></i>Back
+                            </a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

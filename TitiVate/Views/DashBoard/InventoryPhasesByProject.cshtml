@@ -1,0 +1,46 @@
+﻿@model List<InventoryPhasesByProjectVM>
+@using Newtonsoft.Json
+@using TitiVat
+@using TitiVat.Entities
+@using TitiVat.Models
+@using TitiVat.Models.inventory
+
+@{
+    ViewData["Title"] = "Project Phase Charts";
+    var chartIndex = 0;
+}
+
+<script src="~/lib/apexcharts/apexcharts.min.js"></script>
+
+<div class="container my-4">
+    <h2 class="text-center mb-4">Project Phase Distribution</h2>
+
+    <div class="row">
+        @foreach (var project in Model)
+        {
+            var chartId = $"dash-project-phase-{chartIndex}";
+            <div class="col-md-4 mb-4">
+                <div class="card shadow-sm">
+                    <div class="card-header text-center fw-bold">
+                        @project.Project
+                    </div>
+                    <div class="card-body">
+                        <div id="@chartId"></div>
+                    </div>
+                </div>
+
+                <script>
+                    document.addEventListener("DOMContentLoaded", function () {
+                        new ApexCharts(document.querySelector("#@chartId"), {
+                            chart: { type: 'donut', height: 300 },
+                            labels: @Html.Raw(JsonConvert.SerializeObject(project.Phases.Select(p => p.Phase))),
+                            series: @Html.Raw(JsonConvert.SerializeObject(project.Phases.Select(p => p.Count))),
+                            legend: { position: 'bottom' }
+                        }).render();
+                    });
+                </script>
+            </div>
+            chartIndex++;
+        }
+    </div>
+</div>

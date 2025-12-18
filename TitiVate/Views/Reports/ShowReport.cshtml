@@ -1,0 +1,24 @@
+﻿@{
+    ViewData["Title"] = "Show Report";
+    var dt = ViewBag.DataTable as System.Data.DataTable;
+}
+
+<h4>Report: @ViewBag.FileName</h4>
+
+<!-- أزرار التصدير -->
+<div class="mb-3">
+    <div class="btn-group mb-2">
+        <a class="btn btn-sm btn-primary" href="@Url.Action("ExportReport", "Reports", new { fileName = ViewBag.FileName, format = "PDF" })" target="_blank">PDF</a>
+        <a class="btn btn-sm btn-success" href="@Url.Action("ExportReport", "Reports", new { fileName = ViewBag.FileName, format = "Excel" })" target="_blank">Excel</a>
+        <a class="btn btn-sm btn-info" href="@Url.Action("ExportReport", "Reports", new { fileName = ViewBag.FileName, format = "Word" })" target="_blank">Word</a>
+    </div>
+</div>
+
+<!-- عرض التقرير PDF داخل iframe -->
+<iframe src="@Url.Action("ExportReport", "Reports", new { fileName = ViewBag.FileName, format = "PDF" })"
+        width="100%" height="800px">
+    
+    </iframe>
+
+<!-- عرض البيانات كجدول HTML (اختياري) -->
+

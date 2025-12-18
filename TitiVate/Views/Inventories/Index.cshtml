@@ -1,0 +1,464 @@
+﻿@model IEnumerable<Inventorys>
+
+@{
+    ViewData["Title"] = "Inventory";
+}
+<div class="d-flex justify-content-center gap-4 my-4 flex-wrap" style="max-width: 60%; margin: auto;">
+    <div class="shadow rounded-3 p-4 bg-white text-center border border-success" style="width: 220px;">
+        <i class="fas fa-user-plus text-success mb-2" style="font-size: 1.8rem;"></i>
+        <div class="fw-bold mb-2 text-success">Add New</div>
+        <a asp-action="Create" class="btn btn-outline-success btn-lg w-100" id="btnAdd">
+            <i class="fas fa-plus-circle me-1"></i> New @ViewData["Title"]
+        </a>
+    </div>
+</div>
+<div class="container-fluid">
+    @foreach (var group in Model.GroupBy(i => i.ProjectDB.EDes))
+    {
+        var projectId = group.First().Project;
+        var collapseInfoId = $"projectInfo_{projectId}";
+        var tableId = $"tableData_{projectId}";
+        var tableInnerId = $"innerTable_{projectId}";
+        <div class="card my-4 shadow-lg border-0">
+            <div id="InventoryHeader" class="card-header text-white">
+                <div id="InventoryHeaderTop" class="d-flex justify-content-between align-items-center flex-wrap gap-2">
+                    <div>
+                        <h3 id="InventoryProjectTitle" class="mb-1">
+                            <span>@group.First().ProjectDB?.ID</span> - @group.First().ProjectDB?.EDes
+                        </h3>
+                    </div>
+                    <div id="InventoryProjectButtons" class="d-flex flex-wrap gap-2">
+                        <button id="InventoryBtnShowUnits" onclick="toggleTable('@tableId', '@tableInnerId')">
+                            <i id="InventoryIconShowUnits" class="fas fa-table"></i> Show/Hide Units
+                        </button>
+                        <button class="btn btn-primary" onclick="loadStats(@projectId)">
+                            <i class="fas fa-chart-bar"></i> Show Statistics
+                        </button>
+                        <button id="InventoryBtnToggleInfo" data-bs-toggle="collapse" data-bs-target="#@collapseInfoId">
+                            <i id="InventoryIconToggleInfo" class="fas fa-building"></i> Show/Hide Project Info
+                        </button>
+                    </div>
+                </div>
+
+                <div class="collapse mt-3" id="@collapseInfoId">
+                    <div id="InventoryInfoRows" class="row g-3">
+                        <div class="col-md-4">
+                            <div id="InventoryBoxAddress" class="InventoryBox">
+                                <span id="InventoryLabelAddress"><i class="fas fa-map-marker-alt"></i> Address:</span>
+                                @group.First().ProjectDB?.Address
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div id="InventoryBoxUnits" class="InventoryBox">
+                                <span id="InventoryLabelUnits"><i class="fas fa-home"></i> No. Units:</span>
+                                @group.First().ProjectDB?.TotalUnits
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div id="InventoryBoxStart" class="InventoryBox">
+                                <span id="InventoryLabelStart"><i class="fas fa-calendar-alt"></i> Start:</span>
+                                @group.First().ProjectDB?.StartDate?.ToString("yyyy-MM-dd")
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div id="InventoryBoxEnd" class="InventoryBox">
+                                <span id="InventoryLabelEnd"><i class="fas fa-calendar-check"></i> End:</span>
+                                @group.First().ProjectDB?.EndDate?.ToString("yyyy-MM-dd")
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div id="InventoryBoxLocation" class="InventoryBox">
+                                <span id="InventoryLabelLocation"><i class="fas fa-map"></i> Location:</span>
+                                @group.First().ProjectDB?.LocationDB?.EDes
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div id="InventoryBoxDevCom" class="InventoryBox">
+                                <span id="InventoryLabelDevCom"><i class="fas fa-city"></i> Developer Company:</span>
+                                @group.First().ProjectDB?.DevComDB?.EDes
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Table Section -->
+            <div class="card-body p-0" style="display: none;" id="@tableId">
+                <div class="datatable-wrapper p-2">
+                    <div class="top-controls d-flex justify-content-between align-items-center flex-wrap mb-3">
+                        <div id="table_filter" class="order-1 me-auto"></div>
+                        <div id="table_buttons" class="order-2 text-center"></div>
+                        <div id="table_length" class="order-3 ms-auto"></div>
+                    </div>
+
+                    <table class="table table-bordered table-hover table-sm mb-0 datatable" id="@tableInnerId">
+                        <thead class="table-light">
+                            <tr>
+                                <th hidden>Company</th>
+                                <th>Unit Code</th>
+                                <th>Status</th>
+                                <th>Floor</th>
+                                <th>Activity</th>
+                                <th>Phase</th>
+                                <th>Gross Area</th>
+                                <th>Target Price Sq M</th>
+                                <th>Total Target Price Sq M</th>
+                                <th>Original Price</th>
+                                <th>Discount Rate</th>
+                                <th>Discount Amount</th>
+                                <th>Price After Discount</th>
+                                <th>Price Sale</th>
+                                <th>Description</th>
+                                <th>DateSale</th>
+                                <th>Note</th>
+                                <th>Active</th>
+                                <th>Create Date</th>
+                                <th>Last Update</th>
+                                <th>Acion</th>
+                            </tr>
+                        </thead>
+                        <tfoot>
+                            <tr>
+                                <td hidden><input type="text" class="form-control" placeholder="" /></td>
+                                <td><input type="text" class="form-control" placeholder="Unit Code" /></td>
+                                <td>
+                                    <select class="form-select">
+                                        <option selected disabled>Select Status</option>
+                                        <option value="0" selected>All</option>
+                                        @foreach (var status in ViewBag.StatusList)
+                                        {
+                                            <option value="@status.ID">@status.EDes</option>
+                                        }
+                                    </select>
+                                </td>
+
+                                <td>
+                                    <select class="form-select">
+                                        <option selected disabled>Select Floor</option>
+                                        <option value="0" selected>All</option>
+                                        @foreach (var floor in ViewBag.FloorList)
+                                        {
+                                            <option value="@floor.ID">@floor.EDes</option>
+                                        }
+                                    </select>
+                                </td>
+
+                                <td>
+                                    <select class="form-select">
+                                        <option selected disabled>Select Activity</option>
+                                        <option value="0" selected>All</option>
+                                        @foreach (var activity in ViewBag.ActivityList)
+                                        {
+                                            <option value="@activity.ID">@activity.EDes</option>
+                                        }
+                                    </select>
+                                </td>
+
+                                <td>
+                                    <select class="form-select">
+                                        <option selected disabled>Select Phase</option>
+                                        <option value="0" selected>All</option>
+                                        @foreach (var phase in ViewBag.PhaseList)
+                                        {
+                                            <option value="@phase.ID">@phase.EDes</option>
+                                        }
+                                    </select>
+                                </td>
+
+                                <td><input type="number" class="form-control" /></td>
+                                <td><input type="number" class="form-control" /></td>
+                                <td><input type="number" class="form-control" /></td>
+                                <td><input type="number" class="form-control" /></td>
+                                <td><input type="number" class="form-control" /></td>
+                                <td><input type="number" class="form-control" /></td>
+                                <td><input type="number" class="form-control" /></td>
+                                <td><input type="number" class="form-control" /></td>
+                                <td><input type="text" class="form-control" /></td>
+                                <td><input type="date" class="form-control" /></td>
+                                <td><input type="text" class="form-control" /></td>
+                                <td><input type="text" class="form-control" /></td>
+                                <td><input type="date" class="form-control" /></td>
+                                <td><input type="date" class="form-control" /></td>
+                                <td><input type="date" class="form-control" /></td>
+                            </tr>
+                        </tfoot>
+                        <tbody>
+                            @foreach (var item in group)
+                            {
+                                <tr>
+                                    <td hidden>@item.Project</td>
+                                    <td>@item.UnitCode</td>
+                                    <td>@item.StatusInventoryDB?.EDes</td>
+                                    <td>@item.FloorDB?.EDes</td>
+                                    <td>@item.ActivityDB?.EDes</td>
+                                    <td>@item.PhasesDB?.EDes</td>
+                                    <td>@item.GrossArea</td>
+                                    <td>@item.TargetPriceSqM</td>
+                                    <td>@item.TotalTargetPriceSqM</td>
+                                    <td>@item.OriginalPrice</td>
+                                    <td>@item.DiscountRate</td>
+                                    <td>@item.DiscountAmount</td>
+                                    <td>@item.PriceAfterDiscount</td>
+                                    <td>@item.PriceSale</td>
+                                    <td>@item.Description</td>
+                                    <td>@item.DateSale</td>
+                                    <td>@item.Note</td>
+                                    <td>
+                                        @if (item.Active == true)
+                                        {
+                                            
+                                            <span class="badge bg-success px-3 py-2">
+                                                
+                                                <i class="fas fa-eye me-1"></i> Active
+                                            </span>
+                                        }
+                                        else
+                                        {
+                                            <span class="badge bg-secondary px-3 py-2">
+                                                <i class="fas fa-eye-slash me-1"></i> UnActive
+                                            </span>
+                                        }
+                                    </td>
+                                    <td>@item.CreateDate?.ToString("yyyy-MM-dd")</td>
+                                    <td>@item.LastUpdate?.ToString("yyyy-MM-dd")</td>
+                                    <td>
+                                        @if (item.Active == true)
+                                        {
+                                            <div class="d-flex justify-content-center gap-2">
+                                                <a asp-action="Edit" asp-route-id="@item.ID" class="btn btn-sm btn-warning edit-btn">
+                                                    <i class="fas fa-pen"></i> Edit
+                                                </a>
+                                                <a asp-action="Delete" asp-route-id="@item.ID" class="btn btn-sm btn-danger delete-btn">
+                                                    <i class="fas fa-trash"></i> Delete
+                                                </a>
+                                            </div>
+                                        }else
+                                        {
+                                            <div class="d-flex justify-content-center gap-2">
+                                                <a class="btn btn-sm btn-warning edit-btn" style="pointer-events: none; color: gray; text-decoration: none;">
+                                                    <i class="fas fa-pen"></i> No Edit
+                                                </a>
+                                                <a class="btn btn-sm btn-danger delete-btn" style="pointer-events: none; color: gray; text-decoration: none;">
+                                                    <i class="fas fa-trash"></i> No Delete
+                                                </a>
+                                            </div>
+                                        }
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    }
+</div>
+
+<!-- Statistics Modal -->
+<div class="modal fade" id="statsModal" tabindex="-1" aria-labelledby="statsModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-scrollable">
+        <div class="modal-content">
+            <div class="modal-header bg-primary text-white">
+                <h5 class="modal-title" id="statsModalLabel">Project Statistics</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body" id="statsContent">
+                <div class="text-center py-4">
+                    <div class="spinner-border text-primary" role="status">
+                        <span class="visually-hidden">Loading...</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- Column Modal -->
+<div class="modal fade" id="columnModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-scrollable">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Column Visibility</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body" id="columnList">
+                <!-- يتم تعبئته تلقائيًا -->
+            </div>
+        </div>
+    </div>
+</div>
+@section Scripts {
+    <script>
+        function toggleTable(containerId, tableId) {
+            const tableContainer = document.getElementById(containerId);
+            const tableSelector = `#${tableId}`;
+
+            if (tableContainer.style.display === "none") {
+                tableContainer.style.display = "block";
+
+                // فعل DataTable لو أول مرة فقط
+                if (!$(tableSelector).hasClass('dataTable-initialized')) {
+                    initProjectTable(tableSelector);
+                    $(tableSelector).addClass('dataTable-initialized');
+                }
+            } else {
+                tableContainer.style.display = "none";
+            }
+        }
+
+        function initProjectTable(selector) {
+            const $table = $(selector);
+            if (!$table.length) return;
+
+            const table = $table.DataTable({
+                dom: 'Blfrtip',
+                buttons: [
+                    {
+                        extend: 'colvis',
+                        text: 'Show/Hide columns',
+                        action: function () {
+                            $('#columnModal').modal('show');
+                        }
+                    },
+                    {
+                        extend: 'collection',
+                        text: 'Export',
+                        buttons: ['excelHtml5', 'csvHtml5', 'pdfHtml5', 'print'],
+                        collectionLayout: 'fixed two-column'
+                    }
+                ],
+                orderCellsTop: true,
+                responsive: true,
+                fixedHeader: false,
+                scrollX: true,
+                lengthMenu: [[10, 20, 30, 50, 100, -1], [10, 20, 30, 50, 100, "All"]],
+                language: {
+                    search: "search :",
+                    lengthMenu: "Show _MENU_ Row",
+                    info: "Show _START_ To _END_ From _TOTAL_ Row",
+                    paginate: {
+                        next: "Next",
+                        previous: "Previous"
+                    }
+                },
+                initComplete: function () {
+                    const api = this.api();
+
+                    // ✅ تفعيل الفلاتر من التذييل
+                    api.columns().every(function () {
+                        const column = this;
+
+                        $('input, select', column.footer()).on('change keyup clear', function () {
+                            let val = $(this).val();
+
+                            // لو الفلتر فيه قيمة 0 (ID = 0) معناها "الكل" => لا فلترة
+                            if (val === "0") {
+                                column.search('', true, false).draw();
+                            } else {
+                                val = $.fn.dataTable.util.escapeRegex(val);
+                                column.search(val, true, false).draw();
+                            }
+                        });
+                    });
+
+                    // ⚙️ التحكم في الأعمدة - مودال
+                    $('#columnList').empty();
+                    api.columns().every(function (index) {
+                        const column = this;
+                        const colTitle = $(column.header()).text().trim();
+                        const checked = column.visible() ? 'checked' : '';
+
+                        $('#columnList').append(`
+                            <div class="form-check">
+                                <input class="form-check-input column-toggle" type="checkbox" value="${index}" id="col${index}" ${checked}>
+                                <label class="form-check-label" for="col${index}">${colTitle}</label>
+                            </div>
+                        `);
+                    });
+
+                    // التحكم في عناصر الجدول
+                    const tableWrapper = $table.closest('.datatable-wrapper');
+                    tableWrapper.find('.dataTables_length').appendTo(tableWrapper.find('#table_length'));
+                    tableWrapper.find('.dataTables_filter').appendTo(tableWrapper.find('#table_filter'));
+                    tableWrapper.find('.dt-buttons').appendTo(tableWrapper.find('#table_buttons'));
+                }
+            });
+        }
+
+        // ⚠️ on-delegation للـ column toggles
+        $(document).on('change', '#columnList .column-toggle', function () {
+            const index = parseInt($(this).val());
+            const $lastTable = $('.datatable.dataTable-initialized').last();
+            if ($lastTable.length) {
+                const table = $lastTable.DataTable();
+                const column = table.column(index);
+                column.visible(this.checked);
+            }
+        });
+
+        function loadStats(id) {
+            $('#statsContent').html(`
+                <div class="text-center py-4">
+                    <div class="spinner-border text-primary" role="status">
+                        <span class="visually-hidden">Loading...</span>
+                    </div>
+                </div>
+            `);
+
+            fetch(`/Inventories/GetProjectStatistics?id=${id}`)
+                .then(res => res.json())
+                .then(data => {
+                    let html = '';
+                    let hasData = false;
+                    let firstGroup = true;
+
+                    data.forEach((item, index) => {
+                        if (item.count === "") {
+                            if (!firstGroup) {
+                                html += `<hr class="my-4" />`;
+                            }
+
+                            html += `
+                                <div class="p-3 mb-3 rounded shadow-sm bg-light">
+                                    <h5 class="mb-0 fw-bold text-primary">${item.name}</h5>
+                                </div>
+                            `;
+
+                            html += `
+                                <table class="table table-bordered table-sm">
+                                    <thead class="table-secondary">
+                                        <tr>
+                                            <th>Name</th>
+                                            <th>Count</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                            `;
+
+                            firstGroup = false;
+                        } else {
+                            hasData = true;
+                            html += `<tr><td>${item.name}</td><td>${item.count}</td></tr>`;
+                        }
+
+                        const nextItem = data[index + 1];
+                        if ((nextItem && nextItem.count === "") || index === data.length - 1) {
+                            html += `</tbody></table>`;
+                        }
+                    });
+
+                    if (!hasData) {
+                        html = `<div class="text-muted text-center">No data available</div>`;
+                    }
+
+                    $('#statsContent').html(html);
+                });
+
+            const modal = new bootstrap.Modal(document.getElementById('statsModal'));
+            modal.show();
+
+        }
+
+    </script>
+}
+
+

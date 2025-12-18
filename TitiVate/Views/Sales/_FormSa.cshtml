@@ -1,0 +1,45 @@
+﻿@model Sales
+
+<form id="SalesForm">
+    @Html.AntiForgeryToken()
+    <input asp-for="ID" />
+    <div class="mb-3">
+        <label asp-for="Des" class="form-label">الاسم</label>
+        <input asp-for="Des" class="form-control" type="text" />
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="EDes" class="form-label">Name</label>
+        <input asp-for="EDes" class="form-control"/>
+    </div>
+    <div class="mb-3">
+        <label asp-for="Phone" class="form-label">Phone</label>
+        <input asp-for="Phone" class="form-control" type="text" />
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Email" class="form-label">Email</label>
+        <input asp-for="Email" class="form-control" />
+    </div>
+    <div class="mb-3">
+        <label asp-for="ReportingManager" class="form-label">ReportingManager</label>
+        <select asp-for="ReportingManager" class="form-select" asp-items="ViewBag.ReportingManager">
+            <option value="">-- Select ReportingManager --</option>
+        </select>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Job" class="form-label">Job</label>
+        <select asp-for="Job" class="form-select" asp-items="ViewBag.Job">
+            <option value="">-- Select Job --</option>
+        </select>
+    </div>
+    <div class="form-check mb-3">
+        <input asp-for="Show" class="form-check-input" type="checkbox" />
+        <label class="form-check-label" asp-for="Show">Visible</label>
+    </div>
+    
+
+
+</form>
+

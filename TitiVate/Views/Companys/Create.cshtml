@@ -1,0 +1,279 @@
+﻿@model Company
+@{
+    ViewData["Title"] = "Create";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<img src="~/Img/CompanyCover.jpg" class="img-fluid" />
+<br />
+<br>
+
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-12">
+            <form asp-action="Create">
+                <br />
+                @* Company Data *@
+                <p class="p-3 mb-2 bg-primary text-white fs-2">Company Data</p>
+                <div class="row">
+                    <div class="col-3">
+                        @* Company Name AR  *@ 
+                        <label> Company Name AR </label>
+                        <input asp-for="Des" class="form-control" id="inputEmail4" placeholder="Company Name AR" type="text" />
+                        <span asp-validation-for="Des" class="text-danger"></span>
+                    </div>
+                    <div class="col-3">
+                        @* Company Name EN *@
+                        <label> Company Name EN </label>
+                        <input asp-for="EDes" class="form-control" id="inputEmail4" placeholder="Company Name EN" type="text" />
+                        <span asp-validation-for="EDes" class="text-danger"></span>
+                    </div>
+                    <div class="col-3">
+                        @* Trade Name *@
+                        <label> Trade Name</label>
+                        <input asp-for="TradeName" class="form-control" id="inputEmail4" placeholder="Trade Name" type="text" />
+                        <span asp-validation-for="TradeName" class="text-danger"></span>
+                    </div>
+                    <div class="col-3">
+                        @* Address *@
+                        <label> Address</label>
+                        <input asp-for="Address" class="form-control" id="inputEmail4" placeholder="Address" type="text" />
+                        <span asp-validation-for="Address" class="text-danger"></span>
+                    </div>
+
+                </div>
+                <br />
+                <div class="row">
+                    <div class="col-3">
+                        @* Tax Number *@
+                        <label> Tax Number </label>
+                        <input asp-for="TaxNumber" class="form-control" id="inputEmail4" placeholder="Tax Number" type="text" />
+                        <span asp-validation-for="TaxNumber" class="text-danger"></span>
+
+                    </div>
+                    <div class="col-3">
+                        @* Commercial Register *@
+                        <label> Commercial Register </label>
+                        <input asp-for="CommercialRegister" class="form-control" id="inputEmail4" placeholder="Commercial Register" type="text" />
+                        <span asp-validation-for="CommercialRegister" class="text-danger"></span>
+
+                    </div>
+                    <div class="col-3">
+                        @* Number of employees *@
+                        <label>Number of employees</label>
+                        <input asp-for="NoEmployees" class="form-control" id="inputEmail4" placeholder="" type="text" />
+                        <span asp-validation-for="NoEmployees" class="text-danger"></span>
+
+                    </div>
+                    <div class="col-3">
+                        @* Year Establishment *@
+                        <label>Year Establishment</label>
+                        <input asp-for="YearEstablishment" class="form-control" id="inputEmail4" placeholder="YearEstablishment" type="text" />
+                        <span asp-validation-for="YearEstablishment" class="text-danger"></span>
+
+                    </div>
+                    <div class="col-3">
+                        @* Fax *@
+                        <label>Fax</label>
+                        <input asp-for="Fax" class="form-control" id="inputEmail4" placeholder="Fax" type="text" />
+                        <span asp-validation-for="Fax" class="text-danger"></span>
+                    </div>
+                    <div class="form-check form-switch col-3  d-flex align-items-center justify-content-center">
+                        <input asp-for="Active" class="form-check-input" type="checkbox" id="flexSwitchCheckChecked" checked>&nbsp;&nbsp;
+                        <label asp-for="Active" class="form-check-label" for="flexSwitchCheckChecked">Active</label>
+                    </div>
+                </div>
+                @* Company Social media *@
+                <p class="p-3 mb-2 bg-primary text-white fs-2">Company Social media</p>
+                <br />
+                <div class="row">
+                    <div class="col-3">
+                        @* WebSite *@
+                        <label>WebSite</label>
+                        <input asp-for="WebSite" class="form-control" id="inputEmail4" placeholder="WebSite" type="text" />
+                        <span asp-validation-for="WebSite" class="text-danger"></span>
+                    </div>
+                    <div class="col-3">
+                        @* Facebook *@
+                        <label>Facebook</label>
+                        <input asp-for="Facebook" class="form-control" id="inputEmail4" placeholder="Facebook" type="text" />
+                        <span asp-validation-for="Facebook" class="text-danger"></span>
+                    </div>
+                    <div class="col-3">
+                        @* Instagram *@
+                        <label>Instagram</label>
+                        <input asp-for="Instagram" class="form-control" id="inputEmail4" placeholder="Instagram" type="text" />
+                        <span asp-validation-for="Instagram" class="text-danger"></span>
+                    </div>
+                    <div class="col-3">
+                        @* TikTok *@
+                        <label>TikTok</label>
+                        <input asp-for="TikTok" class="form-control" id="inputEmail4" placeholder="TikTok" type="text" />
+                        <span asp-validation-for="TikTok" class="text-danger"></span>
+                    </div>
+                </div>
+                <br />
+                <div class="row">
+                    <div class="col-3">
+                        @* Snapchat *@
+                        <label>Snapchat</label>
+                        <input asp-for="Snapchat" class="form-control" id="inputEmail4" placeholder="Snapchat" type="text" />
+                        <span asp-validation-for="Snapchat" class="text-danger"></span>
+                    </div>
+                    <div class="col-3">
+                        @* LinkedIn *@
+                        <label>LinkedIn</label>
+                        <input asp-for="LinkedIn" class="form-control" id="inputEmail4" placeholder="LinkedIn" type="text" />
+                        <span asp-validation-for="LinkedIn" class="text-danger"></span>
+                    </div>
+                    <div class="col-3">
+                        @* X *@
+                        <label>X</label>
+                        <input asp-for="X" class="form-control" id="inputEmail4" placeholder="X" type="text" />
+                        <span asp-validation-for="X" class="text-danger"></span>
+                    </div>
+
+                </div>
+                <br />
+                @* Admin Data *@
+                <p class="p-3 mb-2 bg-primary text-white fs-2"> Admin Data</p>
+                <br />
+                <div class="row">
+                    <div class="col-3">
+                        @* EmpName *@
+                        <label>Name</label>
+                        <input asp-for="EmpName" class="form-control" id="inputEmail4" placeholder="Name" type="text" />
+                        <span asp-validation-for="EmpName" class="text-danger"></span>
+                    </div>
+                    <div class="col-3">
+                        @* JobTitle *@
+                        <label>Job Title</label>
+                        <input asp-for="JobTitle" class="form-control" id="inputEmail4" placeholder="Job Title" type="text" />
+                        <span asp-validation-for="JobTitle" class="text-danger"></span>
+                    </div>
+                    <div class="col-3">
+                        @* Email *@
+                        <label>Email</label>
+                        <input asp-for="Email" class="form-control" id="inputEmail4" placeholder="Email" type="Email" />
+                        <span asp-validation-for="Email" class="text-danger"></span>
+                    </div>
+                    <div class="col-3">
+                        @* Phone *@
+                        <label>Phone</label>
+                        <input asp-for="Phone" class="form-control" id="inputEmail4" placeholder="Phone" type="text" />
+                        <span asp-validation-for="Phone" class="text-danger"></span>
+                    </div>
+                </div>
+                <br />
+                @* Employee Data *@
+                <p class="p-3 mb-2 bg-primary text-white fs-2"> Employee Data</p>
+                <br />
+                <div class="row">
+                    <div class="col-3">
+                        @* EmpName *@
+                        <label>Name</label>
+                        <input asp-for="EmpName1" class="form-control" id="inputEmail4" placeholder="Name" type="text" />
+                        <span asp-validation-for="EmpName1" class="text-danger"></span>
+                    </div>
+                    <div class="col-3">
+                        @* JobTitle *@
+                        <label>Job Title</label>
+                        <input asp-for="JobTitle1" class="form-control" id="inputEmail4" placeholder="Job Title" type="text" />
+                        <span asp-validation-for="JobTitle1" class="text-danger"></span>
+                    </div>
+                    <div class="col-3">
+                        @* Email *@
+                        <label>Email</label>
+                        <input asp-for="Email1" class="form-control" id="inputEmail4" placeholder="Email" type="Email" />
+                        <span asp-validation-for="Email1" class="text-danger"></span>
+                    </div>
+                    <div class="col-3">
+                        @* Phone *@
+                        <label>Phone</label>
+                        <input asp-for="Phone1" class="form-control" id="inputEmail4" placeholder="Phone" type="text" />
+                        <span asp-validation-for="Phone1" class="text-danger"></span>
+                    </div>
+                </div>
+                <br />
+                @* Employee2 Data *@
+                <p class="p-3 mb-2 bg-primary text-white fs-2"> Employee Data</p>
+                <br />
+                <div class="row">
+                    <div class="col-3">
+                        @* EmpName *@
+                        <label>Name</label>
+                        <input asp-for="EmpName2" class="form-control" id="inputEmail4" placeholder="Name" type="text" />
+                        <span asp-validation-for="EmpName2" class="text-danger"></span>
+                    </div>
+                    <div class="col-3">
+                        @* JobTitle *@
+                        <label>Job Title</label>
+                        <input asp-for="JobTitle2" class="form-control" id="inputEmail4" placeholder="Job Title" type="text" />
+                        <span asp-validation-for="JobTitle2" class="text-danger"></span>
+                    </div>
+                    <div class="col-3">
+                        @* Email *@
+                        <label>Email</label>
+                        <input asp-for="Email2" class="form-control" id="inputEmail4" placeholder="Email" type="Email" />
+                        <span asp-validation-for="Email2" class="text-danger"></span>
+                    </div>
+                    <div class="col-3">
+                        @* Phone *@
+                        <label>Phone</label>
+                        <input asp-for="Phone2" class="form-control" id="inputEmail4" placeholder="Phone" type="text" />
+                        <span asp-validation-for="Phone2" class="text-danger"></span>
+                    </div>
+                </div>
+                <br />
+                @* Employee3 Data *@
+                <p class="p-3 mb-2 bg-primary text-white fs-2"> Employee Data</p>
+                <br />
+                <div class="row">
+                    <div class="col-3">
+                        @* EmpName *@
+                        <label>Name</label>
+                        <input asp-for="EmpName3" class="form-control" id="inputEmail4" placeholder="Name" type="text" />
+                        <span asp-validation-for="EmpName3" class="text-danger"></span>
+                    </div>
+                    <div class="col-3">
+                        @* JobTitle *@
+                        <label>Job Title</label>
+                        <input asp-for="JobTitle3" class="form-control" id="inputEmail4" placeholder="Job Title" type="text" />
+                        <span asp-validation-for="JobTitle3" class="text-danger"></span>
+                    </div>
+                    <div class="col-3">
+                        @* Email *@
+                        <label>Email</label>
+                        <input asp-for="Email3" class="form-control" id="inputEmail4" placeholder="Email" type="Email" />
+                        <span asp-validation-for="Email3" class="text-danger"></span>
+                    </div>
+                    <div class="col-3">
+                        @* Phone *@
+                        <label>Phone</label>
+                        <input asp-for="Phone3" class="form-control" id="inputEmail4" placeholder="Phone" type="text" />
+                        <span asp-validation-for="Phone3" class="text-danger"></span>
+                    </div>
+                </div>
+                <br />
+                <!--Data import by hidden-->
+                <input asp-for="CreateDate" type="hidden" />
+                <input asp-for="LastUpdate" type="hidden" />
+                <input asp-for="Logo" type="hidden" />
+                @* submit *@
+                <div class="row">
+                    <div class="col-6 d-grid gap-2">
+                        <input type="submit" class="btn btn-outline-success btn-lg btn-block" value="Save" />
+                    </div>
+                    <div class="col-6 d-grid gap-2">
+                        <a asp-action="Index" class="btn btn-outline-dark btn-lg btn-block">Back to List</a>
+                    </div>
+                </div>
+                <br /><br>
+            </form>
+        </div>
+    </div>
+</div>
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

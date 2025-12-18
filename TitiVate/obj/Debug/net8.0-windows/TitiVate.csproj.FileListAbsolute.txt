@@ -1,0 +1,9 @@
+D:\EPR\TitiVate\TitiVate\obj\Debug\net8.0-windows\TitiVate.csproj.AssemblyReference.cache
+D:\EPR\TitiVate\TitiVate\obj\Debug\net8.0-windows\rpswa.dswa.cache.json
+D:\EPR\TitiVate\TitiVate\obj\Debug\net8.0-windows\TitiVate.GeneratedMSBuildEditorConfig.editorconfig
+D:\EPR\TitiVate\TitiVate\obj\Debug\net8.0-windows\TitiVate.AssemblyInfoInputs.cache
+D:\EPR\TitiVate\TitiVate\obj\Debug\net8.0-windows\TitiVate.AssemblyInfo.cs
+D:\EPR\TitiVate\TitiVate\obj\Debug\net8.0-windows\TitiVate.csproj.CoreCompileInputs.cache
+D:\EPR\TitiVate\TitiVate\obj\Debug\net8.0-windows\TitiVate.MvcApplicationPartsAssemblyInfo.cache
+D:\EPR\TitiVate\TitiVate\obj\Debug\net8.0-windows\TitiVate.RazorAssemblyInfo.cache
+D:\EPR\TitiVate\TitiVate\obj\Debug\net8.0-windows\TitiVate.RazorAssemblyInfo.cs

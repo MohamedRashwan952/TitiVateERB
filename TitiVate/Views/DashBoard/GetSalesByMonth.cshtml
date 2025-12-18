@@ -1,0 +1,64 @@
+﻿@model List<SalesByMonthViewModel>
+
+@{
+    ViewData["Title"] = "Monthly Sales Trend";
+    var grouped = Model
+        .GroupBy(x => x.Project)
+        .Select(g => new
+        {
+            Project = g.Key,
+            UnitsPerMonth = Enumerable.Range(1, 12)
+                .Select(m => g.FirstOrDefault(x => x.Month == m)?.Units ?? 0)
+                .ToArray()
+        }).ToList();
+
+    var chartDataJson = Newtonsoft.Json.JsonConvert.SerializeObject(grouped);
+}
+
+<h4 class="text-center my-3">Monthly Sales Trend (Units Sold)</h4>
+<div id="salesChart" style="max-height: 500px;"></div>
+
+@section Scripts {
+    <script src="~/lib/apexcharts/apexcharts.min.js"></script>
+    <script>
+        const chartData = @Html.Raw(chartDataJson);
+
+        const options = {
+            chart: {
+                type: 'line',
+                height: 450,
+                zoom: { enabled: true }
+            },
+            series: chartData.map(p => ({
+                name: p.Project,
+                data: p.UnitsPerMonth
+            })),
+            xaxis: {
+                categories: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun',
+                             'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
+                title: { text: 'Month' }
+            },
+            yaxis: {
+                title: { text: 'Units Sold' },
+                min: 0
+            },
+            stroke: {
+                curve: 'smooth',
+                width: 2
+            },
+            markers: {
+                size: 4
+            },
+            tooltip: {
+                shared: true,
+                intersect: false
+            },
+            legend: {
+                position: 'top'
+            }
+        };
+
+        const chart = new ApexCharts(document.querySelector("#salesChart"), options);
+        chart.render();
+    </script>
+}

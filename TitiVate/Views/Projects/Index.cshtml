@@ -1,0 +1,194 @@
+﻿@model IEnumerable<Projects>
+@{
+    ViewData["Title"] = "Projects";
+}
+<style>
+    .swal-wide {
+        width: 95% !important; /* عرض كبير */
+        max-width: 95% !important;
+    }
+
+</style>
+<!-- زر إضافة -->
+<div class="d-flex justify-content-center gap-4 my-4 flex-wrap" style="max-width: 60%; margin: auto;">
+    <div class="shadow rounded-3 p-4 bg-white text-center border border-success" style="width: 220px;">
+        <i class="fas fa-user-plus text-success mb-2" style="font-size: 1.8rem;"></i>
+        <div class="fw-bold mb-2 text-success">Add New</div>
+        <button class="btn btn-outline-success btn-lg w-100" id="btnAdd">
+            <i class="fas fa-plus-circle me-1"></i> New @ViewData["Title"]
+        </button>
+    </div>
+</div>
+
+<!-- جدول البيانات -->
+<div class="container py-4">
+    <table class="table table-hover table-bordered text-center" id="example">
+        <thead class="table-light">
+            <tr>
+                <th>ID</th>
+                <th>Des</th>
+                <th>EDes</th>
+                <th>Address</th>
+                <th>Location</th>
+                <th>Developer</th>
+                <th>Start</th>
+                <th>End</th>
+                <th>Units</th>
+                <th>Show</th>
+                <th>Actions</th>
+                <th> SalesDirectRate</th>
+                <th> SalesDirectPer             </th>
+                <th> SalesManagerDirectRate     </th>
+                <th> SalesManagerDirectPer      </th>
+                <th> HeadOfSalesDirectPer       </th>
+                <th> OperationDirectRate        </th>
+                <th> OperationDirectPer         </th>
+                <th> SalesInDirectRate          </th>
+                <th> SalesInDirectPer           </th>
+                <th> SalesManagerInDirectRate   </th>
+                <th> SalesManagerInDirectPer    </th>
+                <th> HeadOfSalesInDirectRate    </th>
+                <th> HeadOfSalesInDirectPer     </th>
+                <th> OperationInDirectRate      </th>
+                <th> OperationInDirectPer       </th>
+                <th> BrokerCompanyInDirectRate  </th>
+                <th> BrokerCompanyInDirectPer   </th>
+                <th> SalesIncentiveInDirectRate </th>
+                <th> SalesIncentiveInDirectPer  </th>
+                <th> TeamLeaderInDirectRate     </th>
+                <th> TeamLeaderInDirectPer      </th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr data-id="@item.ID">
+                    <td>@item.ID</td>
+                    <td>@item.Des</td>
+                    <td>@item.EDes</td>
+                    <td>@item.Address</td>
+                    <td>@item.LocationDB?.Des</td>
+                    <td>@item.DevComDB?.Des</td>
+                    <td>@item.StartDate?.ToString("yyyy-MM-dd")</td>
+                    <td>@item.EndDate?.ToString("yyyy-MM-dd")</td>
+                    <td>@item.TotalUnits</td>
+                    <td>
+                        <span class="badge @(item.Show ? "bg-primary" : "bg-secondary")">
+                            @(item.Show ? "Visible" : "Hidden")
+                        </span>
+                    </td>
+                    <td> @item.SalesDirectRate            </td>
+                    <td> @item.SalesDirectPer             </td>
+                    <td> @item.SalesManagerDirectRate     </td>
+                    <td> @item.SalesManagerDirectPer      </td>
+                    <td> @item.HeadOfSalesDirectRate      </td>
+                    <td> @item.HeadOfSalesDirectPer       </td>
+                    <td> @item.OperationDirectRate        </td>
+                    <td> @item.OperationDirectPer         </td>
+                    <td> @item.SalesInDirectRate          </td>
+                    <td> @item.SalesInDirectPer           </td>
+                    <td> @item.SalesManagerInDirectRate   </td>
+                    <td> @item.SalesManagerInDirectPer    </td>
+                    <td> @item.HeadOfSalesInDirectRate    </td>
+                    <td> @item.HeadOfSalesInDirectPer     </td>
+                    <td> @item.OperationInDirectRate      </td>
+                    <td> @item.OperationInDirectPer       </td>
+                    <td> @item.BrokerCompanyInDirectRate  </td>
+                    <td> @item.BrokerCompanyInDirectPer   </td>
+                    <td> @item.SalesIncentiveInDirectRate </td>
+                    <td> @item.SalesIncentiveInDirectPer  </td>
+                    <td> @item.TeamLeaderInDirectRate     </td>
+                    <td> @item.TeamLeaderInDirectPer      </td>
+                    <td>
+                        <div class="d-flex justify-content-center gap-2">
+                            <button class="btn btn-sm btn-warning edit-btn">
+                                <i class="fas fa-pen"></i> Edit
+                            </button>
+                            <button class="btn btn-sm btn-danger delete-btn">
+                                <i class="fas fa-trash"></i> Delete
+                            </button>
+                        </div>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+<div class="modal fade" id="columnModal" tabindex="-1" aria-labelledby="columnModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content border-0 shadow">
+            <div class="modal-header bg-dark text-white">
+                <h5 class="modal-title" id="columnModalLabel"><i class="fas fa-eye me-2"></i> Show/Hide Columns</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body" id="columnList">
+                <!-- سيتم توليد العناصر هنا -->
+            </div>
+        </div>
+    </div>
+</div>
+<div id="modalContainer"></div>
+
+@section Scripts {
+    <script>
+        $(document).ready(function () {
+            $('#activityTable').DataTable();
+
+            $('#btnAdd').on('click', function () {
+                loadForm();
+            });
+
+            $(document).on('click', '.edit-btn', function () {
+                const id = $(this).closest('tr').data('id');
+                loadForm(id);
+            });
+
+            $(document).on('click', '.delete-btn', function () {
+                const id = $(this).closest('tr').data('id');
+                Swal.fire({
+                    title: 'Are you sure?',
+                    text: "This will delete the record!",
+                    icon: 'warning',
+                    showCancelButton: true,
+                    confirmButtonText: 'Yes, delete it!'
+                }).then((result) => {
+                    if (result.isConfirmed) {
+                        $.post('/Projects/Delete', { id }, function (res) {
+                            if (res.success) location.reload();
+                        });
+                    }
+                });
+            });
+
+            function loadForm(id = 0) {
+                $.get('/Projects/GetForm', { id }, function (html) {
+                     Swal.fire({
+            title: id === 0 ? 'Add CaseLabels' : 'Edit CaseLabels',
+            html: html,
+            showCancelButton: true,
+            confirmButtonText: 'Save',
+            focusConfirm: false,
+            customClass: {
+                popup: 'swal-wide' // كلاس مخصص
+            },
+            preConfirm: () => {
+                const formData = $('#activityForm').serialize();
+                return $.post('/Projects/Save', formData)
+                    .then(res => {
+                        if (!res.success) throw new Error("Save failed");
+                        return res;
+                    });
+            }
+        }).then(result => {
+                        if (result.isConfirmed) location.reload();
+                    });
+                });
+            }
+        });
+
+
+       
+
+    </script>
+}

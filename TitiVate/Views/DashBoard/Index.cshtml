@@ -1,0 +1,208 @@
+﻿@{
+    ViewData["Title"] = "Dashboard";
+}
+
+<style>
+    .card-header {
+        font-size: 1rem;
+        font-weight: bold;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        background-color: #f8f9fa;
+    }
+
+    .dashboard-icon {
+        font-size: 1.2rem;
+        color: #0d6efd;
+    }
+
+    .table-sm th, .table-sm td {
+        padding: 0.4rem 0.6rem;
+        font-size: 0.9rem;
+    }
+
+    .apexcharts-title-text {
+        font-size: 16px !important;
+        font-weight: 500;
+    }
+</style>
+
+<div class="row">
+    <!-- Box 1: Total Units per Project -->
+    <div class="col-lg-6 mb-4">
+        <div class="card shadow-sm border-0">
+            <div class="card-header bg-white">
+                <i class="bi bi-box-seam dashboard-icon"></i>
+                Total Units per Project
+            </div>
+            <div class="card-body">
+                <div id="dashboard-pie-projects" style="height:350px;"></div>
+                <div id="dashboard-pie-details" class="mt-3"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Box 2: Status per Project -->
+    <div class="col-lg-6 mb-4">
+        <div class="card shadow-sm border-0">
+            <div class="card-header bg-white">
+                <i class="bi bi-bar-chart-steps dashboard-icon"></i>
+                Inventory Status per Project
+            </div>
+            <div class="card-body">
+                <div id="dashboard-status-projects" style="height:350px;"></div>
+                <div id="dashboard-status-details" class="mt-3"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Box 3: Phases per Project -->
+    <div class="col-lg-6 mb-4">
+        <div class="card shadow-sm border-0">
+            <div class="card-header bg-white">
+                <i class="bi bi-diagram-3 dashboard-icon"></i>
+                Phases per Project
+            </div>
+            <div class="card-body">
+                <div id="dashboard-phases-projects" style="height:350px;"></div>
+                <div id="dashboard-phases-details" class="mt-3"></div>
+            </div>
+        </div>
+    </div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/apexcharts"></script>
+<script>
+    // ✅ 1. Pie Chart: Total Units per Project
+    fetch('/DashBoard/GetProjectSummary')
+        .then(res => res.json())
+        .then(data => {
+            const labels = data.map(x => x.project);
+            const series = data.map(x => x.count);
+
+            // ✅ Render Pie Chart
+            new ApexCharts(document.querySelector("#dashboard-pie-projects"), {
+                chart: { type: 'pie', height: 350 },
+                labels: labels,
+                series: series,
+                title: { text: "Units Count per Project" }
+            }).render();
+
+            // ✅ Summary Cards
+            let boxHtml = `<div class="d-flex flex-wrap gap-3 justify-content-start mt-3">`;
+
+            data.forEach(d => {
+                boxHtml += `
+                    <div class="d-flex align-items-center bg-white border rounded shadow-sm p-3" style="min-width: 220px;">
+                        <div class="me-3">
+                            <i class="fas fa-building text-primary fs-3"></i>
+                        </div>
+                        <div>
+                            <div class="fw-bold">${d.project}</div>
+                            <div class="text-muted">Total: <span class="fw-bold text-primary">${d.count}</span></div>
+                        </div>
+                    </div>`;
+            });
+
+            boxHtml += `</div>`;
+
+            document.querySelector("#dashboard-pie-projects").insertAdjacentHTML("afterend", boxHtml);
+        });
+
+
+    // ✅ 2. Stacked Column Chart: Status per Project
+    fetch('/DashBoard/GetProjectStatusPricesSummary')
+     .then(res => res.json())
+     .then(data => {
+         const projects = [...new Set(data.map(x => x.project))];
+         const statuses = [...new Set(data.map(x => x.status))];
+
+         const series = statuses.map(status => {
+             return {
+                 name: status,
+                 data: projects.map(p => {
+                     const item = data.find(d => d.project === p && d.status === status);
+                     return item ? item.unitCount : 0;
+                 })
+             };
+         });
+
+         new ApexCharts(document.querySelector("#dashboard-status-projects"), {
+             chart: { type: 'bar', stacked: true, height: 350 },
+             plotOptions: { bar: { horizontal: false } },
+             xaxis: { categories: projects },
+             series: series,
+             title: { text: "Status Distribution by Project" }
+         }).render();
+
+         // ✅ Styled Cards with FontAwesome Icons
+         let html = `<div class="d-flex flex-wrap gap-3 mt-4">`;
+
+         data.forEach(d => {
+             html += `
+                 <div class="d-flex align-items-center bg-white border rounded shadow-sm p-3" style="min-width: 250px;">
+                     <div class="me-3">
+                         <i class="fa-solid fa-diagram-project text-success fs-3"></i>
+                     </div>
+                     <div>
+                         <div class="fw-bold">${d.project}</div>
+                         <div class="text-muted">${d.status}</div>
+                         <div class="fw-bold text-primary">Units: ${d.unitCount}</div>
+                     </div>
+                 </div>
+             `;
+         });
+
+         html += `</div>`;
+         document.getElementById("dashboard-status-details").innerHTML = html;
+     });
+
+    // ✅ 3. Stacked Column Chart: Phases per Project
+    fetch('/DashBoard/GetProjectPhasePricesSummary')
+    .then(res => res.json())
+    .then(data => {
+        const projects = [...new Set(data.map(x => x.project))];
+        const phases = [...new Set(data.map(x => x.phase))];
+
+        const series = phases.map(phase => {
+            return {
+                name: phase,
+                data: projects.map(p => {
+                    const item = data.find(d => d.project === p && d.phase === phase);
+                    return item ? item.unitCount : 0;
+                })
+            };
+        });
+
+        new ApexCharts(document.querySelector("#dashboard-phases-projects"), {
+            chart: { type: 'bar', stacked: true, height: 350 },
+            plotOptions: { bar: { horizontal: false } },
+            xaxis: { categories: projects },
+            series: series,
+            title: { text: "Phase Distribution by Project" }
+        }).render();
+
+        // ✅ Styled Cards with FontAwesome Icons
+        let html = `<div class="d-flex flex-wrap gap-3 mt-4">`;
+
+        data.forEach(d => {
+            html += `
+                <div class="d-flex align-items-center bg-white border rounded shadow-sm p-3" style="min-width: 250px;">
+                    <div class="me-3">
+                        <i class="fa-solid fa-cubes-stacked text-warning fs-2"></i>
+                    </div>
+                    <div>
+                        <div class="fw-bold">${d.project}</div>
+                        <div class="text-muted">${d.phase}</div>
+                        <div class="fw-bold text-primary">Units: ${d.unitCount}</div>
+                    </div>
+                </div>
+            `;
+        });
+
+        html += `</div>`;
+        document.getElementById("dashboard-phases-details").innerHTML = html;
+    });
+
+
+</script>

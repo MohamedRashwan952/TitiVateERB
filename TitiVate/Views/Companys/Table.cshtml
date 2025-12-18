@@ -1,0 +1,163 @@
+﻿@model IEnumerable<Company>
+
+@{
+    ViewData["Title"] = "Company Table";
+}
+
+<div class="d-flex justify-content-center gap-4 my-4 flex-wrap" style="max-width: 60%; margin: auto;">
+    <div class="shadow rounded-3 p-4 bg-white text-center border border-success" style="width: 220px;">
+        <i class="fas fa-user-plus text-success mb-2" style="font-size: 1.8rem;"></i>
+        <div class="fw-bold mb-2 text-success">Add New</div>
+        <a asp-action="Create" class="btn btn-outline-success btn-lg w-100" id="btnAdd">
+            <i class="fas fa-plus-circle me-1"></i> New @ViewData["Title"]
+        </a>
+    </div>
+</div>
+
+<div class="container py-4">
+    <div class="d-flex flex-wrap justify-content-between align-items-center mb-4">
+        <div id="table_filter" class="me-auto mb-2 mb-md-0"></div>
+        <div id="table_buttons" class="mx-2 mb-2 mb-md-0"></div>
+        <div id="table_length" class="ms-auto mb-2 mb-md-0"></div>
+    </div>
+
+    <div id="tableContainer">
+        <table id="example" class="table table-hover table-bordered align-middle text-center" style="width:100%">
+            <thead class="table-light">
+                <tr>
+                    <th>Des</th>
+                    <th>EDes</th>
+                    <th>TradeName</th>
+                    <th>TaxNumber</th>
+                    <th>CommercialRegister</th>
+                    <th>Address</th>
+                    <th>Fax</th>
+                    <th>EmpName</th>
+                    <th>JobTitle</th>
+                    <th>Email</th>
+                    <th>Phone</th>
+                    <th>EmpName1</th>
+                    <th>JobTitle1</th>
+                    <th>Email1</th>
+                    <th>Phone1</th>
+                    <th>EmpName2</th>
+                    <th>JobTitle2</th>
+                    <th>Email2</th>
+                    <th>Phone2</th>
+                    <th>EmpName3</th>
+                    <th>JobTitle3</th>
+                    <th>Email3</th>
+                    <th>Phone4</th>
+                    <th>WebSite</th>
+                    <th>Facebook</th>
+                    <th>Instagram</th>
+                    <th>TikTok</th>
+                    <th>Snapchat</th>
+                    <th>LinkedIn</th>
+                    <th>X</th>
+                    <th>NoEmployees</th>
+                    <th>YearEstablishment</th>
+                    <th>Active</th>
+
+                    <td>CreateDate</td>
+                    <td>LastUpdate</td>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    <tr data-id="@item.ID">
+                        <td>@item.Des</td>
+                        <td>@item.EDes</td>
+                        <td>@item.TradeName</td>
+                        <td>@item.TaxNumber</td>
+                        <td>@item.CommercialRegister</td>
+                        <td>@item.Address</td>
+                        <td>@item.Fax</td>
+                        <td>@item.EmpName</td>
+                        <td>@item.JobTitle</td>
+                        <td>@item.Email</td>
+                        <td>@item.Phone</td>
+                        <td>@item.EmpName1</td>
+                        <td>@item.JobTitle1</td>
+                        <td>@item.Email1</td>
+                        <td>@item.Phone1</td>
+                        <td>@item.EmpName2</td>
+                        <td>@item.JobTitle2</td>
+                        <td>@item.Email2</td>
+                        <td>@item.Phone2</td>
+                        <td>@item.EmpName3</td>
+                        <td>@item.JobTitle3</td>
+                        <td>@item.Email3</td>
+                        <td>@item.Phone3</td>
+                        <td>@item.WebSite</td>
+                        <td>@item.Facebook</td>
+                        <td>@item.Instagram</td>
+                        <td>@item.TikTok</td>
+                        <td>@item.Snapchat</td>
+                        <td>@item.LinkedIn</td>
+                        <td>@item.X</td>
+                        <td>@item.NoEmployees</td>
+                        <td>@item.YearEstablishment</td>
+                        <td>
+                            @if (item.Active)
+                            {
+                                <span class="badge bg-success px-3 py-2">
+                                    <i class="fas fa-eye me-1"></i> Visible
+                                </span>
+                            }
+                            else
+                            {
+                                <span class="badge bg-secondary px-3 py-2">
+                                    <i class="fas fa-eye-slash me-1"></i> Hidden
+                                </span>
+                            }
+                        </td>
+                        <td>@item.CreateDate?.ToString("yyyy-MM-dd")</td>
+                        <td>@item.LastUpdate?.ToString("yyyy-MM-dd")</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<!-- ✅ هذا div محتوى الأعمدة، سيتم نسخه في SweetAlert -->
+<div class="modal fade" id="columnModal" tabindex="-1" aria-labelledby="columnModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content border-0 shadow">
+            <div class="modal-header bg-dark text-white">
+                <h5 class="modal-title" id="columnModalLabel"><i class="fas fa-eye me-2"></i> Show/Hide Columns</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body" id="columnList">
+                <!-- سيتم توليد العناصر هنا -->
+            </div>
+        </div>
+    </div>
+</div>
+@section Scripts {
+    <script>
+        $(document).ready(function () {
+            $('.delete').click(function () {
+                const id = $(this).data('id')
+                Swal.fire({
+                    title: 'Delete?',
+                    text: 'Are you sure?',
+                    icon: 'warning',
+                    showCancelButton: true,
+                    confirmButtonColor: '#d33',
+                    confirmButtonText: 'Delete'
+                }).then((result) => {
+                    if (result.isConfirmed) {
+                        $.post('/Companys/Delete/' + id, function () {
+                            location.reload()
+                        })
+                    }
+                })
+            })
+
+            $('#companyTable').DataTable()
+        })
+    </script>
+}

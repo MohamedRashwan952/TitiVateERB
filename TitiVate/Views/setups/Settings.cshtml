@@ -1,0 +1,76 @@
+﻿@model List<WXSetGr>
+
+@{
+    ViewData["Title"] = "الإعدادات";
+}
+<style>
+    .setting-card {
+        transition: all 0.3s ease;
+        background-color: #f8f9fa;
+    }
+
+        .setting-card:hover {
+            background-color: #e9f3ff;
+            box-shadow: 0 6px 20px rgba(0, 123, 255, 0.1);
+            transform: translateY(-4px);
+        }
+
+        .setting-card .title {
+            font-size: 1rem;
+        }
+
+        .setting-card .subtitle {
+            font-size: 0.85rem;
+        }
+</style>
+
+@* 
+<form asp-action="SyncPermissions" method="post">
+    <button type="submit" class="btn btn-primary mt-3">
+        <i class="fas fa-sync-alt me-1"></i> تحديث الصلاحيات
+    </button>
+</form> *@
+
+@if (TempData["Msg"] != null)
+{
+    <div class="alert alert-info mt-2">
+        @TempData["Msg"]
+    </div>
+}
+
+<div class="container mt-5">
+
+    <!-- 🔷 Main Title -->
+    <div class="text-center mb-5">
+        <h2 class="fw-bold text-dark">
+            <i class="bi bi-gear-fill text-primary me-2"></i>
+            System Settings
+        </h2>
+        <p class="text-muted">Manage your system groups and pages</p>
+    </div>
+
+    @foreach (var group in Model)
+    {
+        <div class="mb-5 p-4 bg-white border rounded-4 shadow-sm">
+            <h4 class="text-primary fw-semibold border-start border-4 ps-3 mb-4">
+                @group.EDes
+            </h4>
+
+            <div class="d-grid gap-4" style="grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));">
+                @foreach (var item in group.WXSets)
+                {
+                    <div class="setting-card text-center p-4 bg-light border rounded-4 shadow-sm">
+                        <div class="icon mb-3">
+                            <i class="@item.IconClass text-primary" style="font-size: 2.5rem;"></i>
+                        </div>
+                        <div class="title fw-semibold mb-1">@item.EDes</div>
+                        <div class="subtitle text-muted small mb-3">Row Count: @item.RowCoun</div>
+                        <a class="btn btn-sm btn-outline-primary w-100" href="@Url.Action(item.AspAc, item.AspCont)">
+                            Open Page
+                        </a>
+                    </div>
+                }
+            </div>
+        </div>
+    }
+</div>

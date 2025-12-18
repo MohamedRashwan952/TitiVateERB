@@ -1,0 +1,88 @@
+{
+  "version": "3.0",
+  "defaultProvider": "cdnjs",
+  "libraries": [
+    {
+      "library": "font-awesome@7.0.0",
+      "destination": "wwwroot/lib/font-awesome/"
+    },
+    {
+      "library": "datatables.net@1.13.6",
+      "destination": "wwwroot/DataTable/datatables.net/",
+      "files": [
+        "jquery.dataTables.min.js"
+      ]
+    },
+    {
+      "library": "datatables.net-bs5@1.13.6",
+      "destination": "wwwroot/DataTable/datatables.net-bs5/"
+    },
+    {
+      "library": "datatables.net-buttons@2.4.1",
+      "destination": "wwwroot/DataTable/datatables.net-buttons/",
+      "files": [
+        "js/dataTables.buttons.min.js",
+        "js/buttons.print.min.js",
+        "js/buttons.html5.min.js",
+        "js/buttons.flash.min.js",
+        "js/buttons.colVis.min.js"
+      ]
+    },
+    {
+      "library": "datatables.net-buttons-bs5@2.4.1",
+      "destination": "wwwroot/DataTable/datatables.net-buttons-bs5/"
+    },
+    {
+      "library": "jszip@3.10.1",
+      "destination": "wwwroot/DataTable/jszip/",
+      "files": [
+        "jszip.min.js"
+      ]
+    },
+    {
+      "library": "pdfmake@0.2.7",
+      "destination": "wwwroot/DataTable/pdfmake/",
+      "files": [
+        "pdfmake.min.js",
+        "vfs_fonts.min.js",
+        "fonts/Roboto/Roboto-Italic.ttf",
+        "fonts/Roboto/Roboto-Medium.ttf",
+        "fonts/Roboto/Roboto-MediumItalic.ttf",
+        "fonts/Roboto/Roboto-Regular.ttf"
+      ]
+    },
+    {
+      "library": "datatables.net-fixedheader@3.4.0",
+      "destination": "wwwroot/DataTable/datatables.net-fixedheader/",
+      "files": [
+        "dataTables.fixedHeader.min.js"
+      ]
+    },
+    {
+      "library": "datatables.net-fixedheader-bs5@3.4.0",
+      "destination": "wwwroot/DataTable/datatables.net-fixedheader-bs5/"
+    },
+    {
+      "library": "apexcharts@5.3.2",
+      "destination": "wwwroot/js/apexcharts/",
+      "files": [
+        "apexcharts.min.js"
+      ]
+    },
+    {
+      "library": "sweetalert2@11.22.2",
+      "destination": "wwwroot/lib/sweetalert2/",
+      "files": [
+        "sweetalert2.min.js",
+        "sweetalert2.min.css"
+      ]
+    },
+    {
+      "library": "xlsx@0.18.5",
+      "destination": "wwwroot/DataTable/xlsx/",
+      "files": [
+        "xlsx.full.min.js"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,155 @@
+﻿@inject Microsoft.AspNetCore.Antiforgery.IAntiforgery Antiforgery
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="csrf-token" content="@Antiforgery.GetAndStoreTokens(Context).RequestToken" />
+    <title>@ViewData["Title"]</title>
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="~/img/LogoWeb.ico" />
+
+    <!-- Bootstrap & Font Awesome -->
+    <link href="~/lib/bootstrap/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="~/lib/font-awesome/css/all.min.css" rel="stylesheet" />
+
+    <!-- DataTables CSS -->
+    <link rel="stylesheet" href="~/DataTable/datatables.net-bs5/datatables.bootstrap5.css" />
+    <link rel="stylesheet" href="~/DataTable/datatables.net-buttons-bs5/buttons.bootstrap5.css" />
+    <link rel="stylesheet" href="~/DataTable/datatables.net-fixedheader/fixedHeader.bootstrap5.min.css" />
+    <link href="~/lib/sweetalert2/sweetalert2.min.css" rel="stylesheet" />
+    <!-- موقعك -->
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link href="~/datatable/datatable.css" rel="stylesheet" />
+    <link rel="stylesheet" href="~/TitiVate.styles.css" asp-append-version="true" />
+
+</head>
+<body>
+    @await Component.InvokeAsync("Navbar")
+
+    <main class="py-5 bg-light min-vh-100 d-flex flex-column justify-content-between">
+
+        <!-- 🟨 المحتوى -->
+        <section class="flex-grow-1 d-flex align-items-center">
+            <div class="container bg-white col-lg-10 col-xl-9 rounded-4 shadow p-5">
+                <div class="row">
+                    @RenderBody()
+                </div>
+            </div>
+        </section>
+
+        <!-- 🟥 الفوتر -->
+        <footer class="py-4 bg-dark mt-5 rounded-top">
+            <div class="container text-center">
+                <p class="m-0 text-white-50">
+                    &copy; @DateTime.Now.Year - Your Website
+                </p>
+            </div>
+        </footer>
+
+    </main>
+
+    <!-- المودال -->
+    <div class="modal fade" id="Modelopensavelog" tabindex="-1" aria-labelledby="changePasswordLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <form asp-controller="Account" asp-action="ResetPassword" method="post">
+                    @Html.AntiForgeryToken()
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="changePasswordLabel">Change Password</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                    </div>
+
+                    <div class="modal-body">
+                        @if (TempData["ChangePasswordError"] != null)
+                        {
+                            <div class="alert alert-danger">@TempData["ChangePasswordError"]</div>
+                        }
+                        @if (TempData["ChangePasswordSuccess"] != null)
+                        {
+                            <div class="alert alert-success">@TempData["ChangePasswordSuccess"]</div>
+                        }
+
+                        <div class="mb-3">
+                            <label for="OldPassword" class="form-label">Old Password</label>
+                            <input type="password" class="form-control" id="OldPassword" name="OldPassword" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="NewPassword" class="form-label">New Password</label>
+                            <input type="password" class="form-control" id="NewPassword" name="NewPassword" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="ConfirmPassword" class="form-label">Confirm Password</label>
+                            <input type="password" class="form-control" id="ConfirmPassword" name="ConfirmPassword" required>
+                        </div>
+                    </div>
+
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                        <button type="submit" class="btn btn-primary">Change Password</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- jQuery & Bootstrap -->
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/lib/sweetalert2/sweetalert2.min.js"></script>
+
+    <!-- DataTables الأساسية -->
+    <script src="~/DataTable/datatables.net/jquery.datatables.min.js"></script>
+    <script src="~/DataTable/datatables.net-bs5/datatables.bootstrap5.js"></script>
+
+    <!-- DataTables: الإضافات -->
+    <script src="~/DataTable/datatables.net-buttons/js/datatables.buttons.min.js"></script>
+    <script src="~/DataTable/datatables.net-buttons/js/buttons.colvis.min.js"></script>
+    <script src="~/DataTable/datatables.net-buttons/js/buttons.flash.min.js"></script>
+    <script src="~/DataTable/datatables.net-buttons/js/buttons.html5.min.js"></script>
+    <script src="~/DataTable/datatables.net-buttons/js/buttons.print.min.js"></script>
+    <script src="~/DataTable/datatables.net-buttons-bs5/buttons.bootstrap5.js"></script>
+    <!-- DataTables: FixedHeader -->
+    <script src="~/DataTable/datatables.net-fixedheader/datatables.fixedheader.min.js"></script>
+
+    <!-- DataTables: تصدير PDF و Excel -->
+    <script src="~/DataTable/jszip/jszip.min.js"></script>
+    <script src="~/DataTable/pdfmake/pdfmake.min.js"></script>
+    <script src="~/DataTable/pdfmake/vfs_fonts.min.js"></script>
+    <script src="~/datatable/xlsx/xlsx.full.min.js"></script>
+    <!-- ملفات JS الخاصة بالموقع -->
+    <script src="~/js/website.js"></script>
+    <script src="~/datatable/datatable.js"></script>
+
+
+    @section Scripts {
+        <script>
+
+
+            document.getElementById("btnlogrowpost")?.addEventListener("click", function () {
+                fetch("/Log/LogButtonClick?buttonId=btnlogrowpost");
+            });
+            document.addEventListener('DOMContentLoaded', function () {
+                const modalEl = document.getElementById('Modelopensavelog');
+                const modal = bootstrap.Modal.getOrCreateInstance(modalEl);
+
+                // افتح المودال تلقائيًا إذا يوجد خطأ أو نجاح
+                @if (TempData["ChangePasswordError"] != null || TempData["ChangePasswordSuccess"] != null)
+                {
+                        <text>
+                            modal.show();
+                        </text>
+                }
+
+                // تسجيل فتح المودال (اختياري)
+                modalEl.addEventListener('shown.bs.modal', function () {
+                    console.log("Modal Change Password opened");
+                });
+            });
+        </script>
+    }
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

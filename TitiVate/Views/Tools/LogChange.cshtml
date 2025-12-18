@@ -1,0 +1,89 @@
+﻿@model IEnumerable<WLogChange>
+@{
+    ViewData["Title"] = "Change Log";
+}
+
+<h3 class="mb-3">Change Log</h3>
+
+<table id="logTable" class="display nowrap table table-striped table-bordered" style="width:100%">
+    <thead>
+        <tr>
+            <th>LogId</th>
+            <th>UserId</th>
+            <th>UserName</th>
+            <th>TableName</th>
+            <th>ActionType</th>
+            <th>ChangeDate</th>
+            <th>ColumnName</th>
+            <th>OldValue</th>
+            <th>NewValue</th>
+            <th>OldValueAR</th>
+            <th>NewValueAR</th>
+            <th>OldValueEN</th>
+            <th>NewValueEN</th>
+            <th>RecordTitle</th>
+
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var log in Model)
+        {
+            var rowClass = log.ActionType switch
+            {
+                "New" => "table-success",
+                "Update" => "table-primary",
+                "Delete" => "table-danger",
+                "LogOut" => "table-warning",
+                "Login" => "table-info",
+                _ => ""
+            };
+
+            <tr class="@rowClass">
+                <td>@log.LogId</td>
+                <td>@log.UserId</td>
+                <td>@log.UserName</td>
+                <td>@log.TableName</td>
+                <td>@log.ActionType</td>
+                <td>@log.ChangeDate?.ToString("yyyy-MM-dd HH:mm:ss")</td>
+                <td>@log.ColumnName</td>
+                <td>@log.OldValue</td>
+                <td>@log.NewValue</td>
+                <td>@log.OldValueAR</td>
+                <td>@log.NewValueAR</td>
+                <td>@log.OldValueEN</td>
+                <td>@log.NewValueEN</td>
+                <td>@log.RecordTitle</td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+@section Scripts {
+
+    <script>
+        $(document).ready(function () {
+            $('#logTable').DataTable({
+                scrollX: true,
+                fixedHeader: true,
+                dom: '<"row mb-3"<"col-md-6"B><"col-md-6"f>>rtip',
+                buttons: [
+                    { extend: 'excelHtml5', text: 'Export Excel', className: 'btn btn-sm btn-success' },
+                    { extend: 'csvHtml5', text: 'Export CSV', className: 'btn btn-sm btn-primary' },
+                    { extend: 'pdfHtml5', text: 'Export PDF', className: 'btn btn-sm btn-danger' },
+                    { extend: 'print', text: 'Print', className: 'btn btn-sm btn-secondary' }
+                ],
+                language: {
+                    search: "Search:",
+                    lengthMenu: "Show _MENU_ entries",
+                    info: "Showing _START_ to _END_ of _TOTAL_ entries",
+                    paginate: {
+                        first: "First",
+                        last: "Last",
+                        next: "Next",
+                        previous: "Previous"
+                    }
+                }
+            });
+        });
+    </script>
+}

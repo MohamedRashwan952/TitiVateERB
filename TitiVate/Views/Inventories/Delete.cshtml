@@ -1,0 +1,96 @@
+﻿@model Inventorys
+
+@{
+    ViewData["Title"] = "Delete";
+}
+
+<div class="container mt-5">
+    <div class="card shadow-sm border-0">
+        <div class="card-header bg-danger text-white">
+            <h4 class="mb-0">Delete Inventory</h4>
+        </div>
+        <div class="card-body">
+            <h5 class="text-danger">Are you sure you want to delete this item?</h5>
+
+            <hr />
+            <div class="row mb-4">
+                @* Example of organized display using Bootstrap grid *@
+                <div class="col-md-6 mb-3">
+                    <strong>Unit Code:</strong>
+                    <div>@Html.DisplayFor(model => model.UnitCode)</div>
+                </div>
+                <div class="col-md-6 mb-3">
+                    <strong>Gross Area:</strong>
+                    <div>@Html.DisplayFor(model => model.GrossArea)</div>
+                </div>
+                <div class="col-md-6 mb-3">
+                    <strong>Target Price / m²:</strong>
+                    <div>@Html.DisplayFor(model => model.TargetPriceSqM)</div>
+                </div>
+                <div class="col-md-6 mb-3">
+                    <strong>Total Target Price:</strong>
+                    <div>@Html.DisplayFor(model => model.TotalTargetPriceSqM)</div>
+                </div>
+                <div class="col-md-6 mb-3">
+                    <strong>Original Price:</strong>
+                    <div>@Html.DisplayFor(model => model.OriginalPrice)</div>
+                </div>
+                <div class="col-md-6 mb-3">
+                    <strong>Discount %:</strong>
+                    <div>@Html.DisplayFor(model => model.DiscountRate)</div>
+                </div>
+                <div class="col-md-6 mb-3">
+                    <strong>Discount Amount:</strong>
+                    <div>@Html.DisplayFor(model => model.DiscountAmount)</div>
+                </div>
+                <div class="col-md-6 mb-3">
+                    <strong>Price After Discount:</strong>
+                    <div>@Html.DisplayFor(model => model.PriceAfterDiscount)</div>
+                </div>
+                <div class="col-md-6 mb-3">
+                    <strong>Note:</strong>
+                    <div>@Html.DisplayFor(model => model.Note)</div>
+                </div>
+                <div class="col-md-6 mb-3">
+                    <strong>Description:</strong>
+                    <div>@Html.DisplayFor(model => model.Description)</div>
+                </div>
+                <div class="col-md-6 mb-3">
+                    <strong>Created At:</strong>
+                    <div>@Html.DisplayFor(model => model.CreateDate)</div>
+                </div>
+                <div class="col-md-6 mb-3">
+                    <strong>Last Update:</strong>
+                    <div>@Html.DisplayFor(model => model.LastUpdate)</div>
+                </div>
+
+                @* Related DB Values *@
+                <div class="col-md-6 mb-3">
+                    <strong>Phase:</strong>
+                    <div>@Html.DisplayFor(model => model.PhasesDB.EDes)</div> @* Replace ID with actual name if available *@
+                </div>
+                <div class="col-md-6 mb-3">
+                    <strong>Activity:</strong>
+                    <div>@Html.DisplayFor(model => model.ActivityDB.EDes)</div>
+                </div>
+                <div class="col-md-6 mb-3">
+                    <strong>Floor:</strong>
+                    <div>@Html.DisplayFor(model => model.FloorDB.EDes)</div>
+                </div>
+                <div class="col-md-6 mb-3">
+                    <strong>Status:</strong>
+                    <div>@Html.DisplayFor(model => model.StatusInventoryDB.EDes)</div>
+                </div>
+            </div>
+
+            <form asp-action="DeleteConfirmed" method="post">
+                <input type="hidden" asp-for="ID" />
+                <div class="d-flex justify-content-between">
+                    <a asp-action="Index" class="btn btn-outline-secondary">Back to List</a>
+                    <button type="submit" class="btn btn-danger px-4">Delete</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+

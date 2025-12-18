@@ -1,0 +1,55 @@
+﻿
+
+/* النافبار خلفية شفافة مع Blur */
+#NavbarWrapper {
+    background: rgba(33, 37, 41, 0.85);
+    backdrop-filter: blur(10px);
+    box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+}
+
+/* الروابط */
+#NavbarLinks .nav-link {
+    transition: all 0.3s ease;
+    border-radius: 6px;
+}
+
+    #NavbarLinks .nav-link:hover,
+    #NavbarLinks .nav-link.active {
+        background-color: rgba(255, 255, 255, 0.12);
+        color: #0dcaf0 !important; /* Bootstrap cyan */
+    }
+
+/* Dropdown */
+.dropdown-menu {
+    border-radius: 10px;
+    overflow: hidden;
+    animation: fadeIn 0.2s ease-in-out;
+}
+
+.dropdown-item:hover {
+    background-color: rgba(13, 202, 240, 0.15);
+}
+
+/* صورة المستخدم */
+#NavbarUser img {
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+    #NavbarUser img:hover {
+        transform: scale(1.08);
+        box-shadow: 0 0 10px rgba(255,255,255,0.5);
+    }
+
+/* أنيميشن */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(5px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+

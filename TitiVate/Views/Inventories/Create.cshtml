@@ -1,0 +1,193 @@
+﻿@model Inventorys
+
+@{
+    ViewData["Title"] = "Create";
+}
+
+<div class="container mt-5">
+    <div class="card shadow-sm border-0">
+        <div class="card-header bg-success text-white">
+            <h4 class="mb-0">Create Inventory</h4>
+        </div>
+        <div class="card-body">
+            <form asp-action="Create">
+                <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+                @* Section 1: Basic Info *@
+                <h5 class="mb-3 mt-4 text-secondary border-bottom pb-2">Basic Info</h5>
+                <input class="form-check-input" type="radio" asp-for="Active" value="true"
+                       (Model.IsAvailable) />
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <label asp-for="UnitCode" class="form-label">Unit Code</label>
+                        <input asp-for="UnitCode" class="form-control" />
+                        <span asp-validation-for="UnitCode" class="text-danger"></span>
+                    </div>
+                    <div class="col-md-6">
+                        <label asp-for="Project" class="form-label">Project</label>
+                        <select asp-for="Project" class="form-control" asp-items="ViewBag.Project"></select>
+                        <span asp-validation-for="Project" class="text-danger"></span>
+                    </div>
+                    <div class="col-md-6">
+                        <label asp-for="StatusInventory" class="form-label">Status</label>
+                        <select asp-for="StatusInventory" class="form-control" asp-items="ViewBag.StatusInventory"></select>
+                        <span asp-validation-for="StatusInventory" class="text-danger"></span>
+                    </div>
+                    <div class="col-md-6">
+                        <label asp-for="Floor" class="form-label">Floor</label>
+                        <select asp-for="Floor" class="form-control" asp-items="ViewBag.Floor"></select>
+                        <span asp-validation-for="Floor" class="text-danger"></span>
+                    </div>
+                </div>
+
+                @* Section 2: Area & Activity *@
+                <h5 class="mb-3 mt-5 text-secondary border-bottom pb-2">Area & Activity</h5>
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <label asp-for="Activity" class="form-label">Activity</label>
+                        <select asp-for="Activity" class="form-control" asp-items="ViewBag.Activity"></select>
+                        <span asp-validation-for="Activity" class="text-danger"></span>
+                    </div>
+                    <div class="col-md-4">
+                        <label asp-for="Phases" class="form-label">Phase</label>
+                        <select asp-for="Phases" class="form-control" asp-items="ViewBag.Phases"></select>
+                        <span asp-validation-for="Phases" class="text-danger"></span>
+                    </div>
+                </div>
+
+                @* Section 3: Pricing *@
+                <h5 class="mb-3 mt-5 text-secondary border-bottom pb-2">Pricing</h5>
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <label asp-for="GrossArea" class="form-label">Gross Area (m²)</label>
+                        <input asp-for="GrossArea" type="number" id="GrossAream2" oninput="calculatePricing()" class="form-control" />
+                        <span asp-validation-for="GrossArea" class="text-danger"></span>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label asp-for="TargetPriceSqM" class="form-label">Target Price / m²</label>
+                        <input asp-for="TargetPriceSqM" type="number" id="TargetPriceSqM2" oninput="calculatePricing()" class="form-control" />
+                        <span asp-validation-for="TargetPriceSqM" class="text-danger"></span>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label asp-for="TotalTargetPriceSqM" class="form-label">Total Target Price</label>
+                        <input asp-for="TotalTargetPriceSqM" id="resultTargetPrice" class="form-control" disabled />
+                        <span asp-validation-for="TotalTargetPriceSqM" class="text-danger"></span>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label asp-for="OriginalPrice" class="form-label">Original Price</label>
+                        <input asp-for="OriginalPrice" type="number" id="OriginalPrice" oninput="calculateDiscounts()" class="form-control" />
+                        <span asp-validation-for="OriginalPrice" class="text-danger"></span>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label asp-for="DiscountRate" class="form-label">Discount %</label>
+                        <input asp-for="DiscountRate" type="number" step="0.01" id="DiscountRate" oninput="calculateDiscounts()" class="form-control" />
+                        <span asp-validation-for="DiscountRate" class="text-danger"></span>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label asp-for="DiscountAmount" class="form-label">Discount Amount</label>
+                        <input asp-for="DiscountAmount" type="number" step="0.01" id="DiscountAmount" oninput="calculateDiscounts(true)" class="form-control" />
+                        <span asp-validation-for="DiscountAmount" class="text-danger"></span>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label asp-for="PriceAfterDiscount" class="form-label">Price After Discount</label>
+                        <input asp-for="PriceAfterDiscount" id="PriceAfterDiscount" class="form-control" readonly />
+                        <span asp-validation-for="PriceAfterDiscount" class="text-danger"></span>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label asp-for="PriceSale" class="form-label">Price Sale</label>
+                        <input asp-for="PriceSale" class="form-control" />
+                        <span asp-validation-for="PriceSale" class="text-danger"></span>
+                    </div>
+                </div>
+
+                @* Section 4: Metadata *@
+                <div class="row g-3">
+                    <div class="col-md-4">
+                        <input asp-for="DateSale" class="form-control" type="date" hidden/>
+                    </div>
+                    <div class="col-md-6">
+                        <input asp-for="CreateDate" class="form-control" type="datetime-local" hidden/>
+                    </div>
+                    <div class="col-md-6">
+                        <input asp-for="LastUpdate" class="form-control" type="datetime-local" hidden/>
+                    </div>
+                    <div class="col-12">
+                        <label asp-for="Note" class="form-label">Note</label>
+                        <textarea asp-for="Note" class="form-control" rows="2"></textarea>
+                        <span asp-validation-for="Note" class="text-danger"></span>
+                    </div>
+                    <div class="col-12">
+                        <label asp-for="Description" class="form-label">Description</label>
+                        <textarea asp-for="Description" class="form-control" rows="2"></textarea>
+                        <span asp-validation-for="Description" class="text-danger"></span>
+                    </div>
+                </div>
+
+
+                @* Submit Buttons *@
+                <div class="d-flex justify-content-between mt-4">
+                    <a asp-action="Index" class="btn btn-outline-secondary">Back to List</a>
+                    <button type="submit" class="btn btn-success px-4">Create</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+
+    <script>
+        function calculatePricing() {
+            const grossArea = parseFloat(document.getElementById('GrossAream2').value) || 0;
+            const targetPriceSqM = parseFloat(document.getElementById('TargetPriceSqM2').value) || 0;
+
+            const totalTargetPrice = grossArea * targetPriceSqM;
+
+            document.getElementById('resultTargetPrice').value = totalTargetPrice.toFixed(2);
+
+            // تحديث السعر الأصلي تلقائياً لو كان فارغاً
+            const originalPriceInput = document.getElementById('OriginalPrice');
+            if (!originalPriceInput.value) {
+                originalPriceInput.value = totalTargetPrice.toFixed(2);
+                calculateDiscounts();
+            }
+        }
+
+        function calculateDiscounts(fromDiscountAmount = false) {
+            const originalPrice = parseFloat(document.getElementById('OriginalPrice').value) || 0;
+            const discountRateInput = document.getElementById('DiscountRate');
+            const discountAmountInput = document.getElementById('DiscountAmount');
+            const priceAfterDiscountInput = document.getElementById('PriceAfterDiscount');
+
+            if (fromDiscountAmount) {
+                // إذا تم تعديل مبلغ الخصم، حدث نسبة الخصم تلقائياً
+                const discountAmount = parseFloat(discountAmountInput.value) || 0;
+                const discountRate = originalPrice === 0 ? 0 : (discountAmount / originalPrice) * 100;
+                discountRateInput.value = discountRate.toFixed(2);
+            } else {
+                // إذا تم تعديل نسبة الخصم، حدث مبلغ الخصم تلقائياً
+                const discountRate = parseFloat(discountRateInput.value) || 0;
+                const discountAmount = (originalPrice * discountRate) / 100;
+                discountAmountInput.value = discountAmount.toFixed(2);
+            }
+
+            // حساب السعر بعد الخصم
+            const discountAmountFinal = parseFloat(discountAmountInput.value) || 0;
+            const priceAfterDiscount = originalPrice - discountAmountFinal;
+            priceAfterDiscountInput.value = priceAfterDiscount.toFixed(2);
+        }
+
+        // استدعاء الدوال عند تحميل الصفحة لضمان حساب القيم الافتراضية
+        document.addEventListener('DOMContentLoaded', () => {
+            calculatePricing();
+            calculateDiscounts();
+        });
+    </script>
+}

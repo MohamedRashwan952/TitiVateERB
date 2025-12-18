@@ -1,0 +1,22 @@
+﻿@model ZJobTitle
+
+<form id="JobTitleForm">
+    @Html.AntiForgeryToken()
+    <input type="hidden" asp-for="ID" />
+    <div class="mb-3">
+        <label asp-for="Code" class="form-label"></label>
+        <input asp-for="Code" class="form-control" />
+    </div>
+    <div class="mb-3">
+        <label asp-for="Des" class="form-label"></label>
+        <input asp-for="Des" class="form-control" />
+    </div>
+    <div class="mb-3">
+        <label asp-for="EDes" class="form-label"></label>
+        <input asp-for="EDes" class="form-control" />
+    </div>
+    <div class="form-check mb-3">
+        <input asp-for="Show" type="checkbox" class="form-check-input" value="true" />
+        <label class="form-check-label" asp-for="Show">View this</label>
+    </div>
+</form>

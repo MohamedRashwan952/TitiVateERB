@@ -1,0 +1,55 @@
+﻿@model Stauts
+
+@{
+    ViewData["Title"] = "Create";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<img src="~/Img/CompanyCover.jpg" class="img-fluid" />
+<br />
+<br>
+
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-12">
+            <form asp-action="Create">
+                <br />
+                @*  Data *@
+                <p class="p-3 mb-2 bg-primary text-white fs-2">Company Data</p>
+                <div class="row">
+                    <div class="col-6">
+                        @*  Name AR  *@ 
+                        <label>  Name AR </label>
+                        <input asp-for="Des" class="form-control" id="inputEmail4" placeholder="Company Name AR" type="text" />
+                        <span asp-validation-for="Des" class="text-danger"></span>
+                    </div>
+                    <div class="col-6">
+                        @*  Name EN *@
+                        <label>  Name EN </label>
+                        <input asp-for="EDes" class="form-control" id="inputEmail4" placeholder="Company Name EN" type="text" />
+                        <span asp-validation-for="EDes" class="text-danger"></span>
+                    </div>
+                </div>
+                <input asp-for="CreateDate" type="hidden" />
+                <input asp-for="LastUpdate" type="hidden" />
+                @* submit *@
+                <div class="row">
+                    <div class="col-6 d-grid gap-2">
+                        <input type="submit" class="btn btn-outline-success btn-lg btn-block" value="Save" />
+                    </div>
+                    <div class="col-6 d-grid gap-2">
+                        <a asp-action="Index" class="btn btn-outline-dark btn-lg btn-block">Back to List</a>
+                    </div>
+                </div>
+                <br /><br>
+            </form>
+        </div>
+    </div>
+</div>
+
+
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

@@ -1,0 +1,141 @@
+﻿@model WSysUs
+
+@{
+    ViewData["Title"] = "Commission";
+}
+@if (TempData["ChangePasswordError"] != null)
+{
+    <div class="alert alert-danger">
+        @TempData["ChangePasswordError"]
+    </div>
+}
+
+@if (TempData["ChangePasswordSuccess"] != null)
+{
+    <div class="alert alert-success">
+        @TempData["ChangePasswordSuccess"]
+    </div>
+}
+
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-xl-10 col-lg-11">
+            <div class="card shadow-lg border-0 rounded-4 mb-4">
+                <div class="row g-0">
+                    <!-- Left Side (Profile image and Name) -->
+                    <div class="col-md-4 bg-primary text-white text-center rounded-start p-4 d-flex flex-column align-items-center justify-content-center">
+                        <img src="https://bootdey.com/img/Content/avatar/avatar1.png" alt="avatar"
+                             class="img-fluid rounded-circle mb-3" style="width: 130px;">
+                        <h4 class="fw-bold">@Model.ProfileDB.EName</h4>
+
+                    </div>
+
+                    <!-- Right Side (Details) -->
+                    <div class="col-md-8">
+                        <div class="card-body p-4">
+
+                            <!-- Personal Info -->
+                            <div class="card mb-4 shadow-sm">
+                                <div class="card-header bg-light fw-bold">
+                                    <i class="bi bi-person-fill text-primary me-2"></i>Personal Information
+                                </div>
+                                <div class="card-body">
+                                    <div class="row mb-2">
+                                        <div class="col-sm-4 fw-bold">Name (Arabic):</div>
+                                        <div class="col-sm-8">@Model.ProfileDB.EName</div>
+                                    </div>
+                                    <div class="row mb-2">
+                                        <div class="col-sm-4 fw-bold">Name (English):</div>
+                                        <div class="col-sm-8">@Model.ProfileDB.EName</div>
+                                    </div>
+                                    <div class="row mb-2">
+                                        <div class="col-sm-4 fw-bold">Birth Date:</div>
+                                        <div class="col-sm-8">@Model.ProfileDB.BirthDate?.ToString("yyyy-MM-dd")</div>
+                                    </div>
+                                    <div class="row mb-2">
+                                        <div class="col-sm-4 fw-bold">Nationality:</div>
+                                        <div class="col-sm-8">@Model.ProfileDB.Nationality</div>
+                                    </div>
+                                    <div class="row mb-2">
+                                        <div class="col-sm-4 fw-bold">ID Number:</div>
+                                        <div class="col-sm-8">@Model.ProfileDB.NationalID</div>
+                                    </div>
+                                    <div class="row mb-2">
+                                        <div class="col-sm-4 fw-bold">Address:</div>
+                                        <div class="col-sm-8">@Model.ProfileDB.Address</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Contact Info -->
+                            <div class="card mb-4 shadow-sm">
+                                <div class="card-header bg-light fw-bold">
+                                    <i class="bi bi-telephone-fill text-success me-2"></i>Contact Information
+                                </div>
+                                <div class="card-body">
+                                    <div class="row mb-2">
+                                        <div class="col-sm-4 fw-bold">Mobile:</div>
+                                        <div class="col-sm-8">@Model.ProfileDB.Mobile</div>
+                                    </div>
+
+                                    <div class="row mb-2">
+                                        <div class="col-sm-4 fw-bold">Email:</div>
+                                        <div class="col-sm-8">@Model.ProfileDB.Email</div>
+                                    </div>
+
+                                </div>
+                            </div>
+
+                            <!-- Job Info -->
+                            <div class="card mb-4 shadow-sm">
+                                <div class="card-header bg-light fw-bold">
+                                    <i class="bi bi-briefcase-fill text-warning me-2"></i>Job Details
+                                </div>
+                                <div class="card-body">
+                                    <div class="row mb-2">
+                                        <div class="col-sm-4 fw-bold">User Name:</div>
+                                        <div class="col-sm-8">@Model.UserName</div>
+                                    </div>
+                                    <div class="row mb-2">
+                                        <div class="col-sm-4 fw-bold">Job Title:</div>
+                                        <div class="col-sm-8">@Model?.ProfileDB?.JobTitleDB?.EDes</div>
+                                    </div>
+                                    <div class="row mb-2">
+                                        <div class="col-sm-4 fw-bold">Department:</div>
+                                        <div class="col-sm-8">@Model?.ProfileDB.DepartmentDB?.EDes</div>
+                                    </div>
+                                    <div class="row mb-2">
+                                        <div class="col-sm-4 fw-bold">Hiring Date:</div>
+                                        <div class="col-sm-8">@Model?.ProfileDB.HiringDate?.ToString("yyyy-MM-dd")</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- System Info -->
+                            <div class="card mb-4 shadow-sm">
+                                <div class="card-header bg-light fw-bold">
+                                    <i class="bi bi-gear-fill text-danger me-2"></i>System Information
+                                </div>
+                                <div class="card-body">
+                                    <div class="row mb-2">
+                                        <div class="col-sm-4 fw-bold">Created At:</div>
+                                        <div class="col-sm-8">@Model.CreateDate.ToString("yyyy-MM-dd HH:mm")</div>
+                                    </div>
+                                    <div class="row mb-2">
+                                        <div class="col-sm-4 fw-bold">Last Updated:</div>
+                                        <div class="col-sm-8">@Model.LastUpdate.ToString("yyyy-MM-dd HH:mm")</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                    <!-- End Right Side -->
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+

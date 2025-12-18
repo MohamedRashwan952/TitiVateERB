@@ -1,0 +1,292 @@
+﻿@model List<ProjectViewModel>
+@{
+    ViewData["Title"] = "Commission";
+    var accId = "proj-acc";
+}
+<style>
+    .swal-popup-large {
+        width: 800PX !important; /* زيادة عرض النافذة */
+        font-size: 18px !important; /* حجم الخط */
+    }
+
+    .swal-title-large {
+        font-size: 24px !important; /* حجم عنوان التنبيه */
+        font-weight: bold;
+    }
+
+    .swal-content-large {
+        font-size: 20px !important; /* حجم محتوى النص */
+        white-space: pre-line; /* يحافظ على أسطر جديدة */
+    }
+
+
+
+</style>
+
+<div class="container-fluid py-4">
+    <div class="d-flex align-items-center justify-content-between mb-4">
+        <h3 class="mb-0">Commission Screen</h3>
+        <form asp-action="Calculate" asp-controller="Inventories" method="post">
+            <button type="submit" class="btn btn-success">💰 Calculate Commissions</button>
+        </form>
+    </div>
+
+    <!-- Export buttons for each project -->
+    @for (int i = 0; i < Model.Count; i++)
+    {
+        <button class="btn btn-primary mb-3 exportProjectBtn" data-project-index="@i">Export Excel for @Model[i].ProjectName</button>
+    }
+
+    <div class="accordion" id="@accId">
+        @for (int i = 0; i < Model.Count; i++)
+        {
+            var project = Model[i];
+            var collapseId = $"{accId}-collapse-{i}";
+            <div class="accordion-item">
+                <h2 class="accordion-header" id="heading-@i">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#@collapseId">
+                        @project.ProjectName
+                    </button>
+                </h2>
+                <div id="@collapseId" class="accordion-collapse collapse" data-bs-parent="#@accId">
+                    <div class="accordion-body">
+
+                        <!-- Project Rates Table -->
+                        <h5>📊 Project Rates</h5>
+                        <table id="ratesTable-@i" class="table table-bordered table-striped display nowrap" style="width:100%">
+                            <thead>
+                                <tr>
+                                    <th>Rate Type</th>
+                                    <th>Value</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr><td>Sales Direct</td><td>@project.Rates.SalesDirect</td></tr>
+                                <tr><td>Sales Manager Direct</td><td>@project.Rates.SalesManagerDirect</td></tr>
+                                <tr><td>Head Of Sales Direct</td><td>@project.Rates.HeadOfSalesDirect</td></tr>
+                                <tr><td>Operation Direct</td><td>@project.Rates.OperationDirect</td></tr>
+                                <tr><td>Sales InDirect</td><td>@project.Rates.SalesInDirect</td></tr>
+                                <tr><td>Sales Manager InDirect</td><td>@project.Rates.SalesManagerInDirect</td></tr>
+                                <tr><td>Head Of Sales InDirect</td><td>@project.Rates.HeadOfSalesInDirect</td></tr>
+                                <tr><td>Operation InDirect</td><td>@project.Rates.OperationInDirect</td></tr>
+                                <tr><td>Broker Company InDirect</td><td>@project.Rates.BrokerCompanyInDirect</td></tr>
+                                <tr><td>Incentive InDirect</td><td>@project.Rates.SalesIncentiveInDirect</td></tr>
+                                <tr><td>Team Leader InDirect</td><td>@project.Rates.TeamLeaderInDirect</td></tr>
+                            </tbody>
+                        </table>
+
+                        <!-- Units Table -->
+                        <h5 class="mt-4">🏢 Units Details</h5>
+                        <table id="unitsTable-@i" class="table table-bordered table-striped display nowrap" style="width:100%">
+                            <thead>
+                                <tr>
+                                    <th>Unit Code</th>
+                                    <th>Floor</th>
+                                    <th>Phase</th>
+                                    <th>Original Price</th>
+                                    <th>Discounted Price</th>
+                                    <th>Sale Price</th>
+                                    <th>Sale Date</th>
+                                    <th>Sales</th>
+                                    <th>Job</th>
+                                    <th>Manager</th>
+                                    <th>Company</th>
+                                    <th>Mng. Company</th>
+                                    <th>Mng. Phone</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var unit in project.UnitHeaders)
+                                {
+                                    <tr>
+                                        <td>@unit.UnitCode</td>
+                                        <td>@unit.Floor</td>
+                                        <td>@unit.Phases</td>
+                                        <td>@unit.OriginalPrice</td>
+                                        <td>@unit.PriceAfterDiscount</td>
+                                        <td>@unit.PriceSale</td>
+                                        <td>@unit.DateSale?.ToString("yyyy-MM-dd")</td>
+                                        <td>@unit.SalesName</td>
+                                        <td>@unit.SalesJob</td>
+                                        <td>@unit.ManagerName</td>
+                                        <td>@unit.CompanyName</td>
+                                        <td>@unit.ManagerCompanyName</td>
+                                        <td>@unit.ManagerCompanyPhone</td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+
+                        <!-- Commissions Table -->
+                        <h5 class="mt-4">💵 Commissions Table</h5>
+                        <table id="commissionsTable-@i" class="table table-bordered table-striped display nowrap" style="width:100%">
+                            <thead>
+                                <tr>
+                                    <th>Unit</th>
+                                    <th>Sale Price</th>
+                                    <th>Date</th>
+                                    <th>Sales</th>
+                                    <th>Job</th>
+                                    <th>Manager</th>
+                                    <th>Company</th>
+                                    <th>Direct Rate</th>
+                                    <th>Direct Comm</th>
+                                    <th>Manager Direct Rate</th>
+                                    <th>Manager Direct Comm</th>
+                                    <th>Head Direct Rate</th>
+                                    <th>Head Direct Comm</th>
+                                    <th>Operation Rate</th>
+                                    <th>Operation Comm</th>
+                                    <th>InDirect Rate</th>
+                                    <th>InDirect Comm</th>
+                                    <th>Manager InDirect Rate</th>
+                                    <th>Manager InDirect Comm</th>
+                                    <th>Head InDirect Rate</th>
+                                    <th>Head InDirect Comm</th>
+                                    <th>Operation InDirect Rate</th>
+                                    <th>Operation InDirect Comm</th>
+                                    <th>Broker Rate</th>
+                                    <th>Broker Comm</th>
+                                    <th>Incentive Rate</th>
+                                    <th>Incentive Comm</th>
+                                    <th>TeamLeader Rate</th>
+                                    <th>TeamLeader Comm</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var com in project.UnitCommissions)
+                                {
+                                    <tr>
+                                        <td>@com.UnitCode</td>
+                                        <td>@com.PriceSale</td>
+                                        <td>@com.DateSale?.ToString("yyyy-MM-dd")</td>
+                                        <td>@com.SalesName</td>
+                                        <td>@com.SalesJob</td>
+                                        <td>@com.ManagerName</td>
+                                        <td>@com.CompanyName</td>
+                                        <td>@com.SalesDirectRate</td>
+                                        <td>@com.SalesDirectComm</td>
+                                        <td>@com.SalesManagerDirectRate</td>
+                                        <td>@com.SalesManagerDirectComm</td>
+                                        <td>@com.HeadOfSalesDirectRate</td>
+                                        <td>@com.HeadOfSalesDirectComm</td>
+                                        <td>@com.OperationDirectRate</td>
+                                        <td>@com.OperationDirectComm</td>
+                                        <td>@com.SalesInDirectRate</td>
+                                        <td>@com.SalesInDirectComm</td>
+                                        <td>@com.SalesManagerInDirectRate</td>
+                                        <td>@com.SalesManagerInDirectComm</td>
+                                        <td>@com.HeadOfSalesInDirectRate</td>
+                                        <td>@com.HeadOfSalesInDirectComm</td>
+                                        <td>@com.OperationInDirectRate</td>
+                                        <td>@com.OperationInDirectComm</td>
+                                        <td>@com.BrokerCompanyInDirectRate</td>
+                                        <td>@com.BrokerCompanyInDirectComm</td>
+                                        <td>@com.SalesIncentiveInDirectRate</td>
+                                        <td>@com.SalesIncentiveInDirectComm</td>
+                                        <td>@com.TeamLeaderInDirectRate</td>
+                                        <td>@com.TeamLeaderInDirectComm</td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+</div>
+
+@section Scripts {
+
+    <script>
+        $(document).ready(function () {
+
+            // لكل جدول نعمل DataTable فقط للعرض والتنسيق (بدون أزرار)
+        @for (int i = 0; i < Model.Count; i++)
+        {
+            <text>
+                        $("#ratesTable-@i").DataTable({
+                            scrollX : true,
+                            paging: false,
+                            searching: false,
+                            info: false
+                        });
+                        $("#unitsTable-@i").DataTable({
+                            scrollX: true,
+                            paging: false,
+                            searching: false,
+                            info: false
+                        });
+                        $("#commissionsTable-@i").DataTable({
+                            scrollX: true,
+                            paging: false,
+                            searching: false,
+                            info: false
+                        });
+            </text>
+        }
+
+            // زر تصدير اكسيل لكل مشروع (كل 3 جداول منفصلة في ملف واحد)
+            $(".exportProjectBtn").click(function () {
+                var idx = $(this).data("project-index");
+
+                var wb = XLSX.utils.book_new();
+
+                // معدلات المشروع
+                var ratesTable = document.getElementById("ratesTable-" + idx);
+                var wsRates = XLSX.utils.table_to_sheet(ratesTable);
+                XLSX.utils.book_append_sheet(wb, wsRates, "Rates");
+
+                // جدول الوحدات
+                var unitsTable = document.getElementById("unitsTable-" + idx);
+                var wsUnits = XLSX.utils.table_to_sheet(unitsTable);
+                XLSX.utils.book_append_sheet(wb, wsUnits, "Units");
+
+                // جدول العمولات
+                var commissionsTable = document.getElementById("commissionsTable-" + idx);
+                var wsCommissions = XLSX.utils.table_to_sheet(commissionsTable);
+                XLSX.utils.book_append_sheet(wb, wsCommissions, "Commissions");
+
+                XLSX.writeFile(wb, "Project_" + idx + "_Data.xlsx");
+            });
+        });
+
+        $(document).ready(function() {
+        @if (TempData["ErrorMessage"] != null)
+        {
+            <text>
+
+                    Swal.fire({
+                        icon: 'error',
+                        title: 'Error',
+                        html: '@Html.Raw(TempData["ErrorMessage"].ToString().Replace("<br>", "<br/>"))',
+                        customClass: {
+                            popup: 'swal-popup-large',
+                            title: 'swal-title-large',
+                            content: 'swal-content-large'
+                        }
+                    });
+            </text>
+        }
+        else if (TempData["SuccessMessage"] != null)
+        {
+            <text>
+                    Swal.fire({
+                        icon: 'success',
+                        title: 'Success',
+                        text: '@TempData["SuccessMessage"]',
+                        customClass: {
+                            popup: 'swal-popup-large',
+                            title: 'swal-title-large',
+                            content: 'swal-content-large'
+                        }
+                    });
+            </text>
+        }
+        });
+
+
+    </script>
+}

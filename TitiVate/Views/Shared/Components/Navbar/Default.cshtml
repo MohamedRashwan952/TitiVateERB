@@ -1,0 +1,106 @@
+﻿@model NavbarViewModel
+<link href="~/css/navbarviewmodel.css" rel="stylesheet" />
+
+<nav id="NavbarWrapper" class="navbar navbar-expand-lg px-3">
+    <div class="container-fluid d-flex align-items-center">
+
+        <!-- 🟩 الجزء 1: اللوجو -->
+        <div id="NavbarLogo" class="me-auto" style="width: 10%;">
+            <a class="navbar-brand" asp-controller="Home" asp-action="Index">
+                <img src="/img/logo.png" alt="Logo" style="height: 60px;" />
+            </a>
+        </div>
+
+        <!-- 🟨 الجزء 2: الروابط -->
+        <div id="NavbarLinks" class="text-center" style="width: 80%;">
+            <ul class="navbar-nav justify-content-center flex-grow-1">
+                @foreach (var group in Model.Groups)
+                {
+                    if (group.GroupID == 1 || group.Links.Count() == 1)
+                    {
+                        foreach (var link in group.Links)
+                        {
+                            <li class="nav-item mx-2">
+                                <a class="nav-link text-white fw-semibold px-3 py-2 rounded hover-effect"
+                                   asp-area="@link.Area"
+                                   asp-controller="@link.Controller"
+                                   asp-action="@link.Action" id="btnlogrowpost">
+                                    <i class="@link.IconClass me-1"></i> @link.Title
+                                </a>
+                            </li>
+                        }
+                    }
+                    else
+                    {
+                        <li class="nav-item dropdown mx-2">
+                            <a class="nav-link dropdown-toggle text-white fw-semibold px-3 py-2 rounded hover-effect"
+                               href="#" data-bs-toggle="dropdown" id="btnlogrowpost">
+                                @group.GroupName
+                            </a>
+                            <ul class="dropdown-menu shadow border-0 mt-2">
+                                @foreach (var link in group.Links)
+                                {
+                                    <li>
+                                        <a class="dropdown-item"
+                                           asp-area="@link.Area"
+                                           asp-controller="@link.Controller"
+                                           asp-action="@link.Action" id="btnlogrowpost">
+                                            <i class="@link.IconClass me-2"></i> @link.Title
+                                        </a>
+                                    </li>
+                                }
+                            </ul>
+                        </li>
+                    }
+                }
+
+                <!-- 🌐 زر اللغة -->
+                <li class="nav-item dropdown mx-2">
+                    <a class="nav-link dropdown-toggle" href="#" id="langDropdown btnlogrowpost" role="button" data-bs-toggle="dropdown">
+                        @Model.CurrentLang
+                    </a>
+                    <ul class="dropdown-menu" aria-labelledby="langDropdown" id="btnlogrowpost">
+                        <li><a class="dropdown-item" href="/Lang/Switch?lang=AR" id="btnlogrowpost">العربية</a></li>
+                        <li><a class="dropdown-item" href="/Lang/Switch?lang=EN" id="btnlogrowpost">English</a></li>
+                    </ul>
+                </li>
+            </ul>
+        </div>
+
+        <!-- 🟥 الجزء 3: المستخدم -->
+        <div id="NavbarUser" class="ms-auto" style="width: 10%;">
+            <div class="dropdown text-end">
+                <a href="#" class="d-block text-decoration-none dropdown-toggle" data-bs-toggle="dropdown">
+                    <img src="@Model.UserImagePath" class="rounded-circle border border-white shadow" width="40" height="40" />
+                </a>
+                <ul class="dropdown-menu dropdown-menu-end shadow border-0 mt-2 text-small">
+                    <li class="dropdown-item text-center fw-bold">@Model.UserName</li>
+                    <li class="dropdown-item text-center p-0">
+                        <a href="mailto:@Model.UserEmail"  class="text-muted small text-decoration-none">
+                            @Model.UserEmail
+                        </a>
+                    </li>
+                    <li><hr class="dropdown-divider" /></li>
+                    <li>
+                        <button id="btnOpenModalsavelog"
+                                
+                                class="d-inline"
+                                data-bs-toggle="modal"
+                                data-bs-target="#Modelopensavelog">
+                            <i class="fas fa-key me-2"></i> Change Password
+                        </button>
+                    </li>
+                    <li>
+                        <form id="logoutForm" method="post" action="/Account/Logout" class="d-inline">
+                            <button type="submit" class="dropdown-item">
+                                <i class="fas fa-sign-out-alt me-2"></i> Logout
+                            </button>
+                        </form>
+
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+    </div>
+</nav>

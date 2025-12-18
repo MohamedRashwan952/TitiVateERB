@@ -1,0 +1,237 @@
+﻿@model IEnumerable<Sales>
+@{
+    ViewData["Title"] = "Sales";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<style>
+    .profile-img {
+        width: 150px;
+        height: 150px;
+        object-fit: cover;
+    }
+</style>
+
+<div class="d-flex justify-content-center gap-4 my-4 flex-wrap" style="max-width: 60%; margin: auto;">
+    <div class="shadow rounded-3 p-4 bg-white text-center border border-success" style="width: 220px;">
+        <i class="fas fa-user-plus text-success mb-2" style="font-size: 1.8rem;"></i>
+        <div class="fw-bold mb-2 text-success">Add New</div>
+        <button class="btn btn-outline-success btn-lg w-100" id="btnAdd">
+            <i class="fas fa-plus-circle me-1"></i> New @ViewData["Title"]
+        </button>
+    </div>
+</div>
+
+<div class="datatable-wrapper">
+    <table id="salesTable" class="table table-striped table-bordered text-center" style="width:100%">
+        <thead class="table-dark">
+            <tr>
+                <th>Sale Image</th>
+                <th>ID</th>
+                <th>Des</th>
+                <th>EDes</th>
+                <th>Job</th>
+                <th>Email</th>
+                <th>Phone</th>
+                <th>Reporting Manager</th>
+                <th>Create Date</th>
+                <th>Last Update</th>
+                <th>Actions</th>
+                <th>Change Logo</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr data-id="@item.ID">
+                    <td>
+                        <img src="@(item.Logo != null ? $"data:image/png;base64,{Convert.ToBase64String(item.Logo)}" : "/Img/LogoDif.png")"
+                             class="rounded-circle img-thumbnail profile-img" alt="Sale Img" />
+                    </td>
+                    <td>@item.ID</td>
+                    <td>@item.Des</td>
+                    <td>@item.EDes</td>
+                    <td>@item.JobSalesDB?.EDes</td>
+                    <td>@item.Email</td>
+                    <td>@item.Phone</td>
+                    <td>@item.ReportingManagerDB?.EDes</td>
+                    <td>@item.CreateDate?.ToString("yyyy-MM-dd")</td>
+                    <td>@item.LastUpdate?.ToString("yyyy-MM-dd")</td>
+                    <td>
+                        <div class="d-flex justify-content-center gap-2">
+                            <button class="btn btn-sm btn-warning edit-btn">
+                                <i class="fas fa-pen"></i> Edit
+                            </button>
+                            <button class="btn btn-sm btn-danger delete-btn">
+                                <i class="fas fa-trash"></i> Delete
+                            </button>
+                        </div>
+                    </td>
+                    <td>
+                        <button class="btn btn-sm btn-primary btn-change-logo"
+                                data-id="@item.ID"
+                                data-logo="@(item.Logo != null ? $"data:image/png;base64,{Convert.ToBase64String(item.Logo)}" : "/Img/LogoDif.png")"
+                                data-bs-toggle="modal"
+                                data-bs-target="#logoModal">
+                            <i class="fas fa-images"></i>
+                        </button>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+
+<!-- Modal لتغيير الشعار -->
+<div class="modal fade" id="logoModal" tabindex="-1" aria-labelledby="changeLogoLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <form id="logoForm" asp-action="UpdateLogo" asp-controller="Sales" enctype="multipart/form-data" method="post">
+                @Html.AntiForgeryToken()
+                <div class="modal-header">
+                    <h5 class="modal-title" id="changeLogoLabel">Update Company Logo</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <input type="hidden" name="ID" id="SaleID" />
+                    <div class="mb-3 text-center">
+                        <label class="form-label">Current Logo</label><br>
+                        <img id="currentLogo" src="/img/LogoDif.png" class="img-thumbnail shadow-sm" style="max-width: 250px;" />
+                    </div>
+                    <div class="mb-3">
+                        <label for="SingleFile" class="form-label">Choose new logo</label>
+                        <input type="file" name="SingleFile" id="SingleFile" class="form-control" accept="image/*" />
+                    </div>
+                    <div class="mb-3 text-center" id="previewContainer" style="display:none;">
+                        <label class="form-label">Preview</label><br>
+                        <img id="newLogoPreview" class="img-thumbnail shadow-sm" style="max-width: 250px;" />
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="submit" class="btn btn-primary"><i class="fas fa-upload"></i> Save Logo</button>
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+<!-- ✅ Modal Show/Hide Columns -->
+<div class="modal fade" id="columnModal" tabindex="-1" aria-labelledby="columnModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content border-0 shadow">
+            <div class="modal-header bg-dark text-white">
+                <h5 class="modal-title" id="columnModalLabel"><i class="fas fa-eye me-2"></i> Show/Hide Columns</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body" id="columnList">
+                <!-- سيتم توليد العناصر هنا -->
+            </div>
+        </div>
+    </div>
+</div>
+<div id="modalContainer"></div>
+
+@section Scripts {
+    <script>
+        $(document).ready(function () {
+
+            // تفعيل DataTable
+            $('#salesTable').DataTable();
+
+            // إضافة جديد
+            $('#btnAdd').on('click', function () {
+                loadForm(0);
+            });
+
+            // تعديل
+            $(document).on('click', '.edit-btn', function () {
+                const id = $(this).closest('tr').data('id');
+                loadForm(id);
+            });
+
+            function loadForm(id) {
+                $.get('/Sales/GetForm', { id }, function (html) {
+                    Swal.fire({
+                        title: id === 0 ? 'Add Sales' : 'Edit Sales',
+                        html: html,
+                        showCancelButton: true,
+                        confirmButtonText: 'Save',
+                        focusConfirm: false,
+                        preConfirm: () => {
+                            const formData = $('#SalesForm').serialize();
+                            return $.post('/Sales/Save', formData)
+                                .then(res => {
+                                    if (!res.success) throw new Error("Save failed");
+                                    return res;
+                                });
+                        }
+                    }).then(result => {
+                        if (result.isConfirmed) location.reload();
+                    });
+                });
+            }
+
+            // حذف
+            $(document).on('click', '.delete-btn', function () {
+                const id = $(this).closest('tr').data('id');
+                Swal.fire({
+                    title: 'Are you sure?',
+                    text: "This will delete the record!",
+                    icon: 'warning',
+                    showCancelButton: true,
+                    confirmButtonText: 'Yes, delete it!'
+                }).then((result) => {
+                    if (result.isConfirmed) {
+                        $.post('/Sales/Delete', { id }, function (res) {
+                            if (res.success) location.reload();
+                        });
+                    }
+                });
+            });
+
+            // تغيير الشعار
+            $(document).on('click', '.btn-change-logo', function () {
+                const id = $(this).data('id');
+                const logo = $(this).data('logo');
+                $('#SaleID').val(id);
+                $('#currentLogo').attr('src', logo);
+                $('#previewContainer').hide();
+                $('#SingleFile').val('');
+            });
+
+            // معاينة الصورة الجديدة
+            $('#SingleFile').on('change', function (event) {
+                const file = event.target.files[0];
+                if (file) {
+                    const reader = new FileReader();
+                    reader.onload = function (e) {
+                        $('#newLogoPreview').attr('src', e.target.result);
+                        $('#previewContainer').show();
+                    };
+                    reader.readAsDataURL(file);
+                }
+            });
+
+            // رفع الصورة
+            $('#logoForm').on('submit', function (e) {
+                e.preventDefault();
+                const formData = new FormData(this);
+                $.ajax({
+                    url: '/Sales/UpdateLogo',
+                    type: 'POST',
+                    data: formData,
+                    processData: false,
+                    contentType: false,
+                    success: function (res) {
+                        if (res.success) {
+                            location.reload();
+                        } else {
+                            alert("Error saving logo");
+                        }
+                    }
+                });
+            });
+
+        });
+    </script>
+}

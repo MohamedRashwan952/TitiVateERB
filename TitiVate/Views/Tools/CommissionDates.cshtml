@@ -1,0 +1,39 @@
+﻿@model WSysSettings
+
+<h3>Commission Dates</h3>
+
+@if (TempData["ErrorMessage"] != null)
+{
+    <div class="alert alert-danger">@TempData["ErrorMessage"]</div>
+}
+@if (TempData["SuccessMessage"] != null)
+{
+    <div class="alert alert-success">@TempData["SuccessMessage"]</div>
+}
+
+<table class="table table-bordered w-50">
+    <thead>
+        <tr>
+            <th></th>
+            <th>Start Date</th>
+            <th>End Date</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td><strong>Current</strong></td>
+            <td>@Model.DateCommissionsStart?.ToString("yyyy-MM-dd")</td>
+            <td>@Model.DateCommissionsEnd?.ToString("yyyy-MM-dd")</td>
+        </tr>
+        <tr>
+            <td><strong>Next Month</strong></td>
+            <td>@Model.NextDateCommissionsStart?.ToString("yyyy-MM-dd")</td>
+            <td>@Model.NextDateCommissionsEnd?.ToString("yyyy-MM-dd")</td>
+        </tr>
+    </tbody>
+</table>
+
+<form method="post" asp-action="NextMonth">
+    <input type="hidden" name="id" value="@Model.ID" />
+    <button type="submit" class="btn btn-primary">Next Month</button>
+</form>

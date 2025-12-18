@@ -1,0 +1,131 @@
+﻿@model LoginViweModel
+@{
+    ViewData["Title"] = "Login";
+    Layout = null;
+}
+
+<link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+<link rel="stylesheet" href="~/lib/font-awesome/css/all.min.css" />
+
+<style>
+    body {
+        background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+        min-height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-family: 'Poppins', sans-serif;
+    }
+
+    .login-card {
+        width: 400px;
+        background: rgba(255, 255, 255, 0.08);
+        border-radius: 15px;
+        backdrop-filter: blur(15px);
+        box-shadow: 0 8px 35px rgba(0, 0, 0, 0.5);
+        overflow: hidden;
+        color: #fff;
+    }
+
+        .login-card .card-header {
+            background: transparent;
+            border-bottom: none;
+            text-align: center;
+            padding: 1.5rem;
+        }
+
+            .login-card .card-header h3 {
+                color: #fff;
+                margin: 0;
+                font-weight: 600;
+            }
+
+        .login-card .form-label {
+            color: #ddd;
+            font-weight: 500;
+        }
+
+        .login-card .form-control {
+            background: rgba(255, 255, 255, 0.15);
+            border: none;
+            color: #fff;
+        }
+
+            .login-card .form-control:focus {
+                box-shadow: none;
+                background: rgba(255, 255, 255, 0.25);
+                color: #fff;
+            }
+
+        .login-card .btn-primary {
+            background: linear-gradient(135deg, #23a2f6, #1845ad);
+            border: none;
+            font-weight: 600;
+            padding: 10px;
+            transition: all 0.3s ease;
+        }
+
+            .login-card .btn-primary:hover {
+                background: linear-gradient(135deg, #1c86d9, #123a91);
+            }
+
+        .login-card a {
+            color: #aaa;
+            text-decoration: none;
+            font-size: 0.9rem;
+        }
+
+            .login-card a:hover {
+                color: #fff;
+                text-decoration: underline;
+            }
+
+    .input-group-text {
+        background: rgba(255, 255, 255, 0.15);
+        border: none;
+        color: #fff;
+        cursor: pointer;
+    }
+
+    .form-check-label {
+        color: #ccc;
+    }
+</style>
+
+<div class="d-flex justify-content-center align-items-center vh-100">
+    <div class="card p-4 shadow-lg" style="width: 400px; background: rgba(255,255,255,0.08); backdrop-filter: blur(15px); color:white;">
+        <h3 class="text-center mb-3">Login</h3>
+        <form asp-action="Login" method="post">
+            <div asp-validation-summary="All" class="text-danger"></div>
+
+            <div class="mb-3">
+                <label asp-for="EmailOrUserName" class="form-label"></label>
+                <input asp-for="EmailOrUserName" class="form-control" />
+                <span asp-validation-for="EmailOrUserName" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Passsword" class="form-label"></label>
+                <input asp-for="Passsword" type="password" class="form-control" />
+                <span asp-validation-for="Passsword" class="text-danger"></span>
+            </div>
+
+            <div class="form-check mb-3">
+                <input asp-for="RememberMe" class="form-check-input" />
+                <label asp-for="RememberMe" class="form-check-label"></label>
+            </div>
+
+            <button type="submit" class="btn btn-primary w-100">Login</button>
+            <div class="text-center mt-2">
+                <a asp-action="ForgotPassword" class="text-light">Forgot Password?</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <partial name="_ValidationScriptsPartial" />
+}
+

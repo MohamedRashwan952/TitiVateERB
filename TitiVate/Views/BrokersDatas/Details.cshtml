@@ -1,0 +1,608 @@
+﻿@model BrokersData
+
+@{
+    ViewData["Title"] = "Details";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container-fluid py-4" id="myDetailsBody">
+    <!-- Start: All Company Data -->
+    <div class="card border-0 shadow-sm bg-white rounded-3">
+        <div class="card-body p-0">
+            <!-- Start: Company Cover Section -->
+            <div class="position-relative overflow-hidden rounded shadow-lg" style="height: 400px;">
+                <!-- Cover Image -->
+                <img src="/Img/CoverImg.jpg"
+                     class="position-absolute top-0 start-0 w-100 h-100"
+                     style="object-fit: cover; filter: brightness(0.85);"
+                     alt="Company Cover Image" />
+            </div>
+            <!-- End: Company Cover Section -->
+            <!-- Start: Info Row -->
+            <div class="d-flex flex-wrap justify-content-between align-items-center p-4 gap-4">
+                <!-- Tax, Commercial Register, Employees -->
+                <div class="d-flex flex-row text-center justify-content-center gap-5 flex-wrap flex-fill" style="min-width: 200px;">
+                    <!-- Tax Number -->
+                    <div>
+                        <div class="text-primary fs-4 mb-1">
+                            <i class="fas fa-file-invoice-dollar"></i>
+                        </div>
+                        <div class="fw-bold">Tax No.</div>
+                        <div class="text-muted">@Html.DisplayFor(model => model.companyDB!.TaxNumber)</div>
+                    </div>
+                    <!-- Commercial Register -->
+                    <div>
+                        <div class="text-primary fs-4 mb-1">
+                            <i class="fas fa-briefcase"></i>
+                        </div>
+                        <div class="fw-bold">Commercial Register</div>
+                        <div class="text-muted">@Html.DisplayFor(model => model.companyDB!.CommercialRegister)</div>
+                    </div>
+                    <!-- Number of Employees -->
+                    <div>
+                        <div class="text-primary fs-4 mb-1">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <div class="fw-bold">No. Employees</div>
+                        <div class="text-muted">@Html.DisplayFor(model => model.companyDB!.NoEmployees)</div>
+                    </div>
+                </div>
+                <!-- Company Logo + Name -->
+                <div class="text-center flex-fill" style="min-width: 250px;">
+                    <div class="position-relative mb-4 text-center">
+
+                        <!-- لوجو الشركة بإطار وظل وتكبير -->
+                        <div class="rounded-circle border border-4 border-primary shadow mx-auto" style="width: 180px; height: 180px; overflow: hidden;">
+                            @if (Model.companyDB!.Logo != null)
+                            {
+                                var base64 = Convert.ToBase64String(Model.companyDB.Logo);
+                                var imgSrc = $"data:image/png;base64,{base64}";
+                                <img src="@imgSrc" class="img-fluid w-100 h-100 object-fit-cover" alt="Company Logo" />
+                            }
+                            else
+                            {
+                                <img src="/Img/LogoDif.png" class="img-fluid w-100 h-100 object-fit-cover" alt="Default Company Logo" />
+                            }
+                        </div>
+                    </div>
+                </div>
+                <!-- Social Media -->
+                <div class="d-flex flex-wrap justify-content-center align-items-center gap-2 flex-fill" style="min-width: 200px;">
+                    <a href="@Model.companyDB.Facebook" class="btn btn-outline-primary rounded-circle shadow-sm" title="Facebook">
+                        <i class="fab fa-facebook-f"></i>
+                    </a>
+                    <a href="@Model.companyDB.Instagram" class="btn btn-outline-danger rounded-circle shadow-sm" title="Instagram">
+                        <i class="fab fa-instagram"></i>
+                    </a>
+                    <a href="@Model.companyDB.TikTok" class="btn btn-outline-dark rounded-circle shadow-sm" title="TikTok">
+                        <i class="fab fa-tiktok"></i>
+                    </a>
+                    <a href="@Model.companyDB.Snapchat" class="btn btn-outline-warning rounded-circle shadow-sm" title="Snapchat">
+                        <i class="fab fa-snapchat"></i>
+                    </a>
+                    <a href="@Model.companyDB.LinkedIn" class="btn btn-outline-primary rounded-circle shadow-sm" title="LinkedIn">
+                        <i class="fab fa-linkedin-in"></i>
+                    </a>
+                    <a href="@Model.companyDB.X" class="btn btn-outline-secondary rounded-circle shadow-sm" title="X / Twitter">
+                        <i class="fab fa-x-twitter"></i>
+                    </a>
+                    <a href="@Model.companyDB.WebSite" class="btn btn-outline-success rounded-circle shadow-sm" title="Company Website">
+                        <i class="fas fa-globe"></i>
+                    </a>
+                </div>
+            </div>
+            <!-- End: Info Row -->
+        </div>
+        <!-- Start: Company Info Box -->
+        <div class="bg-light rounded-3 p-4 mt-3">
+                <div class=" row">
+                    <!-- اسم الشركة والوصف -->
+                    <div class="mt-4 col-6">
+                        <h4 class="fw-bold text-primary d-flex justify-content-center align-items-center gap-2 mb-2">
+                            <i class="fas fa-building text-secondary"></i>
+                            @Html.DisplayFor(model => model.companyDB!.EDes)
+                        </h4>
+                    </div>
+                    <div class="mt-4 col-6">
+                        <h4 class="fw-bold text-primary d-flex justify-content-center align-items-center gap-2 mb-2">
+                            <i class="fas fa-building text-secondary"></i>
+                            @Html.DisplayFor(model => model.companyDB!.Des)
+                        </h4>
+                    </div>
+                </div>
+                <br /><br />
+                <div class="row g-3">
+                    <div class="col-md-4">
+                        <div class="d-flex align-items-center">
+                            <i class="fas fa-trademark text-primary me-2"></i>
+                            <strong class="me-2">Trade Name:</strong>
+                            <span>@Html.DisplayFor(model => model.companyDB!.TradeName)</span>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="d-flex align-items-center">
+                            <i class="fas fa-fax text-primary me-2"></i>
+                            <strong class="me-2">Fax:</strong>
+                            <span>@Html.DisplayFor(model => model.companyDB!.Fax)</span>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="d-flex align-items-center">
+                            <i class="fas fa-calendar-alt text-primary me-2"></i>
+                            <strong class="me-2">Year Established:</strong>
+                            <span>@Html.DisplayFor(model => model.companyDB!.YearEstablishment)</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="row mt-3">
+                    <div class="col-12">
+                        <div class="d-flex align-items-center">
+                            <i class="fas fa-map-marker-alt text-primary me-2"></i>
+                            <strong class="me-2">Address:</strong>
+                            <span>@Html.DisplayFor(model => model.companyDB!.Address)</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        <!-- End: Company Info Box -->
+    </div>
+    <!-- End: All Company Data -->
+
+    <div class="row">
+        <!--Start Employee from Company -->
+        <div class="col-lg-4">
+            <!-- Admin Employee -->
+            <div class="card-body">
+                <!-- العنوان -->
+                <div class="card shadow-lg rounded-3 mb-4 border-0 bg-white">
+                    <div class="card-body d-flex align-items-center gap-4 p-4">
+                        <h5 class="m-0 flex-grow-1 fs-3 fw-bold text-primary">
+                            <i class="fa-solid fa-chart-area me-2"></i>Company Employee Data
+                        </h5>
+                    </div>
+                </div>
+                <!-- المحتوى -->
+                <div class="card shadow-lg rounded-3 mb-4 border-0 bg-white">
+                    <div class="card-body d-flex align-items-center gap-4 p-4">
+                        <div class="card-body">
+                            <div class="card border-0 mb-3" id="myDetailsEmpHeder">
+                                <div class="card-body py-2 px-3 d-flex align-items-center">
+                                    <i class="fas fa-user-shield me-2 text-primary fs-5"></i>
+                                    <h5 class="fw-semibold text-dark mb-0">Admin Employee</h5>
+                                </div>
+                            </div>
+                            <ul class="list-unstyled mb-0">
+                                <!-- EmpName -->
+                                <li class="mb-4">
+                                    <div class="row align-items-center">
+                                        <i class="fa-regular fa-id-card me-2 text-secondary col-1"></i>  
+                                        <strong class="col">@Html.DisplayFor(model => model.companyDB!.EmpName)</strong>
+                                    </div>
+                                </li>
+                                <!-- JobTitle-->
+                                <li class="mb-4">
+                                    <div class="row align-items-center">
+                                        <i class="fa-solid fa-briefcase me-2 text-secondary col-1"></i>
+                                        <strong class="col">@Html.DisplayFor(model => model.companyDB!.JobTitle)</strong>
+                                    </div>
+                                </li>
+                                <!-- Email -->
+                                <li class="mb-4">
+                                    <div class="row align-items-center">
+                                        <i class="fa-solid fa-envelope me-2 text-secondary col-1"></i>
+                                        <strong class="col">@Html.DisplayFor(model => model.companyDB!.Email)</strong>
+                                    </div>
+                                </li>
+                                <!-- Phone -->
+                                <li class="mb-4">
+                                    <div class="row align-items-center">
+                                        <i class="fa-solid fa-phone me-2 text-secondary col-1"></i> 
+                                        <strong class="col">@Html.DisplayFor(model => model.companyDB!.Phone)</strong>
+                                    </div>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!--Employee1 -->
+            <div class="card-body">
+                <!-- المحتوى -->
+                <div class="card shadow-lg rounded-3 mb-4 border-0 bg-white">
+                    <div class="card-body d-flex align-items-center gap-4 p-4">
+                        <div class="card-body">
+                            <div class="card border-0 mb-3" id="myDetailsEmpHeder">
+                                <div class="card-body py-2 px-3 d-flex align-items-center">
+                                    <i class="fas fa-user-shield me-2 text-primary fs-5"></i>
+                                    <h5 class="fw-semibold text-dark mb-0">Employee 1</h5>
+                                </div>
+                            </div>
+                            <ul class="list-unstyled mb-0">
+                                <!-- EmpName -->
+                                <li class="mb-4">
+                                    <div class="row align-items-center">
+                                        <i class="fa-regular fa-id-card me-2 text-secondary col-1"></i>
+                                        <strong class="col">@Html.DisplayFor(model => model.companyDB!.EmpName1)</strong>
+                                    </div>
+                                </li>
+                                <!-- JobTitle-->
+                                <li class="mb-4">
+                                    <div class="row align-items-center">
+                                        <i class="fa-solid fa-briefcase me-2 text-secondary col-1"></i>
+                                        <strong class="col">@Html.DisplayFor(model => model.companyDB!.JobTitle1)</strong>
+                                    </div>
+                                </li>
+                                <!-- Email -->
+                                <li class="mb-4">
+                                    <div class="row align-items-center">
+                                        <i class="fa-solid fa-envelope me-2 text-secondary col-1"></i>
+                                        <strong class="col">@Html.DisplayFor(model => model.companyDB!.Email1)</strong>
+                                    </div>
+                                </li>
+                                <!-- Phone -->
+                                <li class="mb-4">
+                                    <div class="row align-items-center">
+                                        <i class="fa-solid fa-phone me-2 text-secondary col-1"></i>
+                                        <strong class="col">@Html.DisplayFor(model => model.companyDB!.Phone1)</strong>
+                                    </div>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!--  Employee 2-->
+            <div class="card-body">
+                <!-- المحتوى -->
+                <div class="card shadow-lg rounded-3 mb-4 border-0 bg-white">
+                    <div class="card-body d-flex align-items-center gap-4 p-4">
+                        <div class="card-body">
+                            <div class="card border-0 mb-3" id="myDetailsEmpHeder">
+                                <div class="card-body py-2 px-3 d-flex align-items-center">
+                                    <i class="fas fa-user-shield me-2 text-primary fs-5"></i>
+                                    <h5 class="fw-semibold text-dark mb-0">Employee 2</h5>
+                                </div>
+                            </div>
+                            <ul class="list-unstyled mb-0">
+                                <!-- EmpName -->
+                                <li class="mb-4">
+                                    <div class="row align-items-center">
+                                        <i class="fa-regular fa-id-card me-2 text-secondary col-1"></i>
+                                        <strong class="col">@Html.DisplayFor(model => model.companyDB!.EmpName2)</strong>
+                                    </div>
+                                </li>
+                                <!-- JobTitle-->
+                                <li class="mb-4">
+                                    <div class="row align-items-center">
+                                        <i class="fa-solid fa-briefcase me-2 text-secondary col-1"></i>
+                                        <strong class="col">@Html.DisplayFor(model => model.companyDB!.JobTitle2)</strong>
+                                    </div>
+                                </li>
+                                <!-- Email -->
+                                <li class="mb-4">
+                                    <div class="row align-items-center">
+                                        <i class="fa-solid fa-envelope me-2 text-secondary col-1"></i>
+                                        <strong class="col">@Html.DisplayFor(model => model.companyDB!.Email2)</strong>
+                                    </div>
+                                </li>
+                                <!-- Phone -->
+                                <li class="mb-4">
+                                    <div class="row align-items-center">
+                                        <i class="fa-solid fa-phone me-2 text-secondary col-1"></i>
+                                        <strong class="col">@Html.DisplayFor(model => model.companyDB!.Phone2)</strong>
+                                    </div>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!--  Employee 3-->
+            <div class="card-body">
+
+                <!-- المحتوى -->
+                <div class="card shadow-lg rounded-3 mb-4 border-0 bg-white">
+                    <div class="card-body d-flex align-items-center gap-4 p-4">
+                        <div class="card-body">
+                            <div class="card border-0 mb-3" id="myDetailsEmpHeder">
+                                <div class="card-body py-2 px-3 d-flex align-items-center">
+                                    <i class="fas fa-user-shield me-2 text-primary fs-5"></i>
+                                    <h5 class="fw-semibold text-dark mb-0"> Employee3</h5>
+                                </div>
+                            </div>
+                            <ul class="list-unstyled mb-0">
+                                <!-- EmpName -->
+                                <li class="mb-4">
+                                    <div class="row align-items-center">
+                                        <i class="fa-regular fa-id-card me-2 text-secondary col-1"></i>
+                                        <strong class="col">@Html.DisplayFor(model => model.companyDB!.EmpName3)</strong>
+                                    </div>
+                                </li>
+                                <!-- JobTitle-->
+                                <li class="mb-4">
+                                    <div class="row align-items-center">
+                                        <i class="fa-solid fa-briefcase me-2 text-secondary col-1"></i>
+                                        <strong class="col">@Html.DisplayFor(model => model.companyDB!.JobTitle3)</strong>
+                                    </div>
+                                </li>
+                                <!-- Email -->
+                                <li class="mb-4">
+                                    <div class="row align-items-center">
+                                        <i class="fa-solid fa-envelope me-2 text-secondary col-1"></i>
+                                        <strong class="col">@Html.DisplayFor(model => model.companyDB!.Email3)</strong>
+                                    </div>
+                                </li>
+                                <!-- Phone -->
+                                <li class="mb-4">
+                                    <div class="row align-items-center">
+                                        <i class="fa-solid fa-phone me-2 text-secondary col-1"></i>
+                                        <strong class="col">@Html.DisplayFor(model => model.companyDB!.Phone3)</strong>
+                                    </div>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!--End Employee from Company -->
+
+        <div class="col-lg-8">
+            <!--Start Stuats from Company -->
+            <div class="card-body">
+                <!-- العنوان -->
+                <div class="card shadow-lg rounded-3 mb-4 border-0 bg-white">
+                    <div class="card-body d-flex align-items-center gap-4 p-4">
+                        <h3 class="m-0 flex-grow-1 fs-3 fw-bold text-primary">
+                            <i class="fa-solid fa-chart-area me-2"></i>Sales Status
+                        </h3>
+                    </div>
+                </div>
+                <!-- المحتوى -->
+                <div class="card shadow-lg rounded-3 mb-4 border-0 bg-white">
+                    <div class="card-body d-flex align-items-center gap-4 p-4">
+                        <div class="card-body">
+                            <div class="card border-0 mb-3" id="myDetailsEmpHeder">
+                                <div class="card-body py-2 px-3 d-flex align-items-center">
+                                    <i class="fas fa-user-shield me-2 text-info"></i>
+                                    <h5 class="fw-semibold text-dark mb-0">Sales Status</h5>
+                                </div>
+                            </div>
+                            <ul class="list-unstyled mb-0">
+                                <!-- CaseLabel EN -->
+                                <li class="mb-4">
+                                    <div class="row align-items-center">
+                                        <div class="col-auto">
+                                            <i class="fa-solid fa-tags text-dark fs-6"></i>
+                                        </div>
+                                        <div class="col-3">
+                                            <p class="fw-bold mb-0 text-dark small">Case Label En</p>
+                                        </div>
+                                        <div class="col">
+                                            <h6 class="fs-5 fw-semibold mb-0">@Html.DisplayFor(model => model.CaseLabelDB!.EDes)</h6>
+                                        </div>
+                                    </div>
+                                </li>
+                                <!-- CaseLabel AR -->
+                                <li class="mb-4">
+                                    <div class="row align-items-center">
+                                        <div class="col-auto">
+                                            <i class="fa-solid fa-tags text-dark fs-6"></i>
+                                        </div>
+                                        <div class="col-3">
+                                            <p class="fw-bold mb-0 text-dark small">Case Label AR</p>
+                                        </div>
+                                        <div class="col">
+                                            <h6 class="fs-5 fw-semibold mb-0">@Html.DisplayFor(model => model.CaseLabelDB!.Des)</h6>
+                                        </div>
+                                    </div>
+                                </li>
+                                <!-- Orientation Status EN -->
+                                <li class="mb-4">
+                                    <div class="row align-items-center">
+                                        <div class="col-auto">
+                                            <i class="fa-solid fa-compass text-dark fs-6"></i>
+                                        </div>
+                                        <div class="col-3">
+                                            <p class="fw-bold mb-0 text-dark small">Orientation Status EN</p>
+                                        </div>
+                                        <div class="col">
+                                            <h6 class="fs-5 fw-semibold mb-0">@Html.DisplayFor(model => model.OrientationStatuDB!.EDes)</h6>
+                                        </div>
+                                    </div>
+                                </li>
+                                <!-- Orientation Status AR -->
+                                <li class="mb-4">
+                                    <div class="row align-items-center">
+                                        <div class="col-auto">
+                                            <i class="fa-solid fa-compass text-dark fs-6"></i>
+                                        </div>
+                                        <div class="col-3">
+                                            <p class="fw-bold mb-0 text-dark small">Orientation Status AR</p>
+                                        </div>
+                                        <div class="col">
+                                            <h6 class="fs-5 fw-semibold mb-0">@Html.DisplayFor(model => model.OrientationStatuDB!.Des)</h6>
+                                        </div>
+                                    </div>
+                                </li>
+                                <!-- Status EN -->
+                                <li class="mb-4">
+                                    <div class="row align-items-center">
+                                        <div class="col-auto">
+                                            <i class="fa-solid fa-signal text-dark fs-6"></i>
+                                        </div>
+                                        <div class="col-3">
+                                            <p class="fw-bold mb-0 text-dark small">Status En</p>
+                                        </div>
+                                        <div class="col">
+                                            <h6 class="fs-5 fw-semibold mb-0">@Html.DisplayFor(model => model.stautsDB!.EDes)</h6>
+                                        </div>
+                                    </div>
+                                </li>
+                                <!-- Status AR -->
+                                <li class="mb-2">
+                                    <div class="row align-items-center">
+                                        <div class="col-auto">
+                                            <i class="fa-solid fa-signal text-dark fs-6"></i>
+                                        </div>
+                                        <div class="col-3">
+                                            <p class="fw-bold mb-0 text-dark small">Status Ar</p>
+                                        </div>
+                                        <div class="col">
+                                            <h6 class="fs-5 fw-semibold mb-0">@Html.DisplayFor(model => model.stautsDB!.Des)</h6>
+                                        </div>
+                                    </div>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!--End Stuats from Company -->
+            <!--Start Employee My Company Data-->
+            <div class="card-body ">
+                <!-- عنوان القسم -->
+                <div class="card shadow-lg rounded-3 mb-4 border-0 bg-white">
+                    <div class="card-body d-flex align-items-center gap-4 p-4">
+                        <h3 class="m-0 flex-grow-1 fs-3 fw-bold text-primary">
+                            <i class="fa-solid fa-chart-line me-2"></i> Sales Data Company
+                        </h3>
+                    </div>
+                </div>
+                <!-- بيانات الموظف -->
+                <div class="card shadow-lg rounded-3 mb-4 border-0 bg-white">
+                    <div class="card-body d-flex align-items-center gap-4 p-4">
+                        <div class="card-body">
+                            <!-- عنوان داخلي -->
+                            <div class="card border-0 mb-3" id="myDetailsEmpHeder">
+                                <div class="card-body py-2 px-3 d-flex align-items-center">
+                                    <i class="fas fa-user-shield me-2 text-info"></i>
+                                    <h5 class="fw-semibold text-dark mb-0">Admin Employee Company</h5>
+                                </div>
+                            </div>
+                            <ul class="list-unstyled mb-0">
+                                <!-- Sales Name EN -->
+                                <li class="mb-4">
+                                    <div class="row align-items-center">
+                                        <div class="col-auto">
+                                            <i class="fa-solid fa-user text-dark fs-6"></i>
+                                        </div>
+                                        <div class="col-3">
+                                            <p class="fw-bold mb-0 text-dark small">Sales Name En</p>
+                                        </div>
+                                        <div class="col">
+                                            <h6 class="fs-4 fw-semibold mb-0">@Html.DisplayFor(model => model.salesDB!.EDes)</h6>
+                                        </div>
+                                    </div>
+                                </li>
+                                <!-- Sales Name AR -->
+                                <li class="mb-4">
+                                    <div class="row align-items-center">
+                                        <div class="col-auto">
+                                            <i class="fa-solid fa-user text-dark fs-6"></i>
+                                        </div>
+                                        <div class="col-3">
+                                            <p class="fw-bold mb-0 text-dark small">Sales Name AR</p>
+                                        </div>
+                                        <div class="col">
+                                            <h6 class="fs-4 fw-semibold mb-0">@Html.DisplayFor(model => model.salesDB!.Des)</h6>
+                                        </div>
+                                    </div>
+                                </li>
+                                <!-- Job Sales EN -->
+                                <li class="mb-4">
+                                    <div class="row align-items-center">
+                                        <div class="col-auto">
+                                            <i class="fa-solid fa-briefcase text-dark fs-6"></i>
+                                        </div>
+                                        <div class="col-3">
+                                            <p class="fw-bold mb-0 text-dark small">Job Sales EN</p>
+                                        </div>
+                                        <div class="col">
+                                            <h6 class="fs-4 fw-semibold mb-0">@Html.DisplayFor(model => model.salesDB!.JobSalesDB!.EDes)</h6>
+                                        </div>
+                                    </div>
+                                </li>
+                                <!-- Job Sales AR -->
+                                <li class="mb-4">
+                                    <div class="row align-items-center">
+                                        <div class="col-auto">
+                                            <i class="fa-solid fa-briefcase text-dark fs-6"></i>
+                                        </div>
+                                        <div class="col-3">
+                                            <p class="fw-bold mb-0 text-dark small">Job Sales AR</p>
+                                        </div>
+                                        <div class="col">
+                                            <h6 class="fs-4 fw-semibold mb-0">@Html.DisplayFor(model => model.salesDB!.JobSalesDB!.Des)</h6>
+                                        </div>
+                                    </div>
+                                </li>
+                                <!-- Email -->
+                                <li class="mb-4">
+                                    <div class="row align-items-center">
+                                        <div class="col-auto">
+                                            <i class="fa-solid fa-envelope text-dark fs-6"></i>
+                                        </div>
+                                        <div class="col-3">
+                                            <p class="fw-bold mb-0 text-dark small">Email</p>
+                                        </div>
+                                        <div class="col">
+                                            <h6 class="fs-4 fw-semibold mb-0">@Html.DisplayFor(model => model.salesDB!.Email)</h6>
+                                        </div>
+                                    </div>
+                                </li>
+                                <!-- Phone -->
+                                <li class="mb-4">
+                                    <div class="row align-items-center">
+                                        <div class="col-auto">
+                                            <i class="fa-solid fa-phone text-dark fs-6"></i>
+                                        </div>
+                                        <div class="col-3">
+                                            <p class="fw-bold mb-0 text-dark small">Phone</p>
+                                        </div>
+                                        <div class="col">
+                                            <h6 class="fs-4 fw-semibold mb-0">@Html.DisplayFor(model => model.salesDB!.Phone)</h6>
+                                        </div>
+                                    </div>
+                                </li>
+                                <!-- Reporting Manager EN -->
+                                <li class="mb-4">
+                                    <div class="row align-items-center">
+                                        <div class="col-auto">
+                                            <i class="fa-solid fa-user-tie text-dark fs-6"></i>
+                                        </div>
+                                        <div class="col-3">
+                                            <p class="fw-bold mb-0 text-dark small">Reporting Manager EN</p>
+                                        </div>
+                                        <div class="col">
+                                            <h6 class="fs-4 fw-semibold mb-0">@Html.DisplayFor(model => model.salesDB!.ReportingManagerDB!.EDes)</h6>
+                                        </div>
+                                    </div>
+                                </li>
+                                <!-- Reporting Manager AR -->
+                                <li class="mb-2">
+                                    <div class="row align-items-center">
+                                        <div class="col-auto">
+                                            <i class="fa-solid fa-user-tie text-dark fs-6"></i>
+                                        </div>
+                                        <div class="col-3">
+                                            <p class="fw-bold mb-0 text-dark small">Reporting Manager AR</p>
+                                        </div>
+                                        <div class="col">
+                                            <h6 class="fs-4 fw-semibold mb-0">@Html.DisplayFor(model => model.salesDB!.ReportingManagerDB!.Des)</h6>
+                                        </div>
+                                    </div>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!--End Employee My Company Data-->
+
+        </div>
+    </div>
+
+</div>
+
+

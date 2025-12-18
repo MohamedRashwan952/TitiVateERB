@@ -1,0 +1,137 @@
+﻿@model List<ZInstallment>
+
+
+<table class="table table-bordered table-sm">
+    <thead>
+        <tr>
+            <th>#</th>
+            <th>Amount</th>
+            <th> Due Date</th>
+            <th>Installments Status</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr data-installmentid="@item.ID" data-accountid="@item.AccountID">
+                <td>@item.InstallmentNumber</td>
+                <td>
+                    <input type="number" class="form-control form-control-sm edit-amount"
+                           value="@item.Amount" step="0.01" />
+                </td>
+                <td>
+                    <input type="date" class="form-control form-control-sm edit-dueDate"
+                           value="@item.DueDate.ToString("yyyy-MM-dd")" />
+                </td>
+                <td>@item.InstallmentsStatusDB?.EDes</td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<div class="text-end mt-2">
+    <button type="button" id="btnSaveAll" class="btn btn-success btn-sm">
+        <i class="bi bi-save"></i> حفظ التعديلات
+    </button>
+</div>
+
+<script>
+       var installmentModal = document.getElementById('installmentModal');
+
+    installmentModal.addEventListener('show.bs.modal', function (event) {
+        var button = event.relatedTarget;
+        var accountId = button.getAttribute('data-accountid');
+        var accountNumber = button.getAttribute('data-accountnumber');
+
+        document.getElementById('modalSelectedAccountID').value = accountId;
+        document.getElementById('modalAccountNumber').textContent = accountNumber;
+
+        loadInstallments(accountId);
+    });
+
+    function loadInstallments(accountId) {
+        document.getElementById('currentInstallments').innerHTML = "<p>Loading current installments...</p>";
+
+        fetch(`/Customer/GetInstallments?accountId=${accountId}`)
+            .then(response => response.text())
+            .then(html => {
+                document.getElementById('currentInstallments').innerHTML = html;
+            });
+    }
+
+    // تنفيذ SP لتوليد الأقساط
+    document.getElementById('btnProceed').addEventListener('click', function () {
+        var accountId = document.getElementById('modalSelectedAccountID').value;
+        var installmentValue = document.getElementById('modalInstallmentValue').value;
+        var startDate = document.getElementById('modalStartDate').value;
+        var intervalMonths = document.getElementById('modalIntervalMonths').value;
+
+        if (!accountId || !installmentValue || installmentValue <= 0 || !startDate || !intervalMonths || intervalMonths <= 0) {
+            Swal.fire("تحذير", "من فضلك أدخل البيانات كاملة", "warning");
+            return;
+        }
+
+        fetch('/Customer/FillInstallmentsAjax', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                'RequestVerificationToken': document.querySelector('meta[name="csrf-token"]').getAttribute('content')
+            },
+            body: JSON.stringify({
+                accountId: parseInt(accountId),
+                installmentValue: parseFloat(installmentValue),
+                startDate: startDate,
+                intervalMonths: parseInt(intervalMonths)
+            })
+        })
+            .then(response => response.text())
+            .then(html => {
+                document.getElementById('currentInstallments').innerHTML = html;
+                document.getElementById('modalInstallmentValue').value = '';
+            });
+    });
+
+    // حفظ جميع التعديلات
+    document.addEventListener('click', function (e) {
+        if (e.target && e.target.id === 'btnSaveAll') {
+            var rows = document.querySelectorAll('tr[data-installmentid]');
+            var updates = [];
+
+            rows.forEach(row => {
+                var installmentId = row.getAttribute('data-installmentid');
+                var amount = row.querySelector('.edit-amount').value;
+                var dueDate = row.querySelector('.edit-dueDate').value;
+
+                updates.push({
+                    id: parseInt(installmentId),
+                    amount: parseFloat(amount),
+                    dueDate: dueDate
+                });
+            });
+
+            if (updates.length === 0) return;
+
+            var accountId = document.getElementById('modalSelectedAccountID').value;
+
+            fetch('/Customer/UpdateMultipleInstallments', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'RequestVerificationToken': document.querySelector('meta[name="csrf-token"]').getAttribute('content')
+                },
+                body: JSON.stringify({ accountId: parseInt(accountId), updates: updates })
+            })
+                .then(res => res.json())
+                .then(data => {
+                    if (data.success) {
+                        loadInstallments(data.accountId);
+                        Swal.fire('تم الحفظ', 'تم تحديث الأقساط بنجاح', 'success');
+                    } else {
+                        Swal.fire('خطأ', data.message, 'error');
+                    }
+                });
+        }
+    });
+
+
+</script>

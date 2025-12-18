@@ -1,0 +1,89 @@
+﻿@model IEnumerable<Stauts>
+
+@{
+    ViewData["Title"] = "Stauts";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<div class="d-flex justify-content-center gap-3 my-4 flex-wrap" style="max-width: 50%; margin: auto;">
+    <!-- Add New Button -->
+    <div class="shadow-sm rounded p-2 bg-light text-center" style="width: 23%;">
+        <i class="fas fa-user-plus text-success mb-1" style="font-size: 1.1rem;"></i>
+        <div class="fw-bold small">Add New</div>
+
+        <!-- زر يفتح صفحة الإنشاء -->
+        <a class="btn btn-success btn-sm mt-1" id="btnlogrowpost" asp-action="Create">
+            New @ViewBag.Title
+        </a>
+    </div>
+</div>
+
+
+<div class="datatable-wrapper">
+    <div class="top-controls d-flex justify-content-between align-items-center flex-wrap mb-3">
+        <div id="table_filter" class="order-1 me-auto"></div>
+        <div id="table_buttons" class="order-2 text-center"></div>
+        <div id="table_length" class="order-3 ms-auto"></div>
+    </div>
+    <table id="example" class="table table-striped table-bordered" style="width:100%">
+        <thead class="table-dark">
+            <tr>
+                <th>
+                    @Html.DisplayNameFor(model => model.Des)
+                </th>
+                <th>
+                    @Html.DisplayNameFor(model => model.EDes)
+                </th>
+                <th>
+                    @Html.DisplayNameFor(model => model.CreateDate)
+                </th>
+                <th>
+                    @Html.DisplayNameFor(model => model.LastUpdate)
+                </th>
+                <td></td>
+                <td></td>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.Des)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.EDes)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.CreateDate)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.LastUpdate)
+                    </td>
+                    <td><a asp-action="Edit" asp-route-id="@item.ID" class="btn btn-icon btn-primary"><i class="far fa-edit" style="color:aliceblue"></i></a></td>
+                    <td><form asp-action="Delete" asp-route-id="@item.ID" onsubmit="return jQueryAjaxDelete(this)" class="d-inline"><input type="hidden" asp-for="@item.ID" /><input type="submit" value="X" class="btn btn-danger" /></form></td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+
+
+<!-- Modal لاختيار الأعمدة -->
+<div class="modal fade" id="columnModal" tabindex="-1" aria-labelledby="columnModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-scrollable">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Customize visible columns</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="closing"></button>
+            </div>
+            <div class="modal-body" id="columnList">
+                <!-- الأعمدة تظهر هنا تلقائيًا -->
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">closing</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+

@@ -1,0 +1,150 @@
+﻿@model Projects
+@{
+    var locations = ViewBag.Locations as List<Location>;
+    var developers = ViewBag.Developers as List<DeveloperCompany>;
+}
+<form id="activityForm">
+    @Html.AntiForgeryToken()
+    <input type="hidden" asp-for="ID" />
+
+    <div class="row g-2">
+        <div class="col-md-4">
+            <label asp-for="Des" class="form-label"></label>
+            <input asp-for="Des" class="form-control" />
+        </div>
+        <div class="col-md-4">
+            <label asp-for="EDes" class="form-label"></label>
+            <input asp-for="EDes" class="form-control" />
+        </div>
+        <div class="col-md-4">
+            <label asp-for="Address" class="form-label"></label>
+            <input asp-for="Address" class="form-control" />
+        </div>
+
+        <div class="col-md-4">
+            <label asp-for="Location" class="form-label">Location</label>
+            <select asp-for="Location" class="form-select" asp-items="@(new SelectList(locations, "ID", "Des"))"></select>
+        </div>
+        <div class="col-md-4">
+            <label asp-for="DeveloperCompany" class="form-label">Developer</label>
+            <select asp-for="DeveloperCompany" class="form-select" asp-items="@(new SelectList(developers, "ID", "Des"))"></select>
+        </div>
+        <div class="col-md-4">
+            <label asp-for="StartDate" class="form-label"></label>
+            <input asp-for="StartDate" type="date" class="form-control" />
+        </div>
+
+        <div class="col-md-4">
+            <label asp-for="EndDate" class="form-label"></label>
+            <input asp-for="EndDate" type="date" class="form-control" />
+        </div>
+        <div class="col-md-4">
+            <label asp-for="TotalUnits" class="form-label"></label>
+            <input asp-for="TotalUnits" class="form-control" />
+        </div>
+        <div class="col-md-4 form-check mt-4">
+            <input asp-for="Show" class="form-check-input" type="checkbox" />
+            <label asp-for="Show" class="form-check-label">Visible</label>
+        </div>
+    </div>
+
+    <hr class="my-4" />
+
+    <div class="row g-2">
+        <div class="col-md-4">
+            <label asp-for="SalesDirectRate" class="form-label"></label>
+            <input asp-for="SalesDirectRate" class="form-control" />
+        </div>
+        <div class="col-md-4">
+            <label asp-for="SalesDirectPer" class="form-label"></label>
+            <input asp-for="SalesDirectPer" class="form-control" />
+        </div>
+        <div class="col-md-4">
+            <label asp-for="SalesManagerDirectRate" class="form-label"></label>
+            <input asp-for="SalesManagerDirectRate" class="form-control" />
+        </div>
+
+        <div class="col-md-4">
+            <label asp-for="SalesManagerDirectPer" class="form-label"></label>
+            <input asp-for="SalesManagerDirectPer" class="form-control" />
+        </div>
+        <div class="col-md-4">
+            <label asp-for="HeadOfSalesDirectRate" class="form-label"></label>
+            <input asp-for="HeadOfSalesDirectRate" class="form-control" />
+        </div>
+        <div class="col-md-4">
+            <label asp-for="HeadOfSalesDirectPer" class="form-label"></label>
+            <input asp-for="HeadOfSalesDirectPer" class="form-control" />
+        </div>
+
+        <div class="col-md-4">
+            <label asp-for="OperationDirectRate" class="form-label"></label>
+            <input asp-for="OperationDirectRate" class="form-control" />
+        </div>
+        <div class="col-md-4">
+            <label asp-for="OperationDirectPer" class="form-label"></label>
+            <input asp-for="OperationDirectPer" class="form-control" />
+        </div>
+        <div class="col-md-4">
+            <label asp-for="SalesInDirectRate" class="form-label"></label>
+            <input asp-for="SalesInDirectRate" class="form-control" />
+        </div>
+
+        <div class="col-md-4">
+            <label asp-for="SalesInDirectPer" class="form-label"></label>
+            <input asp-for="SalesInDirectPer" class="form-control" />
+        </div>
+        <div class="col-md-4">
+            <label asp-for="SalesManagerInDirectRate" class="form-label"></label>
+            <input asp-for="SalesManagerInDirectRate" class="form-control" />
+        </div>
+        <div class="col-md-4">
+            <label asp-for="SalesManagerInDirectPer" class="form-label"></label>
+            <input asp-for="SalesManagerInDirectPer" class="form-control" />
+        </div>
+
+        <div class="col-md-4">
+            <label asp-for="HeadOfSalesInDirectRate" class="form-label"></label>
+            <input asp-for="HeadOfSalesInDirectRate" class="form-control" />
+        </div>
+        <div class="col-md-4">
+            <label asp-for="HeadOfSalesInDirectPer" class="form-label"></label>
+            <input asp-for="HeadOfSalesInDirectPer" class="form-control" />
+        </div>
+        <div class="col-md-4">
+            <label asp-for="OperationInDirectRate" class="form-label"></label>
+            <input asp-for="OperationInDirectRate" class="form-control" />
+        </div>
+
+        <div class="col-md-4">
+            <label asp-for="OperationInDirectPer" class="form-label"></label>
+            <input asp-for="OperationInDirectPer" class="form-control" />
+        </div>
+        <div class="col-md-4">
+            <label asp-for="BrokerCompanyInDirectRate" class="form-label"></label>
+            <input asp-for="BrokerCompanyInDirectRate" class="form-control" />
+        </div>
+        <div class="col-md-4">
+            <label asp-for="BrokerCompanyInDirectPer" class="form-label"></label>
+            <input asp-for="BrokerCompanyInDirectPer" class="form-control" />
+        </div>
+
+        <div class="col-md-4">
+            <label asp-for="SalesIncentiveInDirectRate" class="form-label"></label>
+            <input asp-for="SalesIncentiveInDirectRate" class="form-control" />
+        </div>
+        <div class="col-md-4">
+            <label asp-for="SalesIncentiveInDirectPer" class="form-label"></label>
+            <input asp-for="SalesIncentiveInDirectPer" class="form-control" />
+        </div>
+        <div class="col-md-4">
+            <label asp-for="TeamLeaderInDirectRate" class="form-label"></label>
+            <input asp-for="TeamLeaderInDirectRate" class="form-control" />
+        </div>
+
+        <div class="col-md-4">
+            <label asp-for="TeamLeaderInDirectPer" class="form-label"></label>
+            <input asp-for="TeamLeaderInDirectPer" class="form-control" />
+        </div>
+    </div>
+</form>

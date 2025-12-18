@@ -1,0 +1,152 @@
+﻿@model IEnumerable<StatusInventory>
+@{
+    ViewData["Title"] = "Orientation";
+}
+
+<div class="d-flex justify-content-center gap-4 my-4 flex-wrap" style="max-width: 60%; margin: auto;">
+    <div class="shadow rounded-3 p-4 bg-white text-center border border-success" style="width: 220px;">
+        <i class="fas fa-user-plus text-success mb-2" style="font-size: 1.8rem;"></i>
+        <div class="fw-bold mb-2 text-success">Add New</div>
+        <button class="btn btn-outline-success btn-lg w-100" id="btnAdd">
+            <i class="fas fa-plus-circle me-1"></i> New @ViewData["Title"]
+        </button>
+    </div>
+</div>
+
+<div class="container py-4">
+    <div class="d-flex flex-wrap justify-content-between align-items-center mb-4">
+        <div id="table_filter" class="me-auto mb-2 mb-md-0"></div>
+        <div id="table_buttons" class="mx-2 mb-2 mb-md-0"></div>
+        <div id="table_length" class="ms-auto mb-2 mb-md-0"></div>
+    </div>
+
+    <div id="tableContainer">
+        <table id="example" class="table table-hover table-bordered align-middle text-center" style="width:100%">
+            <thead class="table-light">
+                <tr>
+                    <th>ID</th>
+                    <th>Description</th>
+                    <th>EDescription</th>
+                    <th>Show</th>
+                    <th>Create Date</th>
+                    <th>Last Update</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    <tr data-id="@item.ID">
+                        <td>@item.ID</td>
+                        <td>@item.Des</td>
+                        <td>@item.EDes</td>
+                        <td>
+                            @if (item.Show)
+                            {
+                                <span class="badge bg-success px-3 py-2">
+                                    <i class="fas fa-eye me-1"></i> Visible
+                                </span>
+                            }
+                            else
+                            {
+                                <span class="badge bg-secondary px-3 py-2">
+                                    <i class="fas fa-eye-slash me-1"></i> Hidden
+                                </span>
+                            }
+                        </td>
+                        <td>@item.CreateDate?.ToString("yyyy-MM-dd")</td>
+                        <td>@item.LastUpdate?.ToString("yyyy-MM-dd")</td>
+                        <td>
+                            <div class="d-flex justify-content-center gap-2">
+                                <button class="btn btn-sm btn-warning edit-btn">
+                                    <i class="fas fa-pen"></i> Edit
+                                </button>
+                                <button class="btn btn-sm btn-danger delete-btn">
+                                    <i class="fas fa-trash"></i> Delete
+                                </button>
+                            </div>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<!-- Show/Hide Columns Modal -->
+<div class="modal fade" id="columnModal" tabindex="-1" aria-labelledby="columnModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content border-0 shadow">
+            <div class="modal-header bg-dark text-white">
+                <h5 class="modal-title" id="columnModalLabel"><i class="fas fa-eye me-2"></i> Show/Hide Columns</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body" id="columnList">
+                <!-- سيتم توليد العناصر هنا -->
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="modalContainer"></div>
+
+@section Scripts {
+    <script>
+        $(document).ready(function () {
+            // تفعيل DataTable
+            $('#example').DataTable();
+
+            // زر إضافة
+            $('#btnAdd').on('click', function () {
+                loadForm(0);
+            });
+
+            // زر تعديل
+            $(document).on('click', '.edit-btn', function () {
+                const id = $(this).closest('tr').data('id');
+                loadForm(id);
+            });
+
+            // زر حذف
+            $(document).on('click', '.delete-btn', function () {
+                const id = $(this).closest('tr').data('id');
+                Swal.fire({
+                    title: 'Are you sure?',
+                    text: "This will delete the record!",
+                    icon: 'warning',
+                    showCancelButton: true,
+                    confirmButtonText: 'Yes, delete it!'
+                }).then((result) => {
+                    if (result.isConfirmed) {
+                        $.post('/StatusInventories/Delete', { id }, function (res) {
+                            if (res.success) location.reload();
+                        });
+                    }
+                });
+            });
+
+            // تحميل نموذج Add/Edit
+            function loadForm(id = 0) {
+                $.get('/StatusInventories/GetForm', { id }, function (html) {
+                    Swal.fire({
+                        title: id === 0 ? 'Add Orientation' : 'Edit Orientation',
+                        html: html,
+                        showCancelButton: true,
+                        confirmButtonText: 'Save',
+                        focusConfirm: false,
+                        preConfirm: () => {
+                            const formData = $('#activityForm').serialize();
+                            return $.post('/StatusInventories/Save', formData)
+                                .then(res => {
+                                    if (!res.success) throw new Error("Save failed");
+                                    return res;
+                                });
+                        }
+                    }).then(result => {
+                        if (result.isConfirmed) location.reload();
+                    });
+                });
+            }
+        });
+    </script>
+}

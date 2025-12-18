@@ -1,0 +1,111 @@
+﻿@model List<SalesByYearViewModel>
+
+@{
+    ViewData["Title"] = "Yearly Sales Trend";
+    var minYear = ViewBag.MinYear as int? ?? 2020;
+    var maxYear = ViewBag.MaxYear as int? ?? 2025;
+    var fromYear = ViewBag.FromYear as int? ?? minYear;
+    var toYear = ViewBag.ToYear as int? ?? maxYear;
+
+    var years = Enumerable.Range(fromYear, toYear - fromYear + 1).ToList();
+
+    var grouped = Model
+        .GroupBy(x => x.Project)
+        .Select(g => new
+        {
+            Project = g.Key,
+            UnitsPerYear = years.Select(y => g.FirstOrDefault(x => x.Year == y)?.Units ?? 0).ToArray()
+        }).ToList();
+
+    var chartDataJson = Newtonsoft.Json.JsonConvert.SerializeObject(grouped);
+    var yearLabelsJson = Newtonsoft.Json.JsonConvert.SerializeObject(years);
+}
+
+<h4 class="text-center my-3">Yearly Sales Trend (Units Sold)</h4>
+
+<form method="get" class="row g-2 justify-content-center align-items-end mb-3">
+    <div class="col-auto">
+        <label for="fromYear" class="form-label mb-1">From Year:</label>
+        <select name="fromYear" id="fromYear" class="form-select">
+            @for (int y = minYear; y <= maxYear; y++)
+            {
+                if (fromYear == y)
+                {
+                    <option value="@y" selected>@y</option>
+                }
+                else
+                {
+                    <option value="@y">@y</option>
+                }
+            }
+        </select>
+    </div>
+
+    <div class="col-auto">
+        <label for="toYear" class="form-label mb-1">To Year:</label>
+        <select name="toYear" id="toYear" class="form-select">
+            @for (int y = minYear; y <= maxYear; y++)
+            {
+                if (toYear == y)
+                {
+                    <option value="@y" selected>@y</option>
+                }
+                else
+                {
+                    <option value="@y">@y</option>
+                }
+            }
+        </select>
+    </div>
+
+    <div class="col-auto">
+        <button type="submit" class="btn btn-primary mt-4">Filter</button>
+    </div>
+</form>
+
+<div id="yearlySalesChart" style="max-height: 500px;"></div>
+
+@section Scripts {
+    <script src="https://cdn.jsdelivr.net/npm/apexcharts"></script>
+    <script>
+        const chartData = @Html.Raw(chartDataJson);
+        const yearLabels = @Html.Raw(yearLabelsJson);
+
+        const options = {
+            chart: {
+                type: 'line',
+                height: 450,
+                zoom: { enabled: true }
+            },
+            series: chartData.map(p => ({
+                name: p.Project,
+                data: p.UnitsPerYear
+            })),
+            xaxis: {
+                categories: yearLabels,
+                title: { text: 'Year' }
+            },
+            yaxis: {
+                title: { text: 'Units Sold' },
+                min: 0
+            },
+            stroke: {
+                curve: 'smooth',
+                width: 2
+            },
+            markers: {
+                size: 4
+            },
+            tooltip: {
+                shared: true,
+                intersect: false
+            },
+            legend: {
+                position: 'top'
+            }
+        };
+
+        const chart = new ApexCharts(document.querySelector("#yearlySalesChart"), options);
+        chart.render();
+    </script>
+}

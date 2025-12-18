@@ -1,0 +1,26 @@
+﻿@model ZSection
+
+<form id="sectionForm">
+    @Html.AntiForgeryToken()
+    <input type="hidden" asp-for="ID" />
+
+    <div class="mb-3">
+        <label asp-for="Code" class="form-label"></label>
+        <input asp-for="Code" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Des" class="form-label"></label>
+        <input asp-for="Des" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="EDes" class="form-label"></label>
+        <input asp-for="EDes" class="form-control" />
+    </div>
+
+    <div class="form-check mb-3">
+        <input asp-for="Show" class="form-check-input" />
+        <label class="form-check-label" asp-for="Show">View this</label>
+    </div>
+</form>

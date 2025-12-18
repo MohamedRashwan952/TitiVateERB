@@ -1,0 +1,96 @@
+﻿
+@model RunQueryViewModel
+@{
+    ViewData["Title"] = "Run Query / Procedure";
+}
+
+<h3>Run Query / Stored Procedure</h3>
+
+<form method="get" asp-action="RunPros" class="mb-3">
+    <div class="row g-2">
+        <div class="col-md-6">
+            <label for="querySelect" class="form-label">Select Query / Procedure:</label>
+            <select id="querySelect" name="selectedQueryId" class="form-select">
+                <option value="">-- اختر استعلام --</option>
+                @foreach (var q in Model.Queries)
+                {
+                    if (q.ID == Model.SelectedQueryId)
+                    {
+                        <option value="@q.ID" selected>@q.EDes</option>
+                    }
+                    else
+                    {
+                        <option value="@q.ID">@q.EDes</option>
+                    }
+                }
+
+            </select>
+        </div>
+        <div class="col-md-2 align-self-end">
+            <button type="submit" class="btn btn-primary">Run</button>
+        </div>
+    </div>
+</form>
+
+@if (!string.IsNullOrEmpty(Model.ErrorMessage))
+{
+    <div class="alert alert-danger">@Model.ErrorMessage</div>
+}
+
+@if (Model.QueryResult != null)
+{
+    <div class="table-responsive mt-3">
+        <table class="table table-bordered table-striped">
+            <thead class="table-light">
+                <tr>
+                    @foreach (var col in Model.QueryResult.Columns)
+                    {
+                        <th>@col</th>
+                    }
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var row in Model.QueryResult.Rows)
+                {
+                    <tr>
+                        @foreach (var col in Model.QueryResult.Columns)
+                        {
+                            <td>@(row.ContainsKey(col) ? row[col] : null)</td>
+                        }
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}
+
+
+@section Scripts {
+
+    <script>
+        $(document).ready(function () {
+            var table = $('#dynamicTable').DataTable({
+                scrollX: true,
+                fixedHeader: true,
+                dom: '<"row mb-3"<"col-md-6"B><"col-md-6"f>>rtip',
+                buttons: [
+                    { extend: 'excelHtml5', text: 'Export Excel', className: 'btn btn-sm btn-success' },
+                    { extend: 'csvHtml5', text: 'Export CSV', className: 'btn btn-sm btn-primary' },
+                    { extend: 'pdfHtml5', text: 'Export PDF', className: 'btn btn-sm btn-danger' },
+                    { extend: 'print', text: 'Print', className: 'btn btn-sm btn-secondary' }
+                ],
+                language: {
+                    search: "Search:",
+                    lengthMenu: "Show _MENU_ entries",
+                    info: "Showing _START_ to _END_ of _TOTAL_ entries",
+                    paginate: {
+                        first: "First",
+                        last: "Last",
+                        next: "Next",
+                        previous: "Previous"
+                    }
+                }
+            });
+        });
+    </script>
+}
